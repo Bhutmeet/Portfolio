@@ -1,17 +1,24 @@
 {
-  "version": 1,
   "skills": {
     "angular-developer": {
-      "source": "angular/skills",
-      "sourceType": "github",
+      "computedHash": "66c997bf604f471bc99a1c2fdf47b4ec180d612114d9c33bb63eedfbb772327c",
       "skillPath": "angular-developer/SKILL.md",
-      "computedHash": "2072ec8762306f7174d2fb0b9a200a0039819c590efc61cca335c7628b016cb0"
+      "source": "angular/skills",
+      "sourceType": "github"
     },
     "angular-new-app": {
-      "source": "angular/skills",
-      "sourceType": "github",
+      "computedHash": "0be79572cc707eaf995feb4f3d767594765656edc5deda33b9afa5c7bb177d00",
       "skillPath": "angular-new-app/SKILL.md",
-      "computedHash": "d9f712544847ab80ef7ed20043820afd275c394ca05340c2f20a0f051e35d945"
+      "source": "angular/skills",
+      "sourceType": "github"
+    },
+    "playwright-core": {
+      "commit": "0560e624476a14b9e5de2a25ebc71a22cdc8a3fc",
+      "computedHash": "4abf08aeedeeb728df8f386516608cd00e88ad2afe6cfe8c431bcf3f1158d364",
+      "skillPath": "core/SKILL.md",
+      "source": "testdino-hq/playwright-skill",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
