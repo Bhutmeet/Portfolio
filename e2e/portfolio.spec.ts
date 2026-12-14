@@ -120,11 +120,70 @@ test.describe('layout', () => {
     await expect.poll(chipTops).toEqual([true, true, true, true]);
   });
 
+  test('fits a 320px phone: no overlapping chips, clipped buttons or wrapped labels', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto('/');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('html')).not.toHaveClass(/intro-hold/, { timeout: 5000 });
+
+    const box = (el: Element) => el.getBoundingClientRect();
+    const chipsApart = () =>
+      page.evaluate(() => {
+        const [react, years] = [...document.querySelectorAll('#about li > span')]
+          .slice(2)
+          .map((c) => c.getBoundingClientRect());
+        return react.bottom <= years.top || years.bottom <= react.top || react.right <= years.left;
+      });
+    await expect.poll(chipsApart).toBe(true);
+
+    await page.evaluate(() => scrollTo({ top: 600, behavior: 'instant' }));
+    const pill = page.locator('app-site-header header');
+    await expect(pill).toHaveCSS('padding-left', '16px');
+    const menu = pill.getByRole('button', { name: 'Menu' });
+    expect((await menu.evaluate(box)).right).toBeLessThanOrEqual((await pill.evaluate(box)).right);
+
+    // One line each: a wrapped label makes the button taller than its minimum height
+    for (const [button, minHeight] of [
+      [page.locator('#contact form button[type=submit]'), 54],
+      [page.getByRole('link', { name: 'Follow on LinkedIn' }), 48],
+    ] as const) {
+      expect(await button.evaluate((el) => el.offsetHeight)).toBeLessThanOrEqual(minHeight);
+    }
+  });
+
   test('prerenders every section', async ({ request }) => {
     const html = await (await request.get('/')).text();
     for (const id of ['top', 'about', 'stack', 'projects', 'experience', 'contact']) {
       expect(html).toContain(`id="${id}"`);
     }
+  });
+});
+
+test.describe('projects', () => {
+  test('fills the progress bar at the last project', async ({ page, isMobile }) => {
+    await page.goto('/');
+    await page.keyboard.press('Escape');
+    const section = page.locator('#projects');
+    await section.scrollIntoViewIfNeeded();
+    if (isMobile) {
+      // A swipe row on phones
+      await section.locator('.swipe').evaluate((row) => (row.scrollLeft = row.scrollWidth));
+    } else {
+      // Pinned on desktop: scrolling to the end of the section moves the row to its end
+      await section.evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        scrollTo({ top: scrollY + r.top + r.height - innerHeight, behavior: 'instant' });
+      });
+    }
+    await expect(section.getByText('03 / 03')).toBeVisible();
+    const fill = () =>
+      section.evaluate((el) => {
+        const bar = el.querySelector('.origin-left')!;
+        return bar.getBoundingClientRect().width / bar.parentElement!.getBoundingClientRect().width;
+      });
+    await expect.poll(fill).toBeGreaterThan(0.99);
   });
 });
 

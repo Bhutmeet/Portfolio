@@ -1,5 +1,5 @@
 <header
-  class="flex items-center justify-between gap-4 rounded-full border border-transparent py-2 transition-[background-color,border-color,box-shadow,padding] duration-[400ms] ease-snap group-[.is-scrolled]:border-line group-[.is-scrolled]:bg-canvas/85 group-[.is-scrolled]:pr-2 group-[.is-scrolled]:pl-6 group-[.is-scrolled]:shadow-[0_18px_40px_-24px_var(--color-shadow)] group-[.is-scrolled]:backdrop-blur-[14px]"
+  class="flex items-center justify-between gap-2 rounded-full border border-transparent py-2 transition-[background-color,border-color,box-shadow,padding] duration-[400ms] ease-snap group-[.is-scrolled]:border-line group-[.is-scrolled]:bg-canvas/85 group-[.is-scrolled]:pr-2 group-[.is-scrolled]:pl-4 group-[.is-scrolled]:shadow-[0_18px_40px_-24px_var(--color-shadow)] group-[.is-scrolled]:backdrop-blur-[14px] xs:gap-4 xs:group-[.is-scrolled]:pl-6"
 >
   <a
     class="font-display text-[22px] font-extrabold tracking-[-0.02em] whitespace-nowrap [font-stretch:112%] no-underline"
@@ -23,9 +23,9 @@
     </ul>
   </nav>
 
-  <div class="flex items-center gap-2.5 text-[15px]">
+  <div class="flex items-center gap-2 text-[15px] xs:gap-2.5">
     <button
-      class="btn w-12 tap justify-center border border-line bg-card px-0 text-ink"
+      class="btn w-11 tap justify-center border border-line bg-card px-0 text-ink xs:w-12"
       type="button"
       (click)="theme.toggle()"
     >
@@ -69,7 +69,7 @@
     </button>
     <a class="btn tap btn-ink max-md:hidden" href="#contact">Get in touch</a>
     <button
-      class="btn tap btn-ink md:hidden"
+      class="btn tap btn-ink max-xs:px-4 md:hidden"
       type="button"
       aria-haspopup="dialog"
       (click)="menu.open()"

@@ -33,7 +33,7 @@ export class Hero {
    * frame. Measured against the headline-and-buttons box in headline ems, so they hold their
    * place beside the headline at every width. The headline's edges sit at 50% ± 2.83em.
    * - Phone (<761px): Angular and Node.js above the headline, React and the years chip below
-   *   the buttons.
+   *   the buttons (stacked under 380px, where they cannot sit side by side).
    * - 761px up: Angular and Node.js beside the first line.
    * - 1280px up: React and the years chip beside the last line too; narrower screens keep
    *   them below the buttons, where the 224px years chip has room.
@@ -44,7 +44,7 @@ export class Hero {
     {
       id: 2,
       position:
-        'top-[calc(100%-56px)] left-0 sm:left-[calc(50%-2.83em)] 2xl:top-[2.95em] 2xl:left-[calc(50%-4.2em)]',
+        'top-[calc(100%-56px)] left-0 max-[380px]:top-[calc(100%-104px)] sm:left-[calc(50%-2.83em)] 2xl:top-[2.95em] 2xl:left-[calc(50%-4.2em)]',
     },
     {
       id: 3,

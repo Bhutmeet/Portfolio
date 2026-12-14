@@ -1,5 +1,5 @@
 <form
-  class="-rotate-[1.2deg] rounded-[28px] bg-paper p-[clamp(24px,3.6vw,48px)] text-night shadow-[0_40px_70px_-36px_rgba(27,25,21,.5)] transition-[rotate] duration-500 ease-snap focus-within:rotate-0"
+  class="-rotate-[1.2deg] rounded-[28px] bg-paper p-[clamp(20px,3.6vw,48px)] text-night shadow-[0_40px_70px_-36px_rgba(27,25,21,.5)] transition-[rotate] duration-500 ease-snap focus-within:rotate-0"
   aria-labelledby="note-title"
   novalidate
   (submit)="send($event)"
@@ -79,7 +79,7 @@
       }
     </p>
     <button
-      class="btn min-h-[54px] tap bg-night px-[30px] font-extrabold text-yellow aria-busy:cursor-progress aria-busy:opacity-80"
+      class="btn min-h-[54px] tap bg-night px-[30px] font-extrabold whitespace-nowrap text-yellow aria-busy:cursor-progress aria-busy:opacity-80 max-xs:px-6"
       type="submit"
       [attr.aria-busy]="sending() || null"
     >

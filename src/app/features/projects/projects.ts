@@ -72,7 +72,8 @@ export class Projects {
       const scriptedSwing = !win.CSS?.supports?.('animation-timeline: view(inline)');
 
       const show = (p: number) => {
-        bar.style.transform = `scaleX(${Math.max(0.04, p).toFixed(3)})`;
+        // `scale`, not `transform`: the starting class sets `scale`, and the two would multiply
+        bar.style.scale = `${Math.max(0.04, p).toFixed(3)} 1`;
         this.current.set(Math.min(n, Math.round(p * Math.max(0, n - 1)) + 1));
       };
 
