@@ -1,1 +1,65 @@
-<p>projects works!</p>
+<section
+  #section
+  id="projects"
+  class="relative"
+  [style.height.px]="pinned() ? panelHeight() + travel() : null"
+>
+  <div
+    class="box-border flex flex-col overflow-hidden"
+    [class]="
+      pinned() ? 'sticky top-0 justify-start gap-7 pt-[104px] pb-7' : 'justify-center gap-9 pt-24'
+    "
+    [style.height.px]="pinned() ? panelHeight() : null"
+  >
+    <div class="page-wrap flex w-full flex-wrap items-end justify-between gap-x-12 gap-y-5">
+      <div>
+        <h2 appReveal id="projects-title" class="heading-section">Side projects</h2>
+        <p class="mt-4 max-w-[44ch] text-ink-2">
+          Things I build on my own time to learn, test an idea, or fix something that bugs me.
+        </p>
+      </div>
+      <div class="flex min-w-60 items-center gap-3.5">
+        <span class="font-display text-lg font-extrabold tabular-nums">{{ counter() }}</span>
+        <span
+          class="relative h-[3px] flex-1 overflow-hidden rounded-[3px] bg-line"
+          aria-hidden="true"
+        >
+          <span #bar class="absolute inset-0 origin-left scale-x-[.04] rounded-[3px] bg-ink"></span>
+        </span>
+      </div>
+    </div>
+
+    <!-- A keyboard-focusable scroll region while it swipes; pinned, the page scroll drives it -->
+    <div
+      #wrapper
+      class="[--pad-x:max(20px,calc((100vw_-_1280px)/2_+_48px))]"
+      role="region"
+      aria-labelledby="projects-title"
+      [attr.tabindex]="pinned() ? null : 0"
+      [class]="
+        pinned()
+          ? 'overflow-hidden'
+          : 'swipe snap-x snap-mandatory scroll-px-(--pad-x) [scrollbar-width:none] overflow-x-auto'
+      "
+    >
+      <div
+        #track
+        class="relative flex w-max gap-5 px-(--pad-x) pt-1 pb-2 will-change-transform"
+        [style.--card-h]="pinned() ? cardHeight() + 'px' : null"
+      >
+        @for (item of projects; track item.num) {
+          <app-project-card [project]="item.project" [num]="item.num" />
+        }
+        <div
+          class="box-border flex h-(--card-h,clamp(440px,40vw,580px)) w-[clamp(260px,28vw,400px)] flex-none snap-start flex-col justify-end gap-[18px] rounded-[28px] border-[1.5px] border-dashed border-line p-8"
+        >
+          <svg appShape kind="star" fill="var(--color-lilac)" width="56" height="56"></svg>
+          <p class="font-display text-[26px] leading-[1.15] font-extrabold [font-stretch:104%]">
+            More side projects are on the way.
+          </p>
+          <a class="btn tap self-start btn-outline" [href]="linkedin">Follow on LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,1 +1,54 @@
-<p>intro-loader works!</p>
+@if (intro.active()) {
+  <!-- Hidden before first paint when the visitor prefers reduced motion (index.html sets no-intro) -->
+  <div
+    #loader
+    class="intro-loader fixed inset-x-0 top-0 z-100 h-dvh cursor-pointer overflow-hidden bg-canvas [.no-intro_&]:hidden"
+    role="status"
+    aria-label="Loading Meet Bhut's portfolio. Click or press Escape to skip."
+  >
+    <!-- Coral letters on the page colour, uncovered as the panel wipes up -->
+    <div class="absolute inset-0">
+      @for (letter of letters; track $index) {
+        <ng-container
+          *ngTemplateOutlet="glyph; context: { $implicit: letter, i: $index, fill: '#E8694A' }"
+        />
+      }
+    </div>
+    <div data-panel class="absolute inset-0 bg-coral">
+      <div class="absolute inset-0">
+        @for (letter of letters; track $index) {
+          <ng-container
+            *ngTemplateOutlet="glyph; context: { $implicit: letter, i: $index, fill: '#F8F4EC' }"
+          />
+        }
+      </div>
+      <div
+        data-bar
+        class="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-paper-2"
+      ></div>
+    </div>
+  </div>
+}
+
+<ng-template #glyph let-letter let-i="i" let-fill="fill">
+  <svg
+    class="absolute top-0 left-0 block size-0"
+    [attr.data-l]="i"
+    viewBox="0 0 100 100"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <text
+      x="0"
+      y="100"
+      textLength="100"
+      lengthAdjust="spacingAndGlyphs"
+      font-family="Archivo, sans-serif"
+      font-weight="900"
+      font-size="137"
+      style="font-stretch: 62%"
+      [attr.fill]="fill"
+      [textContent]="letter"
+    ></text>
+  </svg>
+</ng-template>

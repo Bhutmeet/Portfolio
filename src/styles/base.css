@@ -27,7 +27,6 @@
     font-size: 17px;
     line-height: 1.6;
     font-size-adjust: from-font;
-    overflow-x: clip;
     transition:
       background-color 0.5s ease,
       color 0.5s ease;

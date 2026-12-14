@@ -1,1 +1,71 @@
-<p>stack works!</p>
+<section id="stack" class="pt-24">
+  <div class="reveal-block page-wrap flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+    <h2 appReveal class="heading-section">Tools I ship with</h2>
+    <p class="max-w-[42ch] text-ink-2">
+      TypeScript on both sides: Angular and React up front, and Node.js with PostgreSQL or MongoDB
+      behind it.
+    </p>
+  </div>
+
+  <div class="group/marquee mt-14 flex flex-col gap-3.5 overflow-hidden">
+    <app-marquee-row [items]="top" label="Frontend tools" />
+    <app-marquee-row
+      [items]="bottom"
+      label="Backend and everyday tools"
+      filled
+      reverse
+      [duration]="58"
+    />
+  </div>
+
+  <div appReveal class="page-wrap mt-14">
+    <div class="grid grid-cols-2 border-y-[1.5px] border-line max-sm:grid-cols-1">
+      @for (group of groups; track group.heading; let first = $first) {
+        <div
+          class="pt-8 pb-9"
+          [class]="
+            first
+              ? 'border-line pr-[clamp(20px,3vw,48px)] max-sm:border-b-[1.5px] max-sm:pr-0 sm:border-r-[1.5px]'
+              : 'pl-[clamp(20px,3vw,48px)] max-sm:pl-0'
+          "
+        >
+          <h3 class="text-[15px] font-extrabold text-ink-2">{{ group.heading }}</h3>
+          <ul class="mt-[18px] flex flex-col gap-2.5">
+            @for (tool of group.primary; track tool.name) {
+              <li class="flex flex-wrap items-center gap-3.5">
+                <span
+                  class="size-3.5 flex-none rounded-full border-[1.5px] border-ink"
+                  [style.background]="tool.color"
+                  aria-hidden="true"
+                ></span>
+                <span
+                  class="font-display text-[clamp(30px,3.2vw,44px)] leading-[1.05] font-[850] tracking-[-0.02em] [font-stretch:110%]"
+                  >{{ tool.name }}</span
+                >
+              </li>
+            }
+          </ul>
+          <ul class="mt-6 flex flex-wrap gap-2" [attr.aria-label]="group.moreLabel">
+            @for (tool of group.more; track tool) {
+              <li
+                class="rounded-full border-[1.5px] border-ink px-3.5 py-[7px] text-[15px] font-semibold whitespace-nowrap"
+              >
+                {{ tool }}
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+
+    <h3 class="mt-8 text-[15px] font-extrabold text-ink-2">Day to day</h3>
+    <div class="mt-4 grid grid-cols-4 gap-x-10 gap-y-6 max-[1001px]:grid-cols-2 max-xs:grid-cols-1">
+      @for (item of dayToDay; track item.title) {
+        <div>
+          <h4 class="mb-2 text-base font-extrabold">{{ item.title }}</h4>
+          <p class="leading-[1.7] text-ink-2">{{ item.body }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

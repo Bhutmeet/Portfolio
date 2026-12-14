@@ -1,1 +1,94 @@
-<p>contact-note works!</p>
+<form
+  class="-rotate-[1.2deg] rounded-[28px] bg-paper p-[clamp(24px,3.6vw,48px)] text-night shadow-[0_40px_70px_-36px_rgba(27,25,21,.5)] transition-[rotate] duration-500 ease-snap focus-within:rotate-0"
+  aria-labelledby="note-title"
+  novalidate
+  (submit)="send($event)"
+>
+  <h3 id="note-title" class="mb-[18px] font-display text-[22px] font-extrabold [font-stretch:110%]">
+    Drop me a note
+  </h3>
+
+  <div
+    class="note-fields font-display text-[clamp(19px,2vw,26px)] leading-[2.1] font-bold tracking-[-0.01em] [font-stretch:104%]"
+  >
+    <p>
+      Hi Meet,
+      <label
+        >my name is<input
+          type="text"
+          autocomplete="name"
+          placeholder="your name"
+          [formField]="note.name"
+          [attr.aria-invalid]="nameBad()"
+          [attr.aria-describedby]="nameBad() ? 'note-error' : null" /></label
+      >,
+      <label
+        >and my email is<input
+          class="w-[10.5em]!"
+          type="email"
+          autocomplete="email"
+          placeholder="you@company.com"
+          [formField]="note.email"
+          [attr.aria-invalid]="emailBad()"
+          [attr.aria-describedby]="emailBad() ? 'note-error' : null" /></label
+      >. I'm reaching out about
+      <span class="border-b-[3px] border-night bg-yellow/35 px-1.5">{{ model().topic }}</span>.
+    </p>
+
+    <fieldset class="mt-2 mb-[18px]">
+      <legend class="visually-hidden">Topic</legend>
+      <div class="flex flex-wrap gap-2 font-body text-[15px] leading-[1.2] font-semibold">
+        @for (topic of topics; track topic.value) {
+          <label
+            class="inline-flex min-h-11 chip-lift tap cursor-pointer items-center rounded-full border-[1.5px] border-night px-4 has-checked:bg-night has-checked:text-paper has-focus-visible:outline-[2.5px] has-focus-visible:outline-offset-[3px] has-focus-visible:outline-lilac"
+          >
+            <input class="sr-only" type="radio" [value]="topic.value" [formField]="note.topic" />
+            {{ topic.label }}
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <label class="block"
+      >Here's what I'd like to say:<textarea
+        rows="3"
+        placeholder="A line or two about the project, team or role"
+        [formField]="note.message"
+      ></textarea>
+    </label>
+
+    <!-- Honeypot for the later server hand-off: invisible and unreachable for people -->
+    <div class="hidden" aria-hidden="true">
+      <label
+        >Company<input type="text" tabindex="-1" autocomplete="off" [formField]="note.company"
+      /></label>
+    </div>
+  </div>
+
+  @if (error()) {
+    <p id="note-error" class="mt-4 font-bold text-error">{{ error() }}</p>
+  }
+
+  <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+    <p class="max-w-[34ch] text-sm text-[#5a5348]" aria-live="polite">{{ status() }}</p>
+    <button
+      class="btn min-h-[54px] tap bg-night px-[30px] font-extrabold text-yellow"
+      type="submit"
+    >
+      Send note
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </button>
+  </div>
+</form>

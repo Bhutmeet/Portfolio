@@ -1,0 +1,8 @@
+/* Faint dotted grid behind the photo, fading out at the edges */
+.photo-grid {
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
+}

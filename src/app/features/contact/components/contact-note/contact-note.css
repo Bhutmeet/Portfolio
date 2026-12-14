@@ -1,0 +1,43 @@
+/*
+ * The fill-in-the-blanks fields sit inside running text, so they are styled as underlines
+ * that inherit the sentence's font. Written once here rather than on every field.
+ */
+.note-fields :is(input[type='text'], input[type='email']) {
+  width: 8.5em;
+  max-width: 100%;
+  margin: 0 4px;
+  padding: 0 6px;
+  border: 0;
+  border-bottom: 3px solid var(--color-night);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-night);
+  font: inherit;
+  appearance: none;
+}
+
+.note-fields textarea {
+  display: block;
+  width: 100%;
+  padding: 4px 6px;
+  border: 0;
+  border-bottom: 3px solid var(--color-night);
+  background: transparent;
+  color: var(--color-night);
+  font: inherit;
+  font-size: 0.8em;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.note-fields :is(input, textarea)::placeholder {
+  color: #6b5a1e;
+}
+
+.note-fields :is(input, textarea):focus {
+  background: color-mix(in srgb, var(--color-yellow) 18%, transparent);
+}
+
+.note-fields [aria-invalid='true'] {
+  border-bottom-color: var(--color-error);
+}

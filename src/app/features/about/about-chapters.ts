@@ -11,7 +11,7 @@ export const ABOUT_CHAPTERS: readonly Chapter[] = [
       'I was 12 when I picked computer science. I loved being around technology, and it felt like the right choice from the start.',
     ],
     color: '#9B87F5',
-    sticker: 'star',
+    numColor: 'color-mix(in srgb, #9B87F5 55%, var(--color-ink))',
   },
   {
     num: '02',
@@ -25,7 +25,7 @@ export const ABOUT_CHAPTERS: readonly Chapter[] = [
       'An internship at Tridhya Tech brought me to Ahmedabad, and I’ve been building here ever since.',
     ],
     color: '#2BB3A3',
-    sticker: 'triangle',
+    numColor: 'color-mix(in srgb, #2BB3A3 55%, var(--color-ink))',
   },
   {
     num: '03',
@@ -35,7 +35,7 @@ export const ABOUT_CHAPTERS: readonly Chapter[] = [
     ],
     more: ['The technology we build with still fascinates me.'],
     color: '#E8694A',
-    sticker: 'diamond',
+    numColor: 'color-mix(in srgb, #E8694A 55%, var(--color-ink))',
   },
   {
     num: '04',
@@ -51,7 +51,7 @@ export const ABOUT_CHAPTERS: readonly Chapter[] = [
       ' films, and I still play Clash of Clans. I’m quiet when we first meet. Give it a conversation or two and I won’t stop talking.',
     ],
     color: '#F2C230',
-    sticker: 'pill',
+    numColor: 'color-mix(in srgb, #F2C230 40%, var(--color-ink))',
   },
 ];
 

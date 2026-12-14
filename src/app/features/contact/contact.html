@@ -1,1 +1,59 @@
-<p>contact works!</p>
+<section id="contact" class="page-wrap pt-24">
+  <div
+    class="reveal-block relative overflow-hidden rounded-[40px] bg-yellow p-[clamp(32px,6vw,80px)] text-night"
+  >
+    <svg
+      class="absolute -bottom-[60px] -left-10 w-[760px] max-w-[120%] opacity-[.16]"
+      viewBox="0 0 800 360"
+      fill="none"
+      stroke="var(--color-night)"
+      stroke-width="3"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path d="M10 300 C 120 180, 220 340, 330 230 S 520 90, 600 210 S 760 330, 790 140" />
+      <path d="M40 340 C 160 250, 260 360, 380 290 S 560 200, 640 300" />
+    </svg>
+    <span
+      class="absolute top-[7%] right-[5%] size-[60px] motion-safe:animate-float max-sm:hidden"
+      style="animation-delay: -3s"
+      aria-hidden="true"
+    >
+      <svg appShape kind="diamond" class="size-full" fill="var(--color-coral)"></svg>
+    </span>
+
+    <div class="relative flex flex-wrap items-start gap-x-[clamp(32px,5vw,72px)] gap-y-12">
+      <div class="min-w-0 flex-[1_1_320px]">
+        <svg
+          appShape
+          kind="star"
+          class="motion-safe:animate-float"
+          fill="var(--color-lilac)"
+          stroke="var(--color-lilac)"
+          strokeWidth="7"
+          width="56"
+          height="56"
+        ></svg>
+        <h2
+          appReveal
+          class="mt-5 font-display text-[clamp(34px,3.9vw,56px)] leading-[0.98] font-[850] tracking-[-0.03em] uppercase [font-stretch:104%]"
+        >
+          Hiring for Angular or MEAN?
+        </h2>
+        <p class="mt-6 max-w-[36ch] text-lg text-umber">
+          Tell me about the role or the project. Sending opens your email app with the note filled
+          in, so nothing is stored on this site.
+        </p>
+        <ul class="mt-8 flex flex-col gap-2.5 text-[17px]">
+          <li>
+            <a class="font-extrabold underline" [href]="'mailto:' + site.email">{{ site.email }}</a>
+          </li>
+          <li><a class="font-extrabold underline" [href]="site.linkedin">LinkedIn</a></li>
+          <li class="text-umber"><app-local-clock /></li>
+        </ul>
+      </div>
+
+      <app-contact-note />
+    </div>
+  </div>
+</section>

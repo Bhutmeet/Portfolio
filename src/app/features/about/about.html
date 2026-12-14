@@ -1,1 +1,160 @@
-<p>about works!</p>
+<section
+  #section
+  id="about"
+  class="relative"
+  [style.height.px]="pinned() ? panelHeight() * 3.5 : null"
+>
+  <div
+    class="box-border"
+    [class]="pinned() ? 'sticky top-0 pt-[108px] pb-10' : 'pt-[120px]'"
+    [style.height.px]="pinned() ? panelHeight() : null"
+  >
+    <div
+      class="page-wrap flex h-full flex-col gap-14 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-stretch lg:gap-[clamp(40px,6vw,96px)]"
+    >
+      <!-- Photo frame with the hero chips around it -->
+      <div class="relative flex min-h-0 items-center justify-center">
+        <span
+          class="photo-grid absolute inset-x-0 inset-y-[2%] rounded-[32px]"
+          aria-hidden="true"
+        ></span>
+        <div
+          class="relative aspect-[4/5] max-h-full w-[min(100%,370px)] max-xs:w-[calc(100%-104px)]"
+        >
+          <svg class="absolute" width="0" height="0" aria-hidden="true">
+            <defs>
+              <clipPath id="photo-clip" clipPathUnits="objectBoundingBox">
+                <rect x="0" y="0" width="1" height=".36" rx=".225" ry=".18" />
+                <rect x="0" y=".32" width="1" height=".36" rx=".225" ry=".18" />
+                <rect x="0" y=".64" width="1" height=".36" rx=".225" ry=".18" />
+              </clipPath>
+            </defs>
+          </svg>
+          <span
+            class="absolute inset-0 bg-ink [clip-path:url(#photo-clip)]"
+            aria-hidden="true"
+          ></span>
+          <span
+            class="absolute inset-[3px] transition-colors duration-500 [clip-path:url(#photo-clip)]"
+            [style.background]="photoColor()"
+            aria-hidden="true"
+          ></span>
+
+          <svg
+            appShape
+            kind="sparkle"
+            class="absolute top-[6%] -left-[62px] size-[34px]"
+            stroke="var(--color-ink)"
+            strokeWidth="2"
+          ></svg>
+          <svg
+            appShape
+            kind="dashes"
+            class="absolute top-[39%] -right-[84px] size-[30px]"
+            stroke="var(--color-ink)"
+            strokeWidth="2.5"
+          ></svg>
+
+          @for (sticker of stickers; track sticker.kind; let i = $index) {
+            <svg
+              appShape
+              class="absolute transition-[opacity,scale,rotate] duration-[400ms,500ms,500ms] ease-pop {{
+                sticker.size
+              }} {{ sticker.position }}"
+              [class.opacity-0]="shown() !== i"
+              [class.scale-40]="shown() !== i"
+              [class.-rotate-40]="shown() !== i"
+              [kind]="sticker.kind"
+              [fill]="sticker.fill"
+              stroke="var(--color-night)"
+              strokeWidth="3"
+            ></svg>
+          }
+
+          <ul aria-label="Highlights">
+            @for (chip of chips; track chip.label) {
+              <li #slot class="absolute {{ chip.slot }}">
+                <span
+                  #chip
+                  class="relative z-[15] block origin-center will-change-transform"
+                  [style.transform]="'rotate(' + chip.r1 + 'deg)'"
+                >
+                  <span
+                    class="block intro-paused motion-safe:animate-drop"
+                    [style.animation-delay.s]="1.1 + $index * 0.15"
+                  >
+                    <span
+                      class="block rounded-full px-[18px] py-2 text-[17px] leading-[1.15] font-extrabold whitespace-nowrap shadow-[0_12px_24px_-14px_rgba(27,25,21,.6)]"
+                      [style.background]="chip.bg"
+                      [style.color]="chip.fg"
+                      >{{ chip.label }}</span
+                    >
+                  </span>
+                </span>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <!-- Chapters -->
+      <div class="flex min-w-0 flex-col justify-center">
+        <div class="mb-5 flex items-baseline justify-between gap-4">
+          <h2 appReveal class="heading-section [--heading-size:clamp(36px,4.6vw,64px)]">
+            About me
+          </h2>
+          <span
+            class="font-display text-base font-extrabold text-ink-2 tabular-nums"
+            aria-hidden="true"
+            >{{ counter() }}</span
+          >
+        </div>
+        <ol>
+          @for (c of chapters; track c.num; let i = $index) {
+            <li
+              appReveal
+              class="group/chap border-t-[1.5px] border-line py-[18px] last:border-b-[1.5px]"
+              [class.on]="chapter() === -1 || chapter() === i"
+            >
+              <h3 class="flex items-baseline gap-4">
+                <span
+                  class="font-display text-[15px] font-extrabold tabular-nums"
+                  [style.color]="c.numColor"
+                  >{{ c.num }}</span
+                >
+                <span
+                  class="font-display text-[clamp(22px,2.2vw,30px)] font-extrabold tracking-[-0.02em] [font-stretch:106%] opacity-50 transition-opacity duration-[400ms] group-[.on]/chap:opacity-100"
+                  >{{ c.title }}</span
+                >
+              </h3>
+              <div
+                class="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-[550ms,400ms] ease-snap group-[.on]/chap:grid-rows-[1fr] group-[.on]/chap:opacity-100"
+              >
+                <div class="min-h-0 overflow-hidden">
+                  <p class="mt-3.5 ml-[34px] max-w-[54ch] text-lg leading-[1.6]">
+                    @for (s of c.lead; track $index) {
+                      @if (s.em) {
+                        <em>{{ s.text }}</em>
+                      } @else {
+                        <span [class.whitespace-nowrap]="s.nowrap">{{ s.text }}</span>
+                      }
+                    }
+                  </p>
+                  <p class="mt-2.5 ml-[34px] max-w-[54ch] text-lg leading-[1.6] text-ink-2">
+                    @for (s of c.more; track $index) {
+                      @if (s.em) {
+                        <em>{{ s.text }}</em>
+                      } @else {
+                        <span [class.whitespace-nowrap]="s.nowrap">{{ s.text }}</span>
+                      }
+                    }
+                  </p>
+                </div>
+              </div>
+            </li>
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

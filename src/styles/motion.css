@@ -35,3 +35,32 @@
     filter: blur(8px);
   }
 }
+
+/*
+ * Swipeable project cards (when the row is not pinned): each card eases to full size and
+ * straightens as it reaches the middle. Browsers without view(inline) timelines get the same
+ * effect from script (Projects component).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view(inline)) {
+    .swipe .project-card {
+      animation: card-swing linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+
+@keyframes card-swing {
+  from {
+    scale: 0.93;
+    rotate: 2.4deg;
+  }
+  50% {
+    scale: 1;
+    rotate: 0deg;
+  }
+  to {
+    scale: 0.93;
+    rotate: -2.4deg;
+  }
+}
