@@ -19,7 +19,7 @@ export interface ContactResponse {
 export interface ContactDeps {
   allowedOrigins: readonly string[];
   limiter: RateLimiter;
-  /** null when Gmail is not configured. */
+  /** null when email sending is not configured. */
   mailer: NoteMailer | null;
   /** Error codes only; never the note's contents. */
   log?: (code: string) => void;

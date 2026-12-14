@@ -2,7 +2,7 @@ import express, { type ErrorRequestHandler, type Router } from 'express';
 
 import { handleContact } from './contact-handler';
 import { readContactConfig } from './env';
-import { createGmailMailer } from './mailer';
+import { createResendMailer } from './mailer';
 import { createRateLimiter } from './rate-limit';
 
 /** POST /api/contact for the Express server. */
@@ -11,7 +11,7 @@ export function contactRouter(): Router {
   const deps = {
     allowedOrigins: config.allowedOrigins,
     limiter: createRateLimiter(),
-    mailer: config.gmail ? createGmailMailer(config.gmail) : null,
+    mailer: config.resend ? createResendMailer(config.resend) : null,
     log: (code: string) => console.error(`[contact] ${code}`),
   };
 

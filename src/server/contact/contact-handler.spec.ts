@@ -66,20 +66,20 @@ describe('contact handler', () => {
     expect((await post('not an object')).status).toBe(400);
   });
 
-  it('reports a missing Gmail setup as unavailable', async () => {
+  it('reports a missing email setup as unavailable', async () => {
     const { post, logs } = setup(null);
     expect((await post(note)).status).toBe(503);
     expect(logs).toEqual(['not-configured']);
   });
 
-  it('hides Gmail errors from the visitor and logs only the code', async () => {
+  it('hides send errors from the visitor and logs only the code', async () => {
     const failing = {
       send: async () => {
-        throw Object.assign(new Error('Invalid login: 535 secret details'), { code: 'EAUTH' });
+        throw Object.assign(new Error('API key is invalid: re_secret'), { code: 'resend-401' });
       },
     };
     const { post, logs } = setup(failing);
     expect(await post(note)).toEqual({ status: 502, body: { ok: false, error: 'failed' } });
-    expect(logs).toEqual(['EAUTH']);
+    expect(logs).toEqual(['resend-401']);
   });
 });

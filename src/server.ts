@@ -18,7 +18,7 @@ const angularApp = new AngularNodeAppEngine();
 app.disable('x-powered-by');
 
 /**
- * POST /api/contact: the contact note, sent to Meet's Gmail.
+ * POST /api/contact: the contact note, emailed to Meet through Resend.
  */
 app.use(contactRouter());
 
