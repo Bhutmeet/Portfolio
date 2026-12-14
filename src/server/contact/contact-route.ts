@@ -1,0 +1,45 @@
+import express, { type ErrorRequestHandler, type Router } from 'express';
+
+import { handleContact } from './contact-handler';
+import { readContactConfig } from './env';
+import { createGmailMailer } from './mailer';
+import { createRateLimiter } from './rate-limit';
+
+/** POST /api/contact for the Express server. */
+export function contactRouter(): Router {
+  const config = readContactConfig();
+  const deps = {
+    allowedOrigins: config.allowedOrigins,
+    limiter: createRateLimiter(),
+    mailer: config.gmail ? createGmailMailer(config.gmail) : null,
+    log: (code: string) => console.error(`[contact] ${code}`),
+  };
+
+  const router = express.Router();
+
+  router.post('/api/contact', express.json({ limit: '16kb' }), async (req, res) => {
+    if (!req.is('application/json')) {
+      res.status(415).json({ ok: false, error: 'invalid' });
+      return;
+    }
+    const result = await handleContact(
+      { body: req.body, ip: req.ip ?? 'unknown', origin: req.get('origin') },
+      deps,
+    );
+    if (result.headers) res.set(result.headers);
+    res.status(result.status).json(result.body);
+  });
+
+  // Malformed or oversized JSON: answer in the same shape instead of Express's HTML page
+  const onBodyError: ErrorRequestHandler = (err, _req, res, next) => {
+    const status = (err as { status?: number }).status;
+    if (status === 400 || status === 413) {
+      res.status(status).json({ ok: false, error: 'invalid' });
+      return;
+    }
+    next(err);
+  };
+  router.use('/api/contact', onBodyError);
+
+  return router;
+}

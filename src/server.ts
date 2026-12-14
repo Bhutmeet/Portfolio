@@ -8,22 +8,19 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 
+import { contactRouter } from './server/contact/contact-route';
+
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
 
+app.disable('x-powered-by');
+
 /**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
+ * POST /api/contact: the contact note, sent to Meet's Gmail.
  */
+app.use(contactRouter());
 
 /**
  * Serve static files from /browser

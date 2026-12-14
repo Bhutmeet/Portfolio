@@ -14,10 +14,12 @@ export const TOPICS = [
   'just saying hi',
 ] as const;
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** Shared with the server's contact schema, so both sides accept the same notes. */
+export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const NOTE_LIMITS = { name: 100, email: 254, message: 2000 } as const;
 
 export const isNameValid = (name: string): boolean => name.trim().length > 0;
-export const isEmailValid = (email: string): boolean => EMAIL.test(email.trim());
+export const isEmailValid = (email: string): boolean => EMAIL_PATTERN.test(email.trim());
 
 /** One message covering whatever is wrong, in the design's words. */
 export function noteError(nameBad: boolean, emailBad: boolean): string {
