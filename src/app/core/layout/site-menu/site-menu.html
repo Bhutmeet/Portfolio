@@ -1,0 +1,75 @@
+<!-- overscroll-contain on the dialog and its backdrop keeps scrolling from reaching the page -->
+<dialog
+  #dialog
+  class="m-0 box-border h-full max-h-none w-full max-w-none border-0 bg-canvas p-5 text-ink backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-canvas open:flex open:flex-col open:gap-3.5 [&:modal]:overscroll-contain"
+  aria-label="Menu"
+  closedby="any"
+>
+  <div class="flex min-h-14 items-center justify-between">
+    <span class="font-display text-[22px] font-extrabold [font-stretch:112%]"
+      >Meet Bhut<span class="text-lilac">.</span></span
+    >
+    <button
+      class="inline-flex size-12 cursor-pointer items-center justify-center rounded-full border border-line bg-card text-ink"
+      type="button"
+      (click)="close()"
+      autofocus
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M6 6l12 12M18 6 6 18" />
+      </svg>
+      <span class="visually-hidden">Close menu</span>
+    </button>
+  </div>
+
+  <nav class="contents" aria-label="Menu sections">
+    <ul class="m-0 flex flex-1 list-none flex-col gap-3.5 p-0">
+      @for (tile of tiles; track tile.href) {
+        <li class="flex flex-[1_1_140px]">
+          <a
+            class="flex flex-1 tap flex-col justify-between gap-4 rounded-[26px] p-6 no-underline"
+            [class.text-night]="tile.solid"
+            [style.background]="tile.background"
+            [href]="tile.href"
+            (click)="close()"
+          >
+            @if (tile.shape === 'pill') {
+              <svg appShape kind="pill" [fill]="tile.color" width="44" height="22"></svg>
+            } @else {
+              <svg
+                appShape
+                [kind]="tile.shape"
+                [fill]="tile.color"
+                [stroke]="tile.shape === 'triangle' ? tile.color : 'none'"
+                [strokeWidth]="tile.shape === 'triangle' ? 12 : 0"
+                width="36"
+                height="36"
+              ></svg>
+            }
+            <span>
+              <span
+                class="block font-display text-[34px] leading-none font-[850] uppercase [font-stretch:112%]"
+                >{{ tile.label }}</span
+              >
+              <span
+                class="mt-1.5 block"
+                [class.text-umber]="tile.solid"
+                [class.text-ink-2]="!tile.solid"
+                >{{ tile.note }}</span
+              >
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+</dialog>

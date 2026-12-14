@@ -1,0 +1,50 @@
+@layer base {
+  :root {
+    color-scheme: light dark;
+
+    &:has(> head > meta[name='color-scheme'][content='dark']) {
+      color-scheme: dark;
+    }
+    &:has(> head > meta[name='color-scheme'][content='light']) {
+      color-scheme: light;
+    }
+  }
+
+  html {
+    background: var(--color-canvas);
+    scrollbar-color: var(--color-lilac) transparent;
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    font-size-adjust: from-font;
+    overflow-x: clip;
+    transition:
+      background-color 0.5s ease,
+      color 0.5s ease;
+  }
+
+  a {
+    text-underline-offset: 4px;
+  }
+
+  ::selection {
+    background: var(--color-yellow);
+    color: var(--color-night);
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--color-lilac);
+    outline-offset: 3px;
+    border-radius: 10px;
+  }
+}

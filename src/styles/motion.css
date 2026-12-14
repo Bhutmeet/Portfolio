@@ -1,0 +1,37 @@
+/*
+ * Scroll reveals. These need @supports and parent-state selectors, which read more
+ * clearly as plain CSS than as utilities.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Big blocks rise as they enter, where the browser supports scroll-driven animation */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .reveal-block {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+
+  /* Below 960px, headings and About chapters rise in as they enter (Reveal directive sets data-in) */
+  html.rv-on .rvm {
+    transition:
+      opacity 0.7s var(--ease-snap),
+      transform 0.9s var(--ease-snap),
+      filter 0.7s;
+  }
+  @media (max-width: 959px) {
+    html.rv-on .rvm:not([data-in]) {
+      opacity: 0;
+      transform: translateY(36px);
+      filter: blur(6px);
+    }
+  }
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+    filter: blur(8px);
+  }
+}

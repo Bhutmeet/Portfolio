@@ -1,0 +1,16 @@
+/*
+ * A parallax shape and its two animation wrappers (drop, then float) all fill the same box.
+ * Written once here instead of repeating the same five utilities on every wrapper.
+ */
+.hero-shape {
+  display: inline-block;
+  flex: none;
+  transition: transform 0.7s var(--ease-snap);
+
+  & span,
+  & svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
