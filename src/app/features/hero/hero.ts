@@ -29,21 +29,27 @@ export class Hero {
   protected readonly mailto = `mailto:${SITE.email}`;
 
   /**
-   * Where the four chips start, before they fly into the About photo frame.
-   * Positions follow the design: desktop, 761–1000px, and phone (≤760px).
+   * Where the four chips start (their top-left corner), before they fly into the About photo
+   * frame. Measured against the headline-and-buttons box in headline ems, so they hold their
+   * place beside the headline at every width. The headline's edges sit at 50% ± 2.83em.
+   * - Phone (<761px): Angular and Node.js above the headline, React and the years chip below
+   *   the buttons.
+   * - 761px up: Angular and Node.js beside the first line.
+   * - 1280px up: React and the years chip beside the last line too; narrower screens keep
+   *   them below the buttons, where the 224px years chip has room.
    */
   protected readonly anchors = [
-    { id: 0, position: 'top-24 left-[9%] max-sm:top-3.5 max-sm:left-[5%]' },
+    { id: 0, position: 'top-3.5 left-0 sm:top-[-0.19em] sm:left-[calc(50%-4.45em)]' },
+    { id: 1, position: 'top-6 left-[calc(100%-92px)] sm:top-0 sm:left-[calc(50%+3.05em)]' },
     {
-      id: 1,
+      id: 2,
       position:
-        'top-[118px] right-[22%] max-sm:top-6 max-sm:right-auto max-sm:left-[calc(100%-112px)]',
+        'top-[calc(100%-56px)] left-0 sm:left-[calc(50%-2.83em)] 2xl:top-[2.95em] 2xl:left-[calc(50%-4.2em)]',
     },
-    { id: 2, position: 'top-[470px] left-[11%] max-sm:top-[420px] max-sm:left-[6%]' },
     {
       id: 3,
       position:
-        'top-[420px] right-[21%] max-sm:right-auto max-sm:left-[calc(100%-236px)] sm:max-[1001px]:right-auto sm:max-[1001px]:left-[calc(100%-262px)]',
+        'top-[calc(100%-56px)] left-[calc(100%-224px)] sm:left-[calc(50%+2.83em-224px)] 2xl:top-[2.48em] 2xl:left-[calc(50%+3.2em)]',
     },
   ] as const;
 

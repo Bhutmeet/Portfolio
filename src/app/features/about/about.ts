@@ -85,6 +85,7 @@ const SLOTS = [
 })
 export class About {
   private readonly section = viewChild.required<ElementRef<HTMLElement>>('section');
+  private readonly frameCell = viewChild.required<ElementRef<HTMLElement>>('frameCell');
   private readonly slotEls = viewChildren<ElementRef<HTMLElement>>('slot');
   private readonly chipEls = viewChildren<ElementRef<HTMLElement>>('chip');
 
@@ -121,6 +122,9 @@ export class About {
       if (!win) return;
       let geometry: (ChipGeometry | null)[] = [];
       let frame = 0;
+      let reframe = 0;
+      /** Chips fly from the hero (motion allowed and the screen is not very tall). */
+      let fly = false;
 
       const paint = () => {
         const sy = viewport.scrollY;
@@ -138,7 +142,7 @@ export class About {
         }
       };
 
-      const measureChips = (fly: boolean) => {
+      const measureChips = () => {
         const sec = this.section().nativeElement;
         const anchors = doc.querySelectorAll<HTMLElement>('[data-chip-anchor]');
         const sy = viewport.scrollY;
@@ -168,10 +172,11 @@ export class About {
         this.pinned.set(pin);
         this.panelHeight.set(h);
         this.chapter.set(pin ? 0 : -1);
+        fly = !reduced && h <= 1400;
         // Let Angular apply the pinned layout before measuring the slots
         win.cancelAnimationFrame(frame);
         frame = win.requestAnimationFrame(() => {
-          frame = win.requestAnimationFrame(() => measureChips(!reduced && h <= 1400));
+          frame = win.requestAnimationFrame(measureChips);
         });
       };
 
@@ -180,10 +185,23 @@ export class About {
       const offFrame = viewport.onFrame(paint);
       const offResize = viewport.onResize(measure);
 
+      // The anchors and slots also move without a resize: the open chapter changes the photo
+      // row's height (a reload halfway down opens a later chapter), and the hero settles its
+      // height. Measure again whenever either box changes size.
+      const observer = new ResizeObserver(() => {
+        win.cancelAnimationFrame(reframe);
+        reframe = win.requestAnimationFrame(measureChips);
+      });
+      observer.observe(this.frameCell().nativeElement);
+      const hero = doc.getElementById('top');
+      if (hero) observer.observe(hero);
+
       destroyRef.onDestroy(() => {
         offFrame();
         offResize();
+        observer.disconnect();
         win.cancelAnimationFrame(frame);
+        win.cancelAnimationFrame(reframe);
       });
     });
   }

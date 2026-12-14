@@ -2,6 +2,14 @@
   :root {
     color-scheme: light dark;
 
+    /* The header row (66px; 76px once the section nav shows) and everything above the hero:
+       the shell's 16px top padding plus the header. The hero fills the rest of the screen. */
+    --header-h: 66px;
+    --above-hero: calc(16px + var(--header-h));
+    @media (width >= 901px) {
+      --header-h: 76px;
+    }
+
     &:has(> head > meta[name='color-scheme'][content='dark']) {
       color-scheme: dark;
     }

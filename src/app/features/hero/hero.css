@@ -1,3 +1,13 @@
+/* The headline size. Chip anchors and the arrow use it as their em, so they keep their place
+   beside the headline at every screen size (the headline is 5.66em wide). */
+:host {
+  --hero-fs: clamp(48px, 9.2vw, 132px);
+}
+
+.hero-em {
+  font-size: var(--hero-fs);
+}
+
 /*
  * A parallax shape and its two animation wrappers (drop, then float) all fill the same box.
  * Written once here instead of repeating the same five utilities on every wrapper.

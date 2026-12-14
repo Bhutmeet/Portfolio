@@ -8,6 +8,9 @@ async function openStill(page: Page) {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.locator('#contact')).toBeVisible();
+  // Contact hydrates when the browser is idle. Typing before that never reaches the form
+  // (only clicks are replayed), so wait until Angular drops its hydration marker.
+  await expect(page.locator('app-contact-note')).not.toHaveAttribute('ngh', { timeout: 15_000 });
 }
 
 async function axeViolations(page: Page) {
@@ -83,6 +86,38 @@ test.describe('layout', () => {
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
     expect(overflow).toBeLessThanOrEqual(0);
+  });
+
+  test('fills the first screen with the hero only', async ({ page }) => {
+    await openStill(page);
+    const { aboutTop, height } = await page.evaluate(() => ({
+      aboutTop: document.querySelector('#about')!.getBoundingClientRect().top,
+      height: innerHeight,
+    }));
+    expect(Math.abs(aboutTop - height)).toBeLessThanOrEqual(1);
+  });
+
+  test('starts the chips beside the headline, even after a reload part-way down', async ({
+    page,
+  }) => {
+    const chipTops = () =>
+      page.evaluate(() => {
+        const header = document.querySelector('app-site-header')!.getBoundingClientRect().bottom;
+        const hero = document.querySelector('#top')!.getBoundingClientRect().bottom;
+        return [...document.querySelectorAll('#about li > span')].map((chip) => {
+          const { top, bottom } = chip.getBoundingClientRect();
+          return top > header && bottom < hero;
+        });
+      });
+
+    await page.goto('/');
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => scrollTo(0, 1800));
+    await page.reload();
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(1000);
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await expect.poll(chipTops).toEqual([true, true, true, true]);
   });
 
   test('prerenders every section', async ({ request }) => {
