@@ -57,7 +57,7 @@
       ></textarea>
     </label>
 
-    <!-- Honeypot for the later server hand-off: invisible and unreachable for people -->
+    <!-- Honeypot: invisible and unreachable for people; the server drops notes that fill it -->
     <div class="hidden" aria-hidden="true">
       <label
         >Company<input type="text" tabindex="-1" autocomplete="off" [formField]="note.company"
@@ -70,12 +70,20 @@
   }
 
   <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
-    <p class="max-w-[34ch] text-sm text-[#5a5348]" aria-live="polite">{{ status() }}</p>
+    <p class="max-w-[34ch] text-sm text-[#5a5348]" aria-live="polite">
+      {{ status() }}
+      @if (mailto(); as href) {
+        <a class="font-bold text-night underline" [href]="href"
+          >open your email app with this note</a
+        >.
+      }
+    </p>
     <button
-      class="btn min-h-[54px] tap bg-night px-[30px] font-extrabold text-yellow"
+      class="btn min-h-[54px] tap bg-night px-[30px] font-extrabold text-yellow aria-busy:cursor-progress aria-busy:opacity-80"
       type="submit"
+      [attr.aria-busy]="sending() || null"
     >
-      Send note
+      {{ sending() ? 'Sending…' : 'Send note' }}
       <svg
         width="16"
         height="16"

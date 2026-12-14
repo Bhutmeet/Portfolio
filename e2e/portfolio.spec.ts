@@ -15,6 +15,16 @@ async function axeViolations(page: Page) {
   return violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
 }
 
+/** Fill the note the way a visitor does. */
+async function fillNote(page: Page) {
+  await page.getByLabel('my name is').fill('Asha');
+  await page.getByLabel('and my email is').fill('asha@company.com');
+  // The radios are visually hidden inside chip labels, so pick the way a visitor does
+  await page.getByText('A frontend role', { exact: true }).click();
+  await expect(page.getByRole('radio', { name: 'A frontend role' })).toBeChecked();
+  await page.getByLabel("Here's what I'd like to say").fill('Looking for an Angular lead.');
+}
+
 test.describe('accessibility', () => {
   test('has no WCAG A/AA violations in the light theme', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light' });
@@ -131,18 +141,72 @@ test.describe('contact note', () => {
     await expect(name).toHaveAttribute('aria-invalid', 'false');
   });
 
-  test('hands a valid note to the email app', async ({ page }) => {
-    await openStill(page);
-    await page.getByLabel('my name is').fill('Asha');
-    await page.getByLabel('and my email is').fill('asha@company.com');
-    // The radios are visually hidden inside chip labels, so pick the way a visitor does
-    await page.getByText('A frontend role', { exact: true }).click();
-    await expect(page.getByRole('radio', { name: 'A frontend role' })).toBeChecked();
-    await expect(page.getByText('a frontend role', { exact: true })).toBeVisible();
+  test('sends a valid note to the inbox and shows it is busy meanwhile', async ({ page }) => {
+    let release!: () => void;
+    const held = new Promise<void>((resolve) => (release = resolve));
+    let posted: Record<string, unknown> = {};
+    await page.route('**/api/contact', async (route) => {
+      posted = route.request().postDataJSON();
+      await held;
+      await route.fulfill({ json: { ok: true } });
+    });
 
-    await page.getByRole('button', { name: 'Send note' }).click();
-    await expect(page.getByText('Your email app should open with this note')).toBeVisible();
+    await openStill(page);
+    await fillNote(page);
+    const button = page.locator('#contact form button[type=submit]');
+    await button.click();
+    await expect(button).toHaveText(/Sending…/);
+    await expect(button).toHaveAttribute('aria-busy', 'true');
+
+    release();
+    await expect(page.getByText("Sent. I'll reply to asha@company.com soon.")).toBeVisible();
+    await expect(button).toHaveText(/Send note/);
+    await expect(button).not.toHaveAttribute('aria-busy');
+    expect(posted).toMatchObject({
+      name: 'Asha',
+      email: 'asha@company.com',
+      topic: 'a frontend role',
+      message: 'Looking for an Angular lead.',
+    });
+    // The message clears for the next note; who is writing stays
+    await expect(page.getByLabel("Here's what I'd like to say")).toHaveValue('');
+    await expect(page.getByLabel('my name is')).toHaveValue('Asha');
     await expect(page.locator('#note-error')).toHaveCount(0);
+  });
+
+  for (const [status, copy] of [
+    [429, /a lot of notes in a short time/],
+    [500, /did not send/],
+  ] as const) {
+    test(`offers the email app when the server answers ${status}`, async ({ page }) => {
+      await page.route('**/api/contact', (route) =>
+        route.fulfill({ status, json: { ok: false, error: 'x' } }),
+      );
+      await openStill(page);
+      await fillNote(page);
+      await page.getByRole('button', { name: 'Send note' }).click();
+      await expect(page.getByText(copy)).toBeVisible();
+      const fallback = page.getByRole('link', { name: 'open your email app with this note' });
+      await expect(fallback).toHaveAttribute(
+        'href',
+        /^mailto:.*Looking%20for%20an%20Angular%20lead/,
+      );
+      // Nothing was cleared, so the visitor can retry
+      await expect(page.getByLabel("Here's what I'd like to say")).toHaveValue(
+        'Looking for an Angular lead.',
+      );
+      expect(await axeViolations(page)).toEqual([]);
+    });
+  }
+
+  test('stops typing at the same limits the server enforces', async ({ page }) => {
+    await openStill(page);
+    await expect(page.getByLabel('my name is')).toHaveAttribute('maxlength', '100');
+    await expect(page.getByLabel('and my email is')).toHaveAttribute('maxlength', '254');
+    await expect(page.getByLabel("Here's what I'd like to say")).toHaveAttribute(
+      'maxlength',
+      '2000',
+    );
   });
 });
 
