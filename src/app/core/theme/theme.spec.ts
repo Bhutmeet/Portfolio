@@ -1,46 +1,39 @@
 import { TestBed } from '@angular/core/testing';
 
-import { nextOverride, SCHEME_STORAGE_KEY, Theme } from './theme';
-
-describe('nextOverride', () => {
-  it('stores dark when the visitor flips a light system to dark', () => {
-    expect(nextOverride(false, false)).toBe('dark');
-  });
-
-  it('stores light when the visitor flips a dark system to light', () => {
-    expect(nextOverride(true, true)).toBe('light');
-  });
-
-  it('clears the override when flipping back to the system scheme', () => {
-    // System light, override dark on screen, toggle back to light
-    expect(nextOverride(true, false)).toBeNull();
-    // System dark, override light on screen, toggle back to dark
-    expect(nextOverride(false, true)).toBeNull();
-  });
-});
+import { SCHEME_STORAGE_KEY, Theme } from './theme';
 
 describe('Theme', () => {
   let service: Theme;
+  const meta = () => document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
 
   beforeEach(() => {
     localStorage.removeItem(SCHEME_STORAGE_KEY);
+    if (!meta()) {
+      const m = document.createElement('meta');
+      m.name = 'color-scheme';
+      document.head.append(m);
+    }
+    meta()!.content = 'light dark';
     TestBed.configureTestingModule({});
     service = TestBed.inject(Theme);
   });
 
   it('follows the system when nothing is stored', () => {
-    expect(service.override()).toBeNull();
-    expect(service.dark()).toBe(service.systemDark());
+    expect(service.choice()).toBe('system');
   });
 
-  it('stores an override, then clears it when toggled back', () => {
-    const startDark = service.dark();
-    service.toggle();
-    expect(service.dark()).toBe(!startDark);
-    expect(localStorage.getItem(SCHEME_STORAGE_KEY)).toBe(startDark ? 'light' : 'dark');
+  it('stores a light or dark choice and applies it', () => {
+    service.choose('dark');
+    expect(service.choice()).toBe('dark');
+    expect(localStorage.getItem(SCHEME_STORAGE_KEY)).toBe('dark');
+    expect(meta()!.content).toBe('dark');
+  });
 
-    service.toggle();
-    expect(service.dark()).toBe(startDark);
+  it('clears the stored choice when going back to the system', () => {
+    service.choose('light');
+    service.choose('system');
+    expect(service.choice()).toBe('system');
     expect(localStorage.getItem(SCHEME_STORAGE_KEY)).toBeNull();
+    expect(meta()!.content).toBe('light dark');
   });
 });

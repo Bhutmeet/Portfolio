@@ -24,20 +24,46 @@
   </nav>
 
   <div class="flex items-center gap-2 text-[15px] xs:gap-2.5">
+    <!-- The icon follows the stored choice through CSS, so it is right before hydration -->
     <button
-      class="btn w-11 tap justify-center border border-line bg-card px-0 text-ink xs:w-12"
+      class="btn w-11 tap justify-center border border-line bg-card px-0 text-ink [anchor-name:--theme-button] xs:w-12"
       type="button"
-      (click)="theme.toggle()"
+      popovertarget="theme-menu"
     >
-      <span class="scheme-dark:hidden">
-        <span class="icon block size-5 [--icon:url(/icons/moon.svg)]" aria-hidden="true"></span>
-        <span class="visually-hidden">Switch to dark theme</span>
+      <span class="chose-light:hidden chose-dark:hidden">
+        <span class="icon block size-5 [--icon:url(/icons/monitor.svg)]" aria-hidden="true"></span>
+        <span class="visually-hidden">Theme: system</span>
       </span>
-      <span class="hidden scheme-dark:inline">
+      <span class="hidden chose-light:inline">
         <span class="icon block size-5 [--icon:url(/icons/sun.svg)]" aria-hidden="true"></span>
-        <span class="visually-hidden">Switch to light theme</span>
+        <span class="visually-hidden">Theme: light</span>
+      </span>
+      <span class="hidden chose-dark:inline">
+        <span class="icon block size-5 [--icon:url(/icons/moon.svg)]" aria-hidden="true"></span>
+        <span class="visually-hidden">Theme: dark</span>
       </span>
     </button>
+    <!-- Native popover: Esc and outside clicks close it. Without anchor positioning it sits under the header's right end -->
+    <div
+      #themeMenu
+      id="theme-menu"
+      popover
+      role="group"
+      aria-label="Theme"
+      class="inset-auto m-0 mt-2 min-w-40 rounded-3xl border border-line bg-card p-1.5 text-[15px] text-ink shadow-[0_18px_40px_-20px_var(--color-shadow)] [position-anchor:--theme-button] [position-area:bottom_span-left] not-supports-[position-area:bottom]:top-(--above-hero) not-supports-[position-area:bottom]:right-[clamp(12px,3vw,40px)]"
+    >
+      @for (option of themeOptions; track option.value) {
+        <button
+          class="flex w-full cursor-pointer items-center gap-2.5 rounded-full px-4 py-2.5 font-semibold transition-colors hover:bg-canvas-2 aria-pressed:bg-ink aria-pressed:text-canvas"
+          type="button"
+          [attr.aria-pressed]="theme.choice() === option.value"
+          (click)="choose(option.value)"
+        >
+          <span class="icon size-4.5 {{ option.icon }}" aria-hidden="true"></span>
+          {{ option.label }}
+        </button>
+      }
+    </div>
     <a class="btn tap btn-ink max-md:hidden" href="#contact">Get in touch</a>
     <button
       class="btn tap btn-ink max-xs:px-4 md:hidden"

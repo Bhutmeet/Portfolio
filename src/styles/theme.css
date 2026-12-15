@@ -2,7 +2,7 @@
  * Design tokens as Tailwind v4 theme variables.
  *
  * Colours resolve with light-dark(), so the page follows the visitor's system setting
- * without JavaScript. The header toggle writes an override into
+ * without JavaScript. The header theme menu writes an override into
  * <meta name="color-scheme">, which base.css maps onto color-scheme.
  *
  * Breakpoints follow the design (it was built desktop-first with max-width queries):
@@ -98,17 +98,6 @@
   }
 }
 
-/*
- * scheme-dark: styles for when the page is rendered dark — either an explicit dark
- * override, or no override and a dark system setting. Used for the theme toggle icons.
- */
-@custom-variant scheme-dark {
-  &:where(:root:has(> head > meta[name='color-scheme'][content='dark']) *) {
-    @slot;
-  }
-  @media (prefers-color-scheme: dark) {
-    &:where(:root:has(> head > meta[name='color-scheme'][content='light dark']) *) {
-      @slot;
-    }
-  }
-}
+/* The stored theme choice, from <meta name="color-scheme">. Picks the header icon before JS runs. */
+@custom-variant chose-light (&:where(:root:has(> head > meta[name='color-scheme'][content='light']) *));
+@custom-variant chose-dark (&:where(:root:has(> head > meta[name='color-scheme'][content='dark']) *));

@@ -1,7 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, ElementRef, inject, viewChild } from '@angular/core';
 
 import { SECTION_LINKS } from '../../site/site-info';
-import { Theme } from '../../theme/theme';
+import { Theme, ThemeChoice } from '../../theme/theme';
 import { Viewport } from '../../viewport/viewport';
 import { SiteMenu } from '../site-menu/site-menu';
 
@@ -19,4 +19,17 @@ export class SiteHeader {
   protected readonly theme = inject(Theme);
   protected readonly viewport = inject(Viewport);
   protected readonly links = SECTION_LINKS;
+
+  private readonly themeMenu = viewChild.required<ElementRef<HTMLElement>>('themeMenu');
+  protected readonly themeOptions: readonly { value: ThemeChoice; label: string; icon: string }[] =
+    [
+      { value: 'light', label: 'Light', icon: '[--icon:url(/icons/sun.svg)]' },
+      { value: 'dark', label: 'Dark', icon: '[--icon:url(/icons/moon.svg)]' },
+      { value: 'system', label: 'System', icon: '[--icon:url(/icons/monitor.svg)]' },
+    ];
+
+  protected choose(choice: ThemeChoice): void {
+    this.theme.choose(choice);
+    this.themeMenu().nativeElement.hidePopover();
+  }
 }

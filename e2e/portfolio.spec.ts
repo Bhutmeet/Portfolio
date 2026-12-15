@@ -60,22 +60,42 @@ test.describe('accessibility', () => {
 });
 
 test.describe('theme', () => {
-  test('follows the system, and the toggle choice survives a reload', async ({ page }) => {
+  test('follows the system, and a picked theme survives a reload', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light' });
     await openStill(page);
     const meta = page.locator('meta[name="color-scheme"]');
+    const menu = page.getByRole('group', { name: 'Theme' });
     await expect(meta).toHaveAttribute('content', 'light dark');
 
-    await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+    await page.getByRole('button', { name: 'Theme: system' }).click();
+    await expect(menu).toBeVisible();
+    await expect(menu.getByRole('button', { name: 'System' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(await axeViolations(page)).toEqual([]);
+
+    await menu.getByRole('button', { name: 'Dark' }).click();
+    await expect(menu).toBeHidden();
     await expect(meta).toHaveAttribute('content', 'dark');
     await page.reload();
     await expect(meta).toHaveAttribute('content', 'dark');
-    await expect(page.getByRole('button', { name: 'Switch to light theme' })).toBeVisible();
 
-    // Back to the system's choice: the stored override is cleared
-    await page.getByRole('button', { name: 'Switch to light theme' }).click();
+    // Back to the system: the stored choice is cleared
+    await page.getByRole('button', { name: 'Theme: dark' }).click();
+    await menu.getByRole('button', { name: 'System' }).click();
     await expect(meta).toHaveAttribute('content', 'light dark');
     expect(await page.evaluate(() => localStorage.getItem('color-scheme'))).toBeNull();
+  });
+
+  test('closes the theme menu with Escape and returns focus', async ({ page }) => {
+    await openStill(page);
+    const button = page.getByRole('button', { name: 'Theme: system' });
+    await button.click();
+    await page.getByRole('group', { name: 'Theme' }).getByRole('button', { name: 'Light' }).focus();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('group', { name: 'Theme' })).toBeHidden();
+    await expect(button).toBeFocused();
   });
 });
 

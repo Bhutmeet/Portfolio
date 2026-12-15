@@ -25,9 +25,8 @@ describe('App shell', () => {
     expect(root.querySelectorAll('footer')).toHaveLength(1);
   });
 
-  it('labels the theme toggle for both themes', () => {
+  it('labels the theme button for every choice', () => {
     const text = root.querySelector('header button')?.textContent ?? '';
-    expect(text).toContain('Switch to dark theme');
-    expect(text).toContain('Switch to light theme');
+    for (const choice of ['system', 'light', 'dark']) expect(text).toContain(`Theme: ${choice}`);
   });
 });
