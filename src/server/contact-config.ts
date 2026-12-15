@@ -8,13 +8,15 @@ const DEFAULT_FROM = "Meet's portfolio <onboarding@resend.dev>";
 export function parseContactConfig(env: Record<string, string | undefined>): ContactConfig {
   const apiKey = env['RESEND_API_KEY']?.trim() ?? '';
   const to = env['CONTACT_TO']?.trim() ?? '';
+  const from = env['CONTACT_FROM']?.trim() || DEFAULT_FROM;
+
   const origins = (env['ALLOWED_ORIGINS'] ?? '')
     .split(',')
-    .map((o) => o.trim())
+    .map((origin) => origin.trim())
     .filter(Boolean);
 
   return {
     allowedOrigins: origins.length ? origins : DEFAULT_ORIGINS,
-    resend: apiKey && to ? { apiKey, to, from: env['CONTACT_FROM']?.trim() || DEFAULT_FROM } : null,
+    resend: apiKey && to ? { apiKey, to, from } : null,
   };
 }

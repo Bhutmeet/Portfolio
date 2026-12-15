@@ -1,13 +1,18 @@
+import { existsSync } from 'node:fs';
+
 import express, { type ErrorRequestHandler, type Router } from 'express';
 
+import { parseContactConfig } from './contact-config';
 import { handleContact } from './contact-handler';
-import { readContactConfig } from './env';
 import { createResendMailer } from './mailer';
 import { createRateLimiter } from './rate-limit';
 
 /** POST /api/contact for the Express server. */
 export function contactRouter(): Router {
-  const config = readContactConfig();
+  // Locally a gitignored .env file; hosts set the variables directly
+  if (existsSync('.env')) process.loadEnvFile('.env');
+  const config = parseContactConfig(process.env);
+
   const deps = {
     allowedOrigins: config.allowedOrigins,
     limiter: createRateLimiter(),

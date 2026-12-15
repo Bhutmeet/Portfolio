@@ -35,13 +35,13 @@ class SendError extends Error {
 /** Resend's REST API. The key can only send mail; it gives no access to any inbox. */
 export function createResendMailer(
   config: ResendConfig,
-  fetchFn: typeof fetch = fetch,
+  fetchImpl: typeof fetch = fetch,
 ): NoteMailer {
   return {
     async send(note) {
-      let res: Response;
+      let response: Response;
       try {
-        res = await fetchFn(RESEND_URL, {
+        response = await fetchImpl(RESEND_URL, {
           method: 'POST',
           headers: {
             Authorization: `Bearer ${config.apiKey}`,
@@ -57,10 +57,12 @@ export function createResendMailer(
           }),
           signal: AbortSignal.timeout(TIMEOUT_MS),
         });
-      } catch (err) {
-        throw new SendError((err as Error | null)?.name === 'TimeoutError' ? 'timeout' : 'network');
+      } catch (error) {
+        throw new SendError(
+          (error as Error | null)?.name === 'TimeoutError' ? 'timeout' : 'network',
+        );
       }
-      if (!res.ok) throw new SendError(`resend-${res.status}`);
+      if (!response.ok) throw new SendError(`resend-${response.status}`);
     },
   };
 }

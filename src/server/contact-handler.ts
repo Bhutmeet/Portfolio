@@ -13,9 +13,10 @@ export async function handleContact(
 ): Promise<ContactResponse> {
   if (!req.origin || !deps.allowedOrigins.includes(req.origin)) return fail(403, 'forbidden');
 
-  const limit = deps.limiter.hit(req.ip);
-  if (!limit.allowed) {
-    return { ...fail(429, 'rate-limited'), headers: { 'Retry-After': String(limit.retryAfter) } };
+  const rateLimit = deps.limiter.hit(req.ip);
+  if (!rateLimit.allowed) {
+    const headers = { 'Retry-After': String(rateLimit.retryAfter) };
+    return { ...fail(429, 'rate-limited'), headers };
   }
 
   // Bots that fill the hidden field get a normal answer, so they learn nothing
@@ -23,8 +24,9 @@ export async function handleContact(
 
   const parsed = contactNoteSchema.safeParse(req.body);
   if (!parsed.success) {
-    const fields = [...new Set(parsed.error.issues.map((issue) => String(issue.path[0] ?? '')))];
-    return fail(400, 'invalid', fields.filter(Boolean));
+    const fieldNames = parsed.error.issues.map((issue) => String(issue.path[0] ?? ''));
+    const invalidFields = [...new Set(fieldNames)].filter(Boolean);
+    return fail(400, 'invalid', invalidFields);
   }
 
   if (!deps.mailer) {
@@ -35,8 +37,8 @@ export async function handleContact(
   try {
     await deps.mailer.send(parsed.data);
     return { status: 200, body: { ok: true } };
-  } catch (err) {
-    const code = (err as { code?: unknown } | null)?.code;
+  } catch (error) {
+    const code = (error as { code?: unknown } | null)?.code;
     deps.log?.(typeof code === 'string' ? code : 'send-failed');
     return fail(502, 'failed');
   }

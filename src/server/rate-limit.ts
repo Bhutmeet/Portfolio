@@ -42,6 +42,7 @@ export function createRateLimiter({
       bucket.count++;
 
       if (bucket.count <= limit) return { allowed: true, retryAfter: 0 };
+
       const secondsLeft = Math.ceil((bucket.resetAt - currentTime) / 1000);
       return { allowed: false, retryAfter: secondsLeft };
     },
