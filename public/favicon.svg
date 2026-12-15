@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#1b1915"/>
+  <!-- The m's last stem rises into the b; the dot is the wordmark's full stop -->
+  <g transform="translate(-.2 4.6) scale(.84)" fill="none" stroke="#fbf8f2" stroke-width="7">
+    <path d="M10 51V34a7 7 0 0 1 14 0v17M24 34a7 7 0 0 1 14 0M38 13v38"/>
+    <circle cx="46.5" cy="39" r="8.5"/>
+  </g>
+  <circle cx="54.9" cy="43.6" r="3.8" fill="#9b87f5"/>
+</svg>
