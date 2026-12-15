@@ -21,8 +21,6 @@ export const contactNoteSchema = z.object({
   company: z.string().optional(),
 });
 
-export type ContactNote = z.infer<typeof contactNoteSchema>;
-
 /** The honeypot field is filled: almost certainly a bot. */
 export function isHoneypotFilled(body: unknown): boolean {
   if (typeof body !== 'object' || body === null || !('company' in body)) return false;

@@ -1,5 +1,5 @@
-import { type ContactDeps, handleContact } from './contact-handler';
-import type { ContactNote } from './contact-schema';
+import type { ContactDeps, ContactNote } from './contact.model';
+import { handleContact } from './contact-handler';
 import { createRateLimiter } from './rate-limit';
 
 const ORIGIN = 'http://localhost:4200';

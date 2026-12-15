@@ -1,14 +1,7 @@
-interface RateLimitResult {
-  allowed: boolean;
-  /** Seconds until the window resets (0 when allowed). */
-  retryAfter: number;
-}
+import type { RateLimiter } from './contact.model';
 
-export interface RateLimiter {
-  hit(key: string): RateLimitResult;
-}
-
-interface Window {
+/** One visitor's count in the current window. */
+interface Bucket {
   count: number;
   resetAt: number;
 }
@@ -23,7 +16,7 @@ export function createRateLimiter({
   windowMs = 15 * 60_000,
   now = Date.now,
 }: { limit?: number; windowMs?: number; now?: () => number } = {}): RateLimiter {
-  const windows = new Map<string, Window>();
+  const windows = new Map<string, Bucket>();
 
   const sweep = (t: number) => {
     for (const [key, w] of windows) if (w.resetAt <= t) windows.delete(key);
@@ -41,7 +34,7 @@ export function createRateLimiter({
       w.count++;
       return w.count <= limit
         ? { allowed: true, retryAfter: 0 }
-        : { allowed: false, retryAfter: Math.ceil((w.resetAt - t) / 1000) };
+        : { allowed: false, retryAfter: Math.ceil((w.resetAt - t) / 1000) }; // seconds
     },
   };
 }

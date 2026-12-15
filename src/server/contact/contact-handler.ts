@@ -1,29 +1,5 @@
+import type { ContactDeps, ContactError, ContactRequest, ContactResponse } from './contact.model';
 import { contactNoteSchema, isHoneypotFilled } from './contact-schema';
-import type { NoteMailer } from './mailer';
-import type { RateLimiter } from './rate-limit';
-
-type ContactError = 'forbidden' | 'rate-limited' | 'invalid' | 'unavailable' | 'failed';
-
-interface ContactRequest {
-  body: unknown;
-  ip: string;
-  origin: string | undefined;
-}
-
-interface ContactResponse {
-  status: number;
-  body: { ok: true } | { ok: false; error: ContactError; fields?: string[] };
-  headers?: Record<string, string>;
-}
-
-export interface ContactDeps {
-  allowedOrigins: readonly string[];
-  limiter: RateLimiter;
-  /** null when email sending is not configured. */
-  mailer: NoteMailer | null;
-  /** Error codes only; never the note's contents. */
-  log?: (code: string) => void;
-}
 
 const fail = (status: number, error: ContactError, fields?: string[]): ContactResponse => ({
   status,

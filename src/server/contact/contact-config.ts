@@ -1,9 +1,4 @@
-import type { ResendConfig } from './mailer';
-
-export interface ContactConfig {
-  allowedOrigins: string[];
-  resend: ResendConfig | null;
-}
+import type { ContactConfig } from './contact.model';
 
 const DEFAULT_ORIGINS = ['http://localhost:4200', 'http://localhost:4000'];
 /** Resend's shared test sender; works without owning a domain. */

@@ -1,5 +1,5 @@
+import type { ContactNote } from './contact.model';
 import { parseContactConfig } from './contact-config';
-import type { ContactNote } from './contact-schema';
 import { createResendMailer, noteSubject, noteText } from './mailer';
 
 const note: ContactNote = {

@@ -1,15 +1,4 @@
-import type { ContactNote } from './contact-schema';
-
-export interface NoteMailer {
-  send(note: ContactNote): Promise<void>;
-}
-
-export interface ResendConfig {
-  apiKey: string;
-  /** Without a verified domain, Resend only delivers to the account's own address. */
-  to: string;
-  from: string;
-}
+import type { ContactNote, NoteMailer, ResendConfig } from './contact.model';
 
 const RESEND_URL = 'https://api.resend.com/emails';
 const TIMEOUT_MS = 10_000;

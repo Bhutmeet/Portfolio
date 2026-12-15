@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 
-import { type ContactConfig, parseContactConfig } from './contact-config';
+import type { ContactConfig } from './contact.model';
+import { parseContactConfig } from './contact-config';
 
 /**
  * Contact settings for this server. Locally a .env file is read if present (it is
