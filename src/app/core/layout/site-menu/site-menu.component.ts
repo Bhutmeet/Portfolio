@@ -1,6 +1,6 @@
 import { Component, ElementRef, viewChild } from '@angular/core';
 
-import { Shape, ShapeKind } from '../../../shared/components/shape/shape.component';
+import { Shape, ShapeKind } from '../../../shared/components/shape.component';
 
 interface MenuTile {
   href: string;

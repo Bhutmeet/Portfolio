@@ -14,8 +14,8 @@ import {
 import { pinProgress } from '../../core/motion/easing';
 import { Motion } from '../../core/motion/motion.service';
 import { Viewport } from '../../core/viewport/viewport.service';
-import { Shape, ShapeKind } from '../../shared/components/shape/shape.component';
-import { Reveal } from '../../shared/directives/reveal/reveal.directive';
+import { Shape, ShapeKind } from '../../shared/components/shape.component';
+import { Reveal } from '../../shared/directives/reveal.directive';
 import { ABOUT_CHAPTERS, HERO_CHIPS } from './about-chapters';
 import { ChipGeometry, chipGeometry, chipTransform } from './chip-flight';
 

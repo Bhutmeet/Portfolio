@@ -14,8 +14,8 @@ import { clamp, clamp01, pinProgress } from '../../core/motion/easing';
 import { Motion } from '../../core/motion/motion.service';
 import { SITE } from '../../core/site/site-info';
 import { Viewport } from '../../core/viewport/viewport.service';
-import { Shape } from '../../shared/components/shape/shape.component';
-import { Reveal } from '../../shared/directives/reveal/reveal.directive';
+import { Shape } from '../../shared/components/shape.component';
+import { Reveal } from '../../shared/directives/reveal.directive';
 import { ProjectCard } from './components/project-card/project-card.component';
 import { VISIBLE_PROJECTS } from './projects-data';
 

@@ -11,7 +11,7 @@ import {
 import { Motion } from '../../core/motion/motion.service';
 import { SITE } from '../../core/site/site-info';
 import { Viewport } from '../../core/viewport/viewport.service';
-import { Shape } from '../../shared/components/shape/shape.component';
+import { Shape } from '../../shared/components/shape.component';
 
 /** With a mouse the shapes parallax with the cursor; on touch screens they drift with scroll. */
 @Component({
