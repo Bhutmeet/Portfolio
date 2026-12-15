@@ -2,40 +2,54 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/" />
+
+    <!-- Theme: "light dark" follows the system. The script below swaps in a saved choice. -->
     <meta name="color-scheme" content="light dark" />
+
+    <!--
+      Runs before the first paint, so there is no flash of the wrong theme or the wrong
+      intro. The storage keys must match theme.ts and intro-state.ts.
+    -->
     <script>
-      // Runs before first paint and does only two things:
-      // 1. applies a stored light/dark override (no stored value = follow the system);
-      // 2. decides whether the intro loader plays in full, short, or not at all.
       (function () {
-        var d = document.documentElement,
-          m = document.querySelector('meta[name="color-scheme"]');
-        var stored = null,
-          reduce = false,
-          seen = false;
+        const root = document.documentElement;
+
+        // 1. Theme: apply the visitor's saved Light or Dark choice.
+        let savedTheme = null;
         try {
-          stored = localStorage.getItem('color-scheme');
-        } catch (e) {}
-        if (stored === 'light' || stored === 'dark') m.content = stored;
+          savedTheme = localStorage.getItem('color-scheme');
+        } catch (e) {} // storage can be blocked; then the system theme is used
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+        }
+
+        // 2. Intro loader: full on the first visit, short when already seen in this
+        //    tab, none when the visitor asks for less motion.
+        let reducedMotion = false;
+        let seenIntro = false;
         try {
-          reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          seenIntro = sessionStorage.getItem('mb-intro') === '1';
         } catch (e) {}
-        try {
-          seen = sessionStorage.getItem('mb-intro') === '1';
-        } catch (e) {}
-        d.classList.add(reduce ? 'no-intro' : seen ? 'intro-short' : 'intro');
-        if (!reduce) d.classList.add('intro-hold');
+
+        if (reducedMotion) {
+          root.classList.add('no-intro');
+        } else {
+          root.classList.add(seenIntro ? 'intro-short' : 'intro');
+          // Holds the hero's entrance animations until the loader hands over
+          root.classList.add('intro-hold');
+        }
       })();
     </script>
+
+    <!-- Search results and link previews -->
     <title>Meet Bhut · Full-Stack Software Engineer</title>
-    <base href="/" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
       content="Meet Bhut is a full-stack software engineer with 3.5+ years of experience. Angular is his strongest technology, and he has also shipped React and Node.js on live projects."
     />
-    <meta name="theme-color" content="#EEE8DC" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#16140F" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Meet Bhut · Full-Stack Software Engineer" />
     <meta
@@ -43,15 +57,25 @@
       content="Angular and MEAN stack engineer. I build. I solve. I ship."
     />
     <meta name="twitter:card" content="summary" />
+
+    <!-- Browser bar colour on phones, matching the page -->
+    <meta name="theme-color" content="#EEE8DC" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16140F" media="(prefers-color-scheme: dark)" />
+
+    <!-- Icons: the SVG comes last so modern browsers pick it over the ICO -->
     <link rel="icon" href="favicon.ico" sizes="32x32" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+    <!-- Fonts: Archivo (headings) and Schibsted Grotesk (body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Schibsted+Grotesk:wght@400..800&display=swap"
     />
+
+    <!-- Without JavaScript: no loader, and the held animations play -->
     <noscript>
       <style>
         .intro-loader {
@@ -63,6 +87,7 @@
       </style>
     </noscript>
   </head>
+
   <body>
     <app-root></app-root>
   </body>
