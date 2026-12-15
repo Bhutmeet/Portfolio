@@ -16,6 +16,7 @@ export function contactRouter(): Router {
   const deps = {
     allowedOrigins: config.allowedOrigins,
     limiter: createRateLimiter(),
+    siteLimiter: createRateLimiter({ limit: 50, windowMs: 24 * 60 * 60_000 }),
     mailer: config.resend ? createResendMailer(config.resend) : null,
     log: (code: string) => console.error(`[contact] ${code}`),
   };
@@ -35,10 +36,11 @@ export function contactRouter(): Router {
     res.status(result.status).json(result.body);
   });
 
-  // Malformed or oversized JSON: answer in the same shape instead of Express's HTML page
+  // Malformed, oversized or wrongly encoded bodies: answer in the same shape instead of
+  // Express's HTML error page
   const onBodyError: ErrorRequestHandler = (err, _req, res, next) => {
     const status = (err as { status?: number }).status;
-    if (status === 400 || status === 413) {
+    if (typeof status === 'number' && status >= 400 && status < 500) {
       res.status(status).json({ ok: false, error: 'invalid' });
       return;
     }

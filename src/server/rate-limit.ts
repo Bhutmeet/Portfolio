@@ -7,10 +7,27 @@ import type { Bucket, RateLimiter } from './contact.model';
  * Every bucket lasts the same time and new buckets go to the end of the Map, so the Map
  * stays oldest-first and cleanup can stop at the first bucket that is still running.
  */
+/**
+ * The key a visitor is counted under. An IPv6 user usually owns a whole /64 network and can
+ * rotate addresses inside it, so IPv6 is counted by that prefix.
+ */
+export function visitorKey(ip: string): string {
+  const address = ip.split('%')[0].toLowerCase();
+  if (!address.includes(':') || address.startsWith('::ffff:')) return address;
+
+  const [head, tail = ''] = address.split('::');
+  const headGroups = head ? head.split(':') : [];
+  const tailGroups = tail ? tail.split(':') : [];
+  const zeros = Array<string>(Math.max(0, 8 - headGroups.length - tailGroups.length)).fill('0');
+  const groups = [...headGroups, ...zeros, ...tailGroups];
+
+  return `${groups.slice(0, 4).join(':')}::/64`;
+}
+
 export function createRateLimiter({
   limit = 5,
   windowMs = 15 * 60_000,
-  now = Date.now,
+  now = () => performance.now(),
 }: { limit?: number; windowMs?: number; now?: () => number } = {}): RateLimiter & {
   readonly size: number;
 } {

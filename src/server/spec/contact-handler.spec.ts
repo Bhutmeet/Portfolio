@@ -11,6 +11,7 @@ function setup(mailer: ContactDeps['mailer'] | 'default' = 'default') {
   const deps: ContactDeps = {
     allowedOrigins: [ORIGIN],
     limiter: createRateLimiter({ limit: 2, now: () => 0 }),
+    siteLimiter: createRateLimiter({ limit: 3, now: () => 0 }),
     mailer:
       mailer === 'default'
         ? {
@@ -22,8 +23,8 @@ function setup(mailer: ContactDeps['mailer'] | 'default' = 'default') {
     log: (code) => logs.push(code),
   };
   // null = no Origin header (undefined would fall back to the default)
-  const post = (body: unknown, origin: string | null = ORIGIN) =>
-    handleContact({ body, ip: '1.2.3.4', origin: origin ?? undefined }, deps);
+  const post = (body: unknown, origin: string | null = ORIGIN, ip = '1.2.3.4') =>
+    handleContact({ body, ip, origin: origin ?? undefined }, deps);
   return { post, sent, logs };
 }
 
@@ -35,11 +36,30 @@ describe('contact handler', () => {
     expect(sent[0].email).toBe('asha@company.com');
   });
 
-  it('refuses other sites and requests without an origin', async () => {
-    const { post, sent } = setup();
+  it('refuses other sites and requests without an origin, and logs it', async () => {
+    const { post, sent, logs } = setup();
     expect((await post(note, 'https://evil.example')).status).toBe(403);
     expect((await post(note, null)).status).toBe(403);
     expect(sent).toHaveLength(0);
+    expect(logs).toEqual(['forbidden-origin', 'forbidden-origin']);
+  });
+
+  it('counts IPv6 addresses in the same /64 as one visitor', async () => {
+    const { post } = setup();
+    await post(note, ORIGIN, '2001:db8:1:2::a');
+    await post(note, ORIGIN, '2001:db8:1:2::b');
+    expect((await post(note, ORIGIN, '2001:db8:1:2:ffff::c')).status).toBe(429);
+  });
+
+  it('caps notes across all visitors', async () => {
+    const { post, sent, logs } = setup();
+    for (const ip of ['1.1.1.1', '2.2.2.2', '3.3.3.3'])
+      expect((await post(note, ORIGIN, ip)).status).toBe(200);
+    const capped = await post(note, ORIGIN, '4.4.4.4');
+    expect(capped.status).toBe(429);
+    expect(capped.headers?.['Retry-After']).toBeDefined();
+    expect(sent).toHaveLength(3);
+    expect(logs).toEqual(['site-limit']);
   });
 
   it('limits repeated notes and says when to retry', async () => {

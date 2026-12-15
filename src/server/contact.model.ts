@@ -34,7 +34,10 @@ export interface RateLimiter {
 
 export interface ContactDeps {
   allowedOrigins: readonly string[];
+  /** Per visitor */
   limiter: RateLimiter;
+  /** All visitors together, so a script with many addresses can't burn the email quota */
+  siteLimiter: RateLimiter;
   /** null when email sending is not configured. */
   mailer: NoteMailer | null;
   /** Error codes only; never the note's contents. */

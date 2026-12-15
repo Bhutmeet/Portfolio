@@ -1,4 +1,24 @@
-import { createRateLimiter } from '../rate-limit';
+import { createRateLimiter, visitorKey } from '../rate-limit';
+
+describe('visitor key', () => {
+  it('keeps IPv4 addresses as they are', () => {
+    expect(visitorKey('203.0.113.7')).toBe('203.0.113.7');
+    expect(visitorKey('::ffff:203.0.113.7')).toBe('::ffff:203.0.113.7');
+  });
+
+  it('counts IPv6 by its /64 network', () => {
+    const key = visitorKey('2001:db8:1:2:aaaa:bbbb:cccc:dddd');
+    expect(key).toBe('2001:db8:1:2::/64');
+    expect(visitorKey('2001:DB8:1:2::1')).toBe(key);
+    expect(visitorKey('2001:db8:1:3::1')).not.toBe(key);
+  });
+
+  it('expands shortened IPv6 before taking the prefix', () => {
+    expect(visitorKey('2001:db8::1')).toBe('2001:db8:0:0::/64');
+    expect(visitorKey('::1')).toBe('0:0:0:0::/64');
+    expect(visitorKey('fe80::1%eth0')).toBe('fe80:0:0:0::/64');
+  });
+});
 
 describe('rate limiter', () => {
   it('allows five notes per window, then blocks with a retry time', () => {

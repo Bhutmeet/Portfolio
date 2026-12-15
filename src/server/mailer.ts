@@ -62,6 +62,8 @@ export function createResendMailer(
           (error as Error | null)?.name === 'TimeoutError' ? 'timeout' : 'network',
         );
       }
+      // Release the connection; the reply's content is never needed
+      await response.body?.cancel().catch(() => undefined);
       if (!response.ok) throw new SendError(`resend-${response.status}`);
     },
   };
