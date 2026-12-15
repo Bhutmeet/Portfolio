@@ -1,14 +1,9 @@
 name: Deploy
 
-# Runs only from the Actions tab ("Run workflow"); pushes never deploy
+# Runs only from the Actions tab ("Run workflow"); pushes never deploy.
+# The branch picked there decides where it goes: main is production, any other branch a preview.
 on:
   workflow_dispatch:
-    inputs:
-      target:
-        description: Where to deploy
-        type: choice
-        options: [preview, production]
-        default: preview
 
 concurrency: deploy
 
@@ -18,7 +13,7 @@ jobs:
     if: github.actor == github.repository_owner
     runs-on: ubuntu-latest
     env:
-      TARGET: ${{ inputs.target }}
+      TARGET: ${{ github.ref_name == 'main' && 'production' || 'preview' }}
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
