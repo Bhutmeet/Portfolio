@@ -20,7 +20,7 @@
         let savedTheme = null;
         try {
           savedTheme = localStorage.getItem('color-scheme');
-        } catch (e) {} 
+        } catch (e) {}
         // storage can be blocked; then the system theme is used
         if (savedTheme === 'light' || savedTheme === 'dark') {
           document.querySelector('meta[name="color-scheme"]').content = savedTheme;
@@ -57,7 +57,16 @@
       property="og:description"
       content="Angular and MEAN stack engineer. I build. I solve. I ship."
     />
-    <meta name="twitter:card" content="summary" />
+    <!-- Link previews need full URLs: update these when the custom domain is added -->
+    <meta property="og:url" content="https://portfolio-ten-livid.vercel.app/" />
+    <meta property="og:image" content="https://portfolio-ten-livid.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="I build. I solve. I ship. Meet Bhut, Full-Stack Software Engineer."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Browser bar colour on phones, matching the page -->
     <meta name="theme-color" content="#EEE8DC" media="(prefers-color-scheme: light)" />

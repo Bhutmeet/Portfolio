@@ -33,12 +33,20 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npx ng test --watch=false
+      - run: npx playwright install --with-deps chromium
       - run: npm install --global vercel@latest
 
       - name: Build
         run: |
           vercel pull --yes --environment="$TARGET" --token="$VERCEL_TOKEN"
           if [ "$TARGET" = production ]; then vercel build --prod --token="$VERCEL_TOKEN"; else vercel build --token="$VERCEL_TOKEN"; fi
+
+      # Against the build that is about to ship; the contact API is mocked inside the tests
+      - name: End-to-end tests
+        run: |
+          PORT=4310 node dist/portfolio/server/server.mjs &
+          for i in $(seq 30); do curl -sf http://localhost:4310/ > /dev/null && break; sleep 1; done
+          PLAYWRIGHT_TEST_BASE_URL=http://localhost:4310 npx playwright test
 
       - name: Deploy
         run: |
