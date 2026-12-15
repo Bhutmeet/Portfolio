@@ -1,4 +1,4 @@
-import { contactNoteSchema, isHoneypotFilled } from './contact-schema';
+import { contactNoteSchema, isHoneypotFilled } from '../contact-schema';
 
 const valid = {
   name: ' Asha ',

@@ -1,4 +1,4 @@
-import { createRateLimiter } from './rate-limit';
+import { createRateLimiter } from '../rate-limit';
 
 describe('rate limiter', () => {
   it('allows five notes per window, then blocks with a retry time', () => {

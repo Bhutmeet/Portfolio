@@ -22,6 +22,12 @@ export interface NoteMailer {
   send(note: ContactNote): Promise<void>;
 }
 
+/** One visitor's note count in the current rate-limit window. */
+export interface Bucket {
+  count: number;
+  resetAt: number;
+}
+
 export interface RateLimiter {
   hit(key: string): { allowed: boolean; retryAfter: number };
 }

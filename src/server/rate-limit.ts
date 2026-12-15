@@ -1,9 +1,4 @@
-import type { RateLimiter } from './contact.model';
-
-interface Bucket {
-  count: number;
-  resetAt: number;
-}
+import type { Bucket, RateLimiter } from './contact.model';
 
 /**
  * Fixed-window limit per visitor IP, kept in memory. It resets when the server restarts and

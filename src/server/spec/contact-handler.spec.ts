@@ -1,6 +1,6 @@
-import type { ContactDeps, ContactNote } from './contact.model';
-import { handleContact } from './contact-handler';
-import { createRateLimiter } from './rate-limit';
+import type { ContactDeps, ContactNote } from '../contact.model';
+import { handleContact } from '../contact-handler';
+import { createRateLimiter } from '../rate-limit';
 
 const ORIGIN = 'http://localhost:4200';
 const note = { name: 'Asha', email: 'asha@company.com', topic: 'a full-stack role', message: 'Hi' };
