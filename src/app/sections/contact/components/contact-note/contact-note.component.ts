@@ -15,6 +15,8 @@ import {
 
 type SendState = 'idle' | 'sending' | 'sent' | 'rate-limited' | 'failed';
 
+const EMPTY_NOTE: Note = { name: '', email: '', topic: TOPICS[0], message: '', company: '' };
+
 /** Errors appear only after a send attempt. If sending fails, the email app is the fallback. */
 @Component({
   imports: [FormField],
@@ -31,13 +33,7 @@ export class ContactNote {
     label: value.charAt(0).toUpperCase() + value.slice(1),
   }));
 
-  protected readonly model = signal<Note>({
-    name: '',
-    email: '',
-    topic: TOPICS[0],
-    message: '',
-    company: '',
-  });
+  protected readonly model = signal<Note>(EMPTY_NOTE);
 
   protected readonly note = form(this.model, (p) => {
     validate(p.name, ({ value }) => (isNameValid(value()) ? undefined : { kind: 'name' }));
@@ -87,7 +83,8 @@ export class ContactNote {
         const outcome = await this.api.send(note);
         if (outcome === 'sent') {
           this.sentFrom.set(note.email.trim());
-          this.model.update((m) => ({ ...m, message: '' }));
+          this.model.set(EMPTY_NOTE);
+          this.triedToSend.set(false);
         }
         this.state.set(outcome);
       },

@@ -1,14 +1,9 @@
 name: Deploy
 
-# Runs only from the Actions tab ("Run workflow"); pushes never deploy
+# Runs only from the Actions tab ("Run workflow"); pushes never deploy.
+# The branch picked there decides where it goes: main is production, any other branch a preview.
 on:
   workflow_dispatch:
-    inputs:
-      target:
-        description: Where to deploy
-        type: choice
-        options: [preview, production]
-        default: preview
 
 concurrency: deploy
 
@@ -18,7 +13,7 @@ jobs:
     if: github.actor == github.repository_owner
     runs-on: ubuntu-latest
     env:
-      TARGET: ${{ inputs.target }}
+      TARGET: ${{ github.ref_name == 'main' && 'production' || 'preview' }}
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
@@ -33,12 +28,20 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npx ng test --watch=false
+      - run: npx playwright install --with-deps chromium
       - run: npm install --global vercel@latest
 
       - name: Build
         run: |
           vercel pull --yes --environment="$TARGET" --token="$VERCEL_TOKEN"
           if [ "$TARGET" = production ]; then vercel build --prod --token="$VERCEL_TOKEN"; else vercel build --token="$VERCEL_TOKEN"; fi
+
+      # Against the build that is about to ship; the contact API is mocked inside the tests
+      - name: End-to-end tests
+        run: |
+          PORT=4310 node dist/portfolio/server/server.mjs &
+          for i in $(seq 30); do curl -sf http://localhost:4310/ > /dev/null && break; sleep 1; done
+          PLAYWRIGHT_TEST_BASE_URL=http://localhost:4310 npx playwright test
 
       - name: Deploy
         run: |

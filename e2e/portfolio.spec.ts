@@ -282,9 +282,11 @@ test.describe('contact note', () => {
       topic: 'a frontend role',
       message: 'Looking for an Angular lead.',
     });
-    // The message clears for the next note; who is writing stays
+    // The whole form resets for the next note, with no errors on the empty fields
     await expect(page.getByLabel("Here's what I'd like to say")).toHaveValue('');
-    await expect(page.getByLabel('my name is')).toHaveValue('Asha');
+    await expect(page.getByLabel('my name is')).toHaveValue('');
+    await expect(page.getByLabel('and my email is')).toHaveValue('');
+    await expect(page.getByRole('radio', { name: 'A frontend role' })).not.toBeChecked();
     await expect(page.locator('#note-error')).toHaveCount(0);
   });
 
