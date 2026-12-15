@@ -1,15 +1,15 @@
 <form
-  class="-rotate-[1.2deg] rounded-[28px] bg-paper p-[clamp(20px,3.6vw,48px)] text-night shadow-[0_40px_70px_-36px_rgba(27,25,21,.5)] transition-[rotate] duration-500 ease-snap focus-within:rotate-0"
+  class="rotate-[-1.2deg] rounded-[28px] bg-paper p-[clamp(20px,3.6vw,48px)] text-night shadow-[0_40px_70px_-36px_rgba(27,25,21,.5)] transition-[rotate] duration-500 ease-snap focus-within:rotate-0"
   aria-labelledby="note-title"
   novalidate
   (submit)="send($event)"
 >
-  <h3 id="note-title" class="mb-[18px] font-display text-[22px] font-extrabold [font-stretch:110%]">
+  <h3 id="note-title" class="mb-4.5 font-display text-[22px] font-extrabold font-stretch-110%">
     Drop me a note
   </h3>
 
   <div
-    class="note-fields font-display text-[clamp(19px,2vw,26px)] leading-[2.1] font-bold tracking-[-0.01em] [font-stretch:104%]"
+    class="note-fields font-display text-[clamp(19px,2vw,26px)] leading-[2.1] font-bold tracking-[-0.01em] font-stretch-104%"
   >
     <p>
       Hi Meet,
@@ -35,7 +35,7 @@
       <span class="border-b-[3px] border-night bg-yellow/35 px-1.5">{{ model().topic }}</span>.
     </p>
 
-    <fieldset class="mt-2 mb-[18px]">
+    <fieldset class="mt-2 mb-4.5">
       <legend class="visually-hidden">Topic</legend>
       <div class="flex flex-wrap gap-2 font-body text-[15px] leading-[1.2] font-semibold">
         @for (topic of topics; track topic.value) {
@@ -79,7 +79,7 @@
       }
     </p>
     <button
-      class="btn min-h-[54px] tap bg-night px-[30px] font-extrabold whitespace-nowrap text-yellow aria-busy:cursor-progress aria-busy:opacity-80 max-xs:px-6"
+      class="btn min-h-13.5 tap bg-night px-7.5 font-extrabold whitespace-nowrap text-yellow aria-busy:cursor-progress aria-busy:opacity-80 max-xs:px-6"
       type="submit"
       [attr.aria-busy]="sending() || null"
     >

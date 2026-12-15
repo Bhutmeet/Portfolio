@@ -31,7 +31,7 @@
 
   <div>
     <h3
-      class="font-display text-[clamp(30px,3.4vw,50px)] leading-[0.95] font-[850] tracking-[-0.02em] uppercase [font-stretch:92%]"
+      class="font-display text-[clamp(30px,3.4vw,50px)] leading-[0.95] font-[850] tracking-[-0.02em] uppercase font-stretch-92%"
     >
       {{ p.name }}
     </h3>
@@ -45,13 +45,13 @@
       @if (p.live || p.code) {
         <div class="flex gap-2">
           @if (p.live) {
-            <a class="btn min-h-11 tap bg-night px-[18px] text-[15px] text-paper" [href]="p.live"
+            <a class="btn min-h-11 tap bg-night px-4.5 text-[15px] text-paper" [href]="p.live"
               >Live site</a
             >
           }
           @if (p.code) {
             <a
-              class="btn min-h-11 tap border-[1.5px] border-night px-[18px] text-[15px] text-night"
+              class="btn min-h-11 tap border-[1.5px] border-night px-4.5 text-[15px] text-night"
               [href]="p.code"
               >Code</a
             >

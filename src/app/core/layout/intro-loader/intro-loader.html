@@ -1,7 +1,7 @@
 @if (intro.active()) {
   <div
     #loader
-    class="intro-loader fixed inset-x-0 top-0 z-100 h-dvh cursor-pointer overflow-hidden bg-canvas [.no-intro_&]:hidden"
+    class="intro-loader fixed inset-x-0 top-0 z-100 h-dvh cursor-pointer overflow-hidden bg-canvas in-[.no-intro]:hidden"
     role="status"
     aria-label="Loading Meet Bhut's portfolio. Click or press Escape to skip."
   >
@@ -23,7 +23,7 @@
       </div>
       <div
         data-bar
-        class="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-paper-2"
+        class="absolute inset-x-0 bottom-0 h-0.75 origin-left scale-x-0 bg-paper-2"
       ></div>
     </div>
   </div>

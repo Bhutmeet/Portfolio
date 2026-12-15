@@ -1,8 +1,8 @@
 <header
-  class="flex items-center justify-between gap-2 rounded-full border border-transparent py-2 transition-[background-color,border-color,box-shadow,padding] duration-[400ms] ease-snap group-[.is-scrolled]:border-line group-[.is-scrolled]:bg-canvas/85 group-[.is-scrolled]:pr-2 group-[.is-scrolled]:pl-4 group-[.is-scrolled]:shadow-[0_18px_40px_-24px_var(--color-shadow)] group-[.is-scrolled]:backdrop-blur-[14px] xs:gap-4 xs:group-[.is-scrolled]:pl-6"
+  class="flex items-center justify-between gap-2 rounded-full border border-transparent py-2 transition-[background-color,border-color,box-shadow,padding] duration-400 ease-snap group-[.is-scrolled]:border-line group-[.is-scrolled]:bg-canvas/85 group-[.is-scrolled]:pr-2 group-[.is-scrolled]:pl-4 group-[.is-scrolled]:shadow-[0_18px_40px_-24px_var(--color-shadow)] group-[.is-scrolled]:backdrop-blur-[14px] xs:gap-4 xs:group-[.is-scrolled]:pl-6"
 >
   <a
-    class="font-display text-[22px] font-extrabold tracking-[-0.02em] whitespace-nowrap [font-stretch:112%] no-underline"
+    class="font-display text-[22px] font-extrabold tracking-[-0.02em] whitespace-nowrap font-stretch-112% no-underline"
     href="#top"
     >Meet Bhut<span class="text-lilac">.</span></a
   >
@@ -14,7 +14,7 @@
       @for (link of links; track link.href) {
         <li>
           <a
-            class="block rounded-full px-[18px] py-2.5 text-[15px] font-semibold no-underline transition-colors duration-300 hover:bg-canvas-2"
+            class="block rounded-full px-4.5 py-2.5 text-[15px] font-semibold no-underline transition-colors duration-300 hover:bg-canvas-2"
             [href]="link.href"
             >{{ link.label }}</a
           >

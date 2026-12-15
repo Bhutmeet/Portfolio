@@ -24,35 +24,35 @@ const STICKERS: readonly { kind: ShapeKind; fill: string; size: string; position
   {
     kind: 'star',
     fill: 'var(--color-lilac)',
-    size: 'size-[72px]',
-    position: '-top-[26px] -right-[26px]',
+    size: 'size-18',
+    position: '-top-6.5 -right-6.5',
   },
   {
     kind: 'triangle',
     fill: 'var(--color-teal)',
-    size: 'size-[70px]',
-    position: '-top-[26px] -right-6',
+    size: 'size-17.5',
+    position: '-top-6.5 -right-6',
   },
   {
     kind: 'diamond',
     fill: 'var(--color-yellow)',
-    size: 'size-[68px]',
+    size: 'size-17',
     position: '-top-6 -right-6',
   },
   {
     kind: 'pill',
     fill: 'var(--color-coral)',
-    size: 'h-10 w-[84px]',
-    position: '-top-[18px] -right-[34px]',
+    size: 'h-10 w-21',
+    position: '-top-4.5 -right-8.5',
   },
 ];
 
 /** Where each hero chip comes to rest around the photo. */
 const SLOTS = [
   'top-[16%] -left-10',
-  'top-[46%] -right-[52px]',
-  'bottom-[20%] -left-[30px]',
-  '-bottom-[18px] -right-5',
+  'top-[46%] -right-13',
+  'bottom-[20%] -left-7.5',
+  '-bottom-4.5 -right-5',
 ];
 
 /** On large screens the section pins and scrolling steps through the chapters; elsewhere all are open. */

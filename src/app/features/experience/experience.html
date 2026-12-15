@@ -2,7 +2,7 @@
   <div
     class="flex flex-col gap-14 rounded-[40px] bg-ink px-[clamp(24px,5vw,80px)] py-[clamp(40px,6vw,96px)] text-canvas transition-colors duration-500 xl:grid xl:grid-cols-[minmax(280px,1fr)_minmax(0,2fr)] xl:items-start xl:gap-x-[clamp(48px,6vw,96px)] xl:gap-y-0"
   >
-    <div class="xl:sticky xl:top-[120px]">
+    <div class="xl:sticky xl:top-30">
       <h2 appReveal class="heading-section">Where I've worked</h2>
       <p
         class="mt-5 max-w-[34ch] text-lg text-[color-mix(in_srgb,var(--color-canvas)_70%,var(--color-ink))]"
@@ -16,7 +16,7 @@
       </p>
     </div>
 
-    <div #list class="relative min-w-0 pl-[52px]">
+    <div #list class="relative min-w-0 pl-13">
       <ol class="flex flex-col gap-16">
         @for (role of roles; track role.company; let i = $index; let last = $last) {
           <li
@@ -26,14 +26,14 @@
           >
             @if (!last) {
               <span
-                class="absolute top-[33px] -bottom-[60px] -left-[41px] w-[3px] overflow-hidden rounded-[3px] bg-canvas/16"
+                class="absolute top-8.25 -bottom-15 -left-10.25 w-0.75 overflow-hidden rounded-[3px] bg-canvas/16"
                 aria-hidden="true"
               >
                 <span #segment class="absolute inset-0 origin-top rounded-[3px] bg-lilac"></span>
               </span>
             }
             <span
-              class="absolute top-0.5 -left-[52px] size-[25px] shadow-[0_0_0_6px_var(--color-ink)] transition-[scale] duration-500 ease-pop"
+              class="absolute top-0.5 -left-13 size-6.25 shadow-[0_0_0_6px_var(--color-ink)] transition-[scale] duration-500 ease-pop"
               [class.scale-55]="i >= lit()"
               [style.border-radius]="role.markerRadius"
               [style.background]="role.markerColor"
@@ -45,18 +45,18 @@
               {{ role.dates }}
             </p>
             <h3
-              class="mt-2 font-display text-[clamp(28px,3vw,40px)] leading-[1.05] font-extrabold tracking-[-0.02em] [font-stretch:108%]"
+              class="mt-2 font-display text-[clamp(28px,3vw,40px)] leading-[1.05] font-extrabold tracking-[-0.02em] font-stretch-108%"
             >
               {{ role.company }}
             </h3>
             <p class="mt-1.5 text-lg font-semibold">{{ role.role }}</p>
-            <ul class="mt-[18px] flex flex-col gap-2.5">
+            <ul class="mt-4.5 flex flex-col gap-2.5">
               @for (point of role.points; track $index) {
                 <li
                   class="flex gap-3.5 text-[color-mix(in_srgb,var(--color-canvas)_86%,var(--color-ink))]"
                 >
                   <span
-                    class="mt-2.5 size-[7px] flex-none rotate-45 rounded-[2px]"
+                    class="mt-2.5 size-1.75 flex-none rotate-45 rounded-xs"
                     [style.background]="role.markerColor"
                     aria-hidden="true"
                   ></span>

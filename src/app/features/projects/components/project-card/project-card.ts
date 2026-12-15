@@ -4,10 +4,10 @@ import { Component, computed, input } from '@angular/core';
 import { Project, ProjectShape } from '../../project.model';
 
 const SHAPES: Record<ProjectShape, string> = {
-  circle: 'size-[120px] rounded-full',
-  pill: 'h-[76px] w-[170px] rounded-full',
-  diamond: 'size-[100px] rounded-[18px] [transform:rotate(45deg)]',
-  square: 'size-[110px] rounded-[26px]',
+  circle: 'size-30 rounded-full',
+  pill: 'h-19 w-42.5 rounded-full',
+  diamond: 'size-25 rounded-[18px] transform-[rotate(45deg)]',
+  square: 'size-27.5 rounded-[26px]',
 };
 
 @Component({
