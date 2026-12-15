@@ -8,7 +8,7 @@ const prettier = require('eslint-config-prettier/flat');
 
 module.exports = defineConfig([
   {
-    ignores: ['dist/', 'coverage/', '.angular/', 'design/', '.claude/', '.agents/'],
+    ignores: ['dist/', 'coverage/', '.angular/', '.claude/', '.agents/'],
   },
   {
     files: ['**/*.ts'],

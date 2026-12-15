@@ -1,59 +1,78 @@
-# Portfolio
+# Meet Bhut: portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+A one-page portfolio for a full-stack engineer. It's built with Angular 22, and the page is prerendered at build time. An Express server serves that page and has one API route, which emails notes from the contact form through [Resend](https://resend.com).
 
-## Development server
+## Run it locally
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Use Node 22.22+ or 24.15+ (what Angular 22 supports).
 
 ```bash
-ng generate component component-name
+npm install
+cp .env.example .env   # then fill it in (see below)
+npm start              # http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The site works without `.env`. If the variables are missing, the contact form falls back to opening the visitor's email app.
+
+## Environment variables
+
+Set these in `.env` locally, and in the host's settings when deployed. Never commit `.env`.
+
+| Variable          | What it does                                                                              |
+| ----------------- | ----------------------------------------------------------------------------------------- |
+| `RESEND_API_KEY`  | Resend key with sending access. Without it, the contact API answers 503.                  |
+| `CONTACT_TO`      | Where notes arrive. With Resend's test sender, this must be the email you signed up with. |
+| `CONTACT_FROM`    | Optional sender. Leave it empty until you've verified a domain in Resend.                 |
+| `ALLOWED_ORIGINS` | Comma-separated origins allowed to post the form. Defaults to the local dev servers.      |
+
+## Scripts
+
+| Command                       | What it does                                                                  |
+| ----------------------------- | ----------------------------------------------------------------------------- |
+| `npm start`                   | Dev server with live reload                                                   |
+| `npm run build`               | Production build in `dist/portfolio`, with the page prerendered               |
+| `npm run serve:ssr:portfolio` | Run the built server (port 4000, or `PORT`)                                   |
+| `npm test`                    | Unit tests (Vitest)                                                           |
+| `npm run e2e`                 | Browser tests (Playwright), desktop and mobile, with axe accessibility checks |
+| `npm run lint`                | ESLint, including template accessibility rules                                |
+| `npm run format`              | Prettier, which also sorts Tailwind classes                                   |
+
+To run the browser tests against the built server instead of the dev server:
 
 ```bash
-ng generate --help
+npm run build
+PORT=4310 npm run serve:ssr:portfolio
+PLAYWRIGHT_TEST_BASE_URL=http://localhost:4310 npx playwright test
 ```
 
-## Building
+## Where things are
 
-To build the project run:
-
-```bash
-ng build
+```
+src/
+  app/
+    core/        app-wide pieces: header, menu, footer, intro loader, theme, motion, scroll
+    features/    one folder per page section: hero, about, stack, projects, experience, contact
+    shared/      the decorative Shape component and the Reveal directive
+  server/contact/  contact API: validation, rate limit, origin check, Resend mailer
+  server.ts      Express server: the contact route, static files, then Angular
+  styles/        Tailwind theme tokens, base styles, utilities, scroll motion
+public/          favicon and icons, copied into the build as they are
+e2e/             Playwright tests
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Editing content
 
-## Running unit tests
+- **Projects:** add real projects to `PROJECTS` in `src/app/features/projects/projects-data.ts`. Sample cards show until that list has entries.
+- **Experience:** `src/app/features/experience/roles-data.ts`
+- **Stack:** `src/app/features/stack/stack-data.ts`
+- **About:** `src/app/features/about/about-chapters.ts`
+- **Contact links and time zone:** `src/app/core/site/site-info.ts`
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Deploying
 
-```bash
-ng test
-```
+Before deploying, add the production domain to two places:
 
-## Running end-to-end tests
+- `ALLOWED_ORIGINS`
+- `security.allowedHosts` in `angular.json`
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+The server rejects requests from hosts that aren't listed.

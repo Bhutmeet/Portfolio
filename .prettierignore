@@ -1,8 +1,8 @@
 dist/
 coverage/
 .angular/
-design/
 .claude/
 .agents/
 package-lock.json
 skills-lock.json
+.impeccable/
