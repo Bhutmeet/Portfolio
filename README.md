@@ -70,9 +70,19 @@ e2e/             Playwright tests
 
 ## Deploying
 
-Before deploying, add the production domain to two places:
+Vercel deploys on every push, using `vercel.json`: static files from the CDN, and everything else
+(the contact API) through `api/server.mjs`, which runs the built Express server.
 
-- `ALLOWED_ORIGINS`
+- Push to `development`: a preview deployment, behind the Vercel login.
+- Merge into `main` and push: the live site.
+
+Run `npm run lint`, `npm test` and the e2e tests before merging into `main`.
+
+`RESEND_API_KEY` and `CONTACT_TO` are set in Vercel (Settings, Environment Variables) for
+Production and Preview. `*.vercel.app` addresses work with no other setup.
+
+When adding a custom domain, also add it to:
+
+- `ALLOWED_ORIGINS` in Vercel
 - `security.allowedHosts` in `angular.json`
-
-The server rejects requests from hosts that aren't listed.
+- `og:url` and `og:image` in `src/index.html`
