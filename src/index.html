@@ -20,7 +20,8 @@
         let savedTheme = null;
         try {
           savedTheme = localStorage.getItem('color-scheme');
-        } catch (e) {} // storage can be blocked; then the system theme is used
+        } catch (e) {} 
+        // storage can be blocked; then the system theme is used
         if (savedTheme === 'light' || savedTheme === 'dark') {
           document.querySelector('meta[name="color-scheme"]').content = savedTheme;
         }
@@ -45,7 +46,7 @@
     </script>
 
     <!-- Search results and link previews -->
-    <title>Meet Bhut · Full-Stack Software Engineer</title>
+    <title>Meet Bhut - Full-Stack Software Engineer</title>
     <meta
       name="description"
       content="Meet Bhut is a full-stack software engineer with 3.5+ years of experience. Angular is his strongest technology, and he has also shipped React and Node.js on live projects."
@@ -62,12 +63,10 @@
     <meta name="theme-color" content="#EEE8DC" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#16140F" media="(prefers-color-scheme: dark)" />
 
-    <!-- Icons: the SVG comes last so modern browsers pick it over the ICO -->
     <link rel="icon" href="favicon.ico" sizes="32x32" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
-    <!-- Fonts: Archivo (headings) and Schibsted Grotesk (body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
