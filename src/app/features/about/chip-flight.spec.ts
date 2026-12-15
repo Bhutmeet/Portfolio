@@ -1,7 +1,7 @@
 import { chipGeometry, chipTransform } from './chip-flight';
 
 describe('chip flight', () => {
-  const geo = { dx: 100, dy: -400, s0: 0.94, end: 800 };
+  const geo = { dx: 100, dy: -400, end: 800 };
 
   it('rests in the slot without geometry', () => {
     expect(chipTransform(null, 0, -9, -6)).toBe('rotate(-6deg)');
@@ -27,7 +27,7 @@ describe('chip flight', () => {
 
   it('measures from the slot to the anchor', () => {
     const g = chipGeometry({ left: 120, top: 200 }, { left: 900, top: 700 }, 0, 1000, 3150, 900);
-    expect(g).toEqual({ dx: -780, dy: -500, s0: 0.94, end: 1000 });
+    expect(g).toEqual({ dx: -780, dy: -500, end: 1000 });
   });
 
   it('corrects for a pinned section that is already stuck', () => {

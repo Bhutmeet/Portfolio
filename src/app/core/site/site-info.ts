@@ -1,4 +1,3 @@
-/** Contact details used across the page. */
 export const SITE = {
   name: 'Meet Bhut',
   email: 'msbhut2722@gmail.com',
@@ -6,7 +5,6 @@ export const SITE = {
   timeZone: 'Asia/Kolkata',
 } as const;
 
-/** Header and menu links, in page order. */
 export const SECTION_LINKS = [
   { href: '#about', label: 'About' },
   { href: '#stack', label: 'Stack' },

@@ -10,7 +10,6 @@ const SHAPES: Record<ProjectShape, string> = {
   square: 'size-[110px] rounded-[26px]',
 };
 
-/** One side-project card: number, status, screenshot (or a shape), summary, tags and links. */
 @Component({
   imports: [NgOptimizedImage],
   selector: 'app-project-card',

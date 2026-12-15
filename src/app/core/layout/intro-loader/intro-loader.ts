@@ -11,11 +11,7 @@ import {
 import { IntroState } from '../../intro/intro-state';
 import { LOADER_LETTERS, LOADER_TIME, loaderFrame } from './loader-geometry';
 
-/**
- * Name loader. Plays in full on the first visit of a session and from the settle point on
- * later visits; never with reduced motion (index.html decides before first paint).
- * A click or Escape skips ahead to where the name settles into one line.
- */
+/** A click or Escape skips ahead to where the name settles into one line. */
 @Component({
   imports: [NgTemplateOutlet],
   selector: 'app-intro-loader',

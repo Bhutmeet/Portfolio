@@ -8,10 +8,7 @@
   font-size: var(--hero-fs);
 }
 
-/*
- * A parallax shape and its two animation wrappers (drop, then float) all fill the same box.
- * Written once here instead of repeating the same five utilities on every wrapper.
- */
+/* A parallax shape and its two animation wrappers (drop, then float) fill the same box */
 .hero-shape {
   display: inline-block;
   flex: none;

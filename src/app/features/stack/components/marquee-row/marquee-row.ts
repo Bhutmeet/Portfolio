@@ -19,11 +19,7 @@ const DOT_SHAPES = [
   'size-3 rounded-[3px]',
 ];
 
-/**
- * One endlessly scrolling row of tool chips. The list is rendered twice so the loop is
- * seamless; the copy is hidden from assistive technology. The row stops while it is off
- * screen, and the parent pauses it on hover.
- */
+/** The list renders twice for a seamless loop; the copy is aria-hidden. Stops while off screen. */
 @Component({
   selector: 'app-marquee-row',
   host: { class: 'block' },

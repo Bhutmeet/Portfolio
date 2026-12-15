@@ -1,6 +1,5 @@
 import type { ContactNote } from './contact-schema';
 
-/** Sends a validated note to Meet. */
 export interface NoteMailer {
   send(note: ContactNote): Promise<void>;
 }

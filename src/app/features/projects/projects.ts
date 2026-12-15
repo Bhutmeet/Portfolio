@@ -21,10 +21,7 @@ import { VISIBLE_PROJECTS } from './projects-data';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-/**
- * Side projects. On wide screens the section pins and vertical scroll moves the cards
- * sideways; elsewhere the row is a native swipe with scroll snapping.
- */
+/** On wide screens the section pins and vertical scroll moves the cards sideways; elsewhere it's a native swipe. */
 @Component({
   imports: [ProjectCard, Reveal, Shape],
   selector: 'app-projects',

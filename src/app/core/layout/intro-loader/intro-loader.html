@@ -1,12 +1,11 @@
 @if (intro.active()) {
-  <!-- Hidden before first paint when the visitor prefers reduced motion (index.html sets no-intro) -->
   <div
     #loader
     class="intro-loader fixed inset-x-0 top-0 z-100 h-dvh cursor-pointer overflow-hidden bg-canvas [.no-intro_&]:hidden"
     role="status"
     aria-label="Loading Meet Bhut's portfolio. Click or press Escape to skip."
   >
-    <!-- Coral letters on the page colour, uncovered as the panel wipes up -->
+    <!-- Coral letters, uncovered as the panel above them wipes up -->
     <div class="absolute inset-0">
       @for (letter of letters; track $index) {
         <ng-container

@@ -1,14 +1,13 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { computed, inject, PLATFORM_ID, Service, signal } from '@angular/core';
 
-export type Scheme = 'light' | 'dark';
+type Scheme = 'light' | 'dark';
+// Also read by the inline script in index.html
 export const SCHEME_STORAGE_KEY = 'color-scheme';
 
 /**
- * Two-state toggle rule. The toggle flips whatever is on screen right now.
- * If the new scheme matches the system preference, the override is cleared
- * (the site goes back to following the system); otherwise the new scheme is stored.
- * Returns the override to store, or null to clear it.
+ * The toggle flips what is on screen. A result that matches the system clears the override
+ * (null), so the site follows the system again.
  */
 export function nextOverride(renderedDark: boolean, systemDark: boolean): Scheme | null {
   const target: Scheme = renderedDark ? 'light' : 'dark';
@@ -17,9 +16,8 @@ export function nextOverride(renderedDark: boolean, systemDark: boolean): Scheme
 }
 
 /**
- * Light/dark theme. The site follows the system by default; the header toggle overrides it.
- * The override lives in localStorage and in <meta name="color-scheme">, which CSS maps onto
- * color-scheme (see styles/base.css). An inline script in index.html applies it before paint.
+ * The override lives in localStorage and in <meta name="color-scheme">, which base.css maps
+ * onto color-scheme. index.html's inline script applies it before first paint.
  */
 @Service()
 export class Theme {
@@ -44,7 +42,7 @@ export class Theme {
     }
     this.override.set(this.readStored());
 
-    // Keep tabs in sync
+    // Another tab toggled the theme
     win.addEventListener('storage', (e) => {
       if (e.key !== SCHEME_STORAGE_KEY) return;
       this.override.set(this.readStored());

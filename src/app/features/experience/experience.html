@@ -35,8 +35,8 @@
             <span
               class="absolute top-0.5 -left-[52px] size-[25px] shadow-[0_0_0_6px_var(--color-ink)] transition-[scale] duration-500 ease-pop"
               [class.scale-55]="i >= lit()"
-              [style.border-radius]="role.radius"
-              [style.background]="role.color"
+              [style.border-radius]="role.markerRadius"
+              [style.background]="role.markerColor"
               aria-hidden="true"
             ></span>
             <p
@@ -57,7 +57,7 @@
                 >
                   <span
                     class="mt-2.5 size-[7px] flex-none rotate-45 rounded-[2px]"
-                    [style.background]="role.color"
+                    [style.background]="role.markerColor"
                     aria-hidden="true"
                   ></span>
                   <span>{{ point }}</span>

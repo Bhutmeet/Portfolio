@@ -17,10 +17,9 @@ import { Reveal } from '../../shared/directives/reveal/reveal';
 import { EDUCATION, ROLES } from './roles-data';
 
 /** How far through the role list the reader has scrolled, measured at 62% of the viewport. */
-export const timelineProgress = (top: number, height: number, viewportHeight: number) =>
+const timelineProgress = (top: number, height: number, viewportHeight: number) =>
   clamp01((viewportHeight * 0.62 - top) / height);
 
-/** Experience timeline: each role lights up as it passes, and the line between roles fills. */
 @Component({
   imports: [Reveal],
   selector: 'app-experience',

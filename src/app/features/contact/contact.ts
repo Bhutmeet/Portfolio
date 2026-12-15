@@ -6,7 +6,6 @@ import { Reveal } from '../../shared/directives/reveal/reveal';
 import { ContactNote } from './components/contact-note/contact-note';
 import { LocalClock } from './components/local-clock/local-clock';
 
-/** Contact: the yellow card with direct links, local time and the note. */
 @Component({
   imports: [ContactNote, LocalClock, Reveal, Shape],
   selector: 'app-contact',

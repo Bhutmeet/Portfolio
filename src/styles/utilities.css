@@ -106,6 +106,14 @@
   }
 }
 
+/* A single-colour icon from public/icons in the text colour: icon [--icon:url(/icons/x.svg)] */
+@utility icon {
+  display: inline-block;
+  flex: none;
+  background-color: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+
 /* Hides content visually but keeps it in the accessibility tree; focusable content shows on focus */
 @utility visually-hidden {
   &:where(:not(:focus-within, :active)) {

@@ -53,5 +53,4 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
   },
 ];
 
-/** The list the page shows. */
 export const VISIBLE_PROJECTS: readonly Project[] = PROJECTS.length ? PROJECTS : SAMPLE_PROJECTS;

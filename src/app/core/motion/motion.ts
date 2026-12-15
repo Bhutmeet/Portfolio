@@ -1,18 +1,14 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { inject, PLATFORM_ID, Service, signal, WritableSignal } from '@angular/core';
 
-/**
- * Motion preferences, read from media queries in the browser.
- * On the server both are false; nothing motion-related renders differently from them in templates.
- */
+/** Motion media queries. Both stay false on the server. */
 @Service()
 export class Motion {
   private readonly doc = inject(DOCUMENT);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
 
-  /** The visitor asked for reduced motion. */
   readonly reduced = signal(false);
-  /** The primary pointer can't hover (touch screens). */
+  /** The primary pointer can't hover, as on touch screens. */
   readonly touch = signal(false);
 
   constructor() {

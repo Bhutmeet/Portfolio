@@ -3,10 +3,7 @@ import { afterNextRender, Component, DestroyRef, inject, signal } from '@angular
 
 import { SITE } from '../../../../core/site/site-info';
 
-/**
- * Meet's local time. The prerendered page cannot know the time, so it shows the time zone
- * until the browser takes over, then refreshes every 30 seconds.
- */
+/** The prerendered page can't know the time, so it shows the time zone until the browser takes over. */
 @Component({
   selector: 'app-local-clock',
   template: `

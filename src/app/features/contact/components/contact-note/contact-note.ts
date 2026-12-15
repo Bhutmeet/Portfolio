@@ -15,10 +15,7 @@ import {
 
 type SendState = 'idle' | 'sending' | 'sent' | 'rate-limited' | 'failed';
 
-/**
- * "Drop me a note": a fill-in-the-blanks sentence. Errors appear only after a send attempt;
- * a valid note goes to Meet's inbox through the site's API, with the email app as a fallback.
- */
+/** Errors appear only after a send attempt. If sending fails, the email app is the fallback. */
 @Component({
   imports: [FormField],
   selector: 'app-contact-note',
@@ -51,14 +48,12 @@ export class ContactNote {
     maxLength(p.message, NOTE_LIMITS.message);
   });
 
-  /** The visitor has tried to send at least once. */
-  private readonly tried = signal(false);
+  private readonly triedToSend = signal(false);
   protected readonly state = signal<SendState>('idle');
-  /** The email the last note was sent from, for the confirmation line. */
   private readonly sentFrom = signal('');
 
-  protected readonly nameBad = computed(() => this.tried() && this.note.name().invalid());
-  protected readonly emailBad = computed(() => this.tried() && this.note.email().invalid());
+  protected readonly nameBad = computed(() => this.triedToSend() && this.note.name().invalid());
+  protected readonly emailBad = computed(() => this.triedToSend() && this.note.email().invalid());
   protected readonly error = computed(() => noteError(this.nameBad(), this.emailBad()));
   protected readonly sending = computed(() => this.state() === 'sending');
   protected readonly status = computed(() => {
@@ -75,7 +70,6 @@ export class ContactNote {
         return 'Comes straight to my inbox.';
     }
   });
-  /** The fallback link opens the visitor's email app with this note filled in. */
   protected readonly mailto = computed(() =>
     this.state() === 'failed' || this.state() === 'rate-limited'
       ? buildMailto(SITE.email, this.model())
@@ -85,7 +79,7 @@ export class ContactNote {
   protected send(event: Event): void {
     event.preventDefault();
     if (this.sending()) return;
-    this.tried.set(true);
+    this.triedToSend.set(true);
     void submit(this.note, {
       action: async () => {
         this.state.set('sending');

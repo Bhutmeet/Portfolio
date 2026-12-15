@@ -17,25 +17,9 @@ import { Viewport } from '../../core/viewport/viewport';
 import { Shape, ShapeKind } from '../../shared/components/shape/shape';
 import { Reveal } from '../../shared/directives/reveal/reveal';
 import { ABOUT_CHAPTERS, HERO_CHIPS } from './about-chapters';
-import { TextPart } from './chapter.model';
 import { ChipGeometry, chipGeometry, chipTransform } from './chip-flight';
 
-interface Segment {
-  text: string;
-  em: boolean;
-  nowrap: boolean;
-}
-
-const toSegments = (parts: readonly TextPart[]): Segment[] =>
-  parts.map((part) =>
-    typeof part === 'string'
-      ? { text: part, em: false, nowrap: false }
-      : 'em' in part
-        ? { text: part.em, em: true, nowrap: false }
-        : { text: part.nowrap, em: false, nowrap: true },
-  );
-
-/** One sticker per chapter, swapped on the photo's top-right corner. */
+/** One per chapter, swapped on the photo's top-right corner. */
 const STICKERS: readonly { kind: ShapeKind; fill: string; size: string; position: string }[] = [
   {
     kind: 'star',
@@ -71,11 +55,7 @@ const SLOTS = [
   '-bottom-[18px] -right-5',
 ];
 
-/**
- * About: the photo frame that collects the hero chips, and four chapters.
- * On large screens the section pins and scrolling steps through the chapters one at a time;
- * elsewhere all chapters are open and reveal as they scroll in.
- */
+/** On large screens the section pins and scrolling steps through the chapters; elsewhere all are open. */
 @Component({
   imports: [Shape, Reveal],
   selector: 'app-about',
@@ -89,15 +69,10 @@ export class About {
   private readonly slotEls = viewChildren<ElementRef<HTMLElement>>('slot');
   private readonly chipEls = viewChildren<ElementRef<HTMLElement>>('chip');
 
-  protected readonly chapters = ABOUT_CHAPTERS.map((c) => ({
-    ...c,
-    lead: toSegments(c.lead),
-    more: toSegments(c.more),
-  }));
+  protected readonly chapters = ABOUT_CHAPTERS;
   protected readonly chips = HERO_CHIPS.map((chip, i) => ({ ...chip, slot: SLOTS[i] }));
   protected readonly stickers = STICKERS;
 
-  /** Pinned chapter mode (large screens with motion allowed). */
   protected readonly pinned = signal(false);
   protected readonly panelHeight = signal(900);
   /** The open chapter while pinned; -1 means every chapter is open. */
@@ -123,8 +98,7 @@ export class About {
       let geometry: (ChipGeometry | null)[] = [];
       let frame = 0;
       let reframe = 0;
-      /** Chips fly from the hero (motion allowed and the screen is not very tall). */
-      let fly = false;
+      let chipsFly = false;
 
       const paint = () => {
         const sy = viewport.scrollY;
@@ -147,7 +121,7 @@ export class About {
         const anchors = doc.querySelectorAll<HTMLElement>('[data-chip-anchor]');
         const sy = viewport.scrollY;
         const secTop = sec.getBoundingClientRect().top + sy;
-        geometry = fly
+        geometry = chipsFly
           ? this.slotEls().map((slot, i) => {
               const anchor = anchors[i];
               if (!anchor) return null;
@@ -172,7 +146,7 @@ export class About {
         this.pinned.set(pin);
         this.panelHeight.set(h);
         this.chapter.set(pin ? 0 : -1);
-        fly = !reduced && h <= 1400;
+        chipsFly = !reduced && h <= 1400;
         // Let Angular apply the pinned layout before measuring the slots
         win.cancelAnimationFrame(frame);
         frame = win.requestAnimationFrame(() => {
@@ -185,9 +159,8 @@ export class About {
       const offFrame = viewport.onFrame(paint);
       const offResize = viewport.onResize(measure);
 
-      // The anchors and slots also move without a resize: the open chapter changes the photo
-      // row's height (a reload halfway down opens a later chapter), and the hero settles its
-      // height. Measure again whenever either box changes size.
+      // Anchors and slots also move without a resize: the open chapter changes the photo row's
+      // height, and the hero settles its height.
       const observer = new ResizeObserver(() => {
         win.cancelAnimationFrame(reframe);
         reframe = win.requestAnimationFrame(measureChips);

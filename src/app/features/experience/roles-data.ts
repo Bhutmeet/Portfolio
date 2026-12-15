@@ -5,8 +5,8 @@ export const ROLES: readonly Role[] = [
     company: 'Snapfix',
     role: 'Software Engineer',
     dates: 'Jul 2025 – Present',
-    color: '#9B87F5',
-    radius: '50%',
+    markerColor: '#9B87F5',
+    markerRadius: '50%',
     points: [
       'Own the frontend architecture and features of several Angular apps for Snapfix’s hotel operations platform, in a two-person team.',
       'Integrated Datadog RUM and used its data to cut load time by about one second on key pages.',
@@ -21,8 +21,8 @@ export const ROLES: readonly Role[] = [
     company: 'Seaflux Technologies',
     role: 'Software Engineer',
     dates: 'Aug 2023 – Jul 2025',
-    color: '#E8694A',
-    radius: '3px',
+    markerColor: '#E8694A',
+    markerRadius: '3px',
     points: [
       'Built and maintained production Angular apps: features, reusable components and validated forms.',
       'Refactored a legacy Node.js and MongoDB backend into feature modules: about 300 REST endpoints restructured, with Zod validation and S3 presigned-URL uploads.',
@@ -35,8 +35,8 @@ export const ROLES: readonly Role[] = [
     company: 'Tridhya Tech',
     role: 'Software Engineer Trainee',
     dates: 'Nov 2022 – May 2023',
-    color: '#2BB3A3',
-    radius: '999px',
+    markerColor: '#2BB3A3',
+    markerRadius: '999px',
     points: [
       'Contributed Angular features using TypeScript, RxJS, the Angular CLI and Angular Material.',
       'Integrated REST APIs into the frontend.',

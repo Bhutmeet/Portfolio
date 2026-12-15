@@ -1,7 +1,4 @@
-/*
- * The fill-in-the-blanks fields sit inside running text, so they are styled as underlines
- * that inherit the sentence's font. Written once here rather than on every field.
- */
+/* The fields sit inside running text: underlines that inherit the sentence's font */
 .note-fields :is(input[type='text'], input[type='email']) {
   width: 8.5em;
   max-width: 100%;

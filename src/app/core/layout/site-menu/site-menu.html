@@ -1,4 +1,4 @@
-<!-- overscroll-contain on the dialog and its backdrop keeps scrolling from reaching the page -->
+<!-- overscroll-contain on the dialog and its backdrop stops scrolling from reaching the page -->
 <dialog
   #dialog
   class="m-0 box-border h-full max-h-none w-full max-w-none border-0 bg-canvas p-5 text-ink backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-canvas open:flex open:flex-col open:gap-3.5 [&:modal]:overscroll-contain"
@@ -15,18 +15,7 @@
       (click)="close()"
       autofocus
     >
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.2"
-        stroke-linecap="round"
-        aria-hidden="true"
-      >
-        <path d="M6 6l12 12M18 6 6 18" />
-      </svg>
+      <span class="icon size-5 [--icon:url(/icons/close.svg)]" aria-hidden="true"></span>
       <span class="visually-hidden">Close menu</span>
     </button>
   </div>
@@ -43,13 +32,13 @@
             (click)="close()"
           >
             @if (tile.shape === 'pill') {
-              <svg appShape kind="pill" [fill]="tile.color" width="44" height="22"></svg>
+              <svg appShape kind="pill" [fill]="tile.shapeColor" width="44" height="22"></svg>
             } @else {
               <svg
                 appShape
                 [kind]="tile.shape"
-                [fill]="tile.color"
-                [stroke]="tile.shape === 'triangle' ? tile.color : 'none'"
+                [fill]="tile.shapeColor"
+                [stroke]="tile.shape === 'triangle' ? tile.shapeColor : 'none'"
                 [strokeWidth]="tile.shape === 'triangle' ? 12 : 0"
                 width="36"
                 height="36"

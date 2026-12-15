@@ -1,22 +1,18 @@
 import { clamp01, easeInOut, easeOutBack } from '../../motion/easing';
 
-/** The name, as the loader draws it: two rows of four letters that settle into one line. */
 export const LOADER_LETTERS = ['M', 'E', 'E', 'T', 'B', 'H', 'U', 'T'] as const;
 
-/** Key moments, in ms from the start of the full loader. */
+/** In ms from the start. A skip or a repeat visit starts at `settle`. */
 export const LOADER_TIME = {
-  /** Letters start flying into one line; a skip or a repeat visit starts here. */
   settle: 3450,
-  /** The loader starts fading and stops catching clicks; the hero entrance plays. */
   release: 4500,
-  /** The loader is gone. */
   end: 4980,
 } as const;
 
 type Letter = (typeof LOADER_LETTERS)[number];
 const ASPECT: Record<Letter, number> = { M: 0.8, E: 0.52, T: 0.52, B: 0.57, H: 0.6, U: 0.58 };
 
-/** The two rows trade height on these [time, top-row share] keys. */
+/** [time, top row's share of the height]: the two rows trade height on these keys. */
 const SPLIT_KEYS: readonly (readonly [number, number])[] = [
   [0, 0.76],
   [540, 0.76],
@@ -29,23 +25,23 @@ const SPLIT_KEYS: readonly (readonly [number, number])[] = [
   [3140, 0.5],
 ];
 
-export interface Box {
+interface Box {
   x: number;
   y: number;
   w: number;
   h: number;
 }
 
-export interface LoaderFrame {
+interface LoaderFrame {
   letters: Box[];
-  /** How far the coral panel has wiped up, 0..1. */
+  /** 0..1 */
   wipe: number;
-  /** Progress bar fill, 0..1. */
+  /** 0..1 */
   bar: number;
   opacity: number;
 }
 
-function splitAt(t: number): number {
+function topRowShareAt(t: number): number {
   for (let k = 0; k < SPLIT_KEYS.length - 1; k++) {
     const [t0, v0] = SPLIT_KEYS[k];
     const [t1, v1] = SPLIT_KEYS[k + 1];
@@ -65,18 +61,20 @@ export function loaderFrame(t: number, width: number, height: number): LoaderFra
   const gap = width < 700 ? 8 : 12;
   const word = width * 0.04;
 
-  const split = splitAt(t);
+  const split = topRowShareAt(t);
   const avail = height - 2 * pad - gap;
   const rows = [
     { bottom: pad + split * avail, h: split * avail },
     { bottom: height - pad, h: (1 - split) * avail },
   ];
 
-  // Bulge position: travels steadily, then slows to a stop by 3.3s
-  const tc = Math.min(t, 3300);
+  // The bulge travels steadily, then slows to a stop by 3.3s
+  const bulgeT = Math.min(t, 3300);
   const travel =
-    tc <= 2600 ? tc / 2500 : 2600 / 2500 + (tc - 2600) / 2500 - (tc - 2600) ** 2 / (2 * 700 * 2500);
-  const amp = easeInOut(clamp01((t - 120) / 760));
+    bulgeT <= 2600
+      ? bulgeT / 2500
+      : 2600 / 2500 + (bulgeT - 2600) / 2500 - (bulgeT - 2600) ** 2 / (2 * 700 * 2500);
+  const bulgeSize = easeInOut(clamp01((t - 120) / 760));
 
   const grid: Box[] = [];
   for (const r of [0, 1]) {
@@ -85,7 +83,7 @@ export function loaderFrame(t: number, width: number, height: number): LoaderFra
     const weights = [0, 1, 2, 3].map((j) => {
       let d = Math.abs(j + 0.5 - phase);
       d = Math.min(d, n - d);
-      return ASPECT[LOADER_LETTERS[r * 4 + j]] * (0.2 + amp * Math.exp(-(d * d) / 1.28));
+      return ASPECT[LOADER_LETTERS[r * 4 + j]] * (0.2 + bulgeSize * Math.exp(-(d * d) / 1.28));
     });
     const sum = weights.reduce((s, v) => s + v, 0);
     const usable = width - 2 * pad - 3 * gap;

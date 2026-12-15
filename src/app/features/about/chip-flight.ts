@@ -1,20 +1,18 @@
 import { clamp, clamp01, easeInOut } from '../../core/motion/easing';
 
-/** Where a chip starts relative to its resting slot, and over how much scroll it travels. */
+const START_SCALE = 0.94;
+
 export interface ChipGeometry {
   /** Offset from the slot to the hero anchor, in px. */
   dx: number;
   dy: number;
-  /** Scale at the start of the flight. */
-  s0: number;
   /** Scroll distance over which the chip flies home, in px. */
   end: number;
 }
 
 /**
- * Measure a chip's flight. `slot` and `anchor` are viewport rects; `sectionTop` is the About
- * section's top in document coordinates. When the section is pinned and already stuck, the
- * slot sits `stuck` px lower in the document than it will while the chip is flying.
+ * `anchor` and `slot` are viewport rects; `sectionTop` is in document coordinates. When the
+ * pinned section is already stuck, the slot sits `stuck` px lower than it will mid-flight.
  */
 export function chipGeometry(
   anchor: Pick<DOMRect, 'left' | 'top'>,
@@ -28,16 +26,11 @@ export function chipGeometry(
   return {
     dx: anchor.left - slot.left,
     dy: anchor.top - slot.top + stuck,
-    s0: 0.94,
     end: Math.max(200, sectionTop),
   };
 }
 
-/**
- * The chip's transform at a scroll position: it starts at the hero anchor and eases into its
- * slot, turning from r0 to r1 degrees. Without geometry (reduced motion, very tall screens)
- * the chip simply rests in its slot.
- */
+/** Eases from the hero anchor into the slot, turning from r0 to r1 degrees. No geometry: at rest. */
 export function chipTransform(
   geo: ChipGeometry | null,
   scrollY: number,
@@ -46,7 +39,7 @@ export function chipTransform(
 ): string {
   if (!geo) return `rotate(${r1}deg)`;
   const e = easeInOut(clamp01(scrollY / geo.end));
-  const scale = geo.s0 + (1 - geo.s0) * e;
+  const scale = START_SCALE + (1 - START_SCALE) * e;
   return (
     `translate(${(geo.dx * (1 - e)).toFixed(1)}px, ${(geo.dy * (1 - e)).toFixed(1)}px) ` +
     `rotate(${(r0 + (r1 - r0) * e).toFixed(2)}deg) scale(${scale.toFixed(3)})`

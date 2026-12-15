@@ -2,15 +2,15 @@ import { contactNoteSchema, isHoneypotFilled } from './contact-schema';
 import type { NoteMailer } from './mailer';
 import type { RateLimiter } from './rate-limit';
 
-export type ContactError = 'forbidden' | 'rate-limited' | 'invalid' | 'unavailable' | 'failed';
+type ContactError = 'forbidden' | 'rate-limited' | 'invalid' | 'unavailable' | 'failed';
 
-export interface ContactRequest {
+interface ContactRequest {
   body: unknown;
   ip: string;
   origin: string | undefined;
 }
 
-export interface ContactResponse {
+interface ContactResponse {
   status: number;
   body: { ok: true } | { ok: false; error: ContactError; fields?: string[] };
   headers?: Record<string, string>;
@@ -30,11 +30,7 @@ const fail = (status: number, error: ContactError, fields?: string[]): ContactRe
   body: fields ? { ok: false, error, fields } : { ok: false, error },
 });
 
-/**
- * Handles one contact note, independent of the web framework (Express now, a serverless
- * function later). Checks run cheapest first: origin, rate limit, honeypot, validation,
- * then sending.
- */
+/** Framework-free so a serverless function can reuse it. Checks run cheapest first. */
 export async function handleContact(
   req: ContactRequest,
   deps: ContactDeps,

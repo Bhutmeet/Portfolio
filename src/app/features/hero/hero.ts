@@ -13,10 +13,7 @@ import { SITE } from '../../core/site/site-info';
 import { Viewport } from '../../core/viewport/viewport';
 import { Shape } from '../../shared/components/shape/shape';
 
-/**
- * Hero: headline with the spinning O, falling and floating shapes.
- * With a mouse the shapes parallax with the cursor; on touch screens they drift with scroll.
- */
+/** With a mouse the shapes parallax with the cursor; on touch screens they drift with scroll. */
 @Component({
   imports: [Shape],
   selector: 'app-hero',
@@ -65,11 +62,11 @@ export class Hero {
       const hero = this.heroRef().nativeElement;
       const layers = [...hero.querySelectorAll<HTMLElement>('[data-px]')].map((el) => ({
         el,
-        k: Number(el.dataset['px']),
+        depth: Number(el.dataset['px']),
       }));
       const apply = (mx: number, my: number) => {
-        for (const { el, k } of layers) {
-          el.style.transform = `translate3d(${(mx * k).toFixed(1)}px, ${(my * k).toFixed(1)}px, 0)`;
+        for (const { el, depth } of layers) {
+          el.style.transform = `translate3d(${(mx * depth).toFixed(1)}px, ${(my * depth).toFixed(1)}px, 0)`;
         }
       };
 

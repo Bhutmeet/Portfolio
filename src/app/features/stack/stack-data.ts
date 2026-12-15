@@ -1,4 +1,4 @@
-export interface StackGroup {
+interface StackGroup {
   heading: string;
   /** Large entries with a colour dot. */
   primary: { name: string; color: string }[];

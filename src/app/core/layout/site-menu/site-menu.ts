@@ -7,22 +7,16 @@ interface MenuTile {
   label: string;
   note: string;
   shape: ShapeKind;
-  /** Shape colour */
-  color: string;
-  /** Tile background */
+  shapeColor: string;
   background: string;
-  /** The contact tile is solid yellow with dark text in both themes. */
+  /** Solid yellow with dark text in both themes. */
   solid?: boolean;
 }
 
 const tint = (color: string, amount: number) =>
   `color-mix(in srgb, var(--color-${color}) ${amount}%, var(--color-card))`;
 
-/**
- * Full-screen section menu for narrow screens (≤900px), built on a native modal <dialog>:
- * the browser makes the page inert, keeps focus inside, closes on Esc and returns focus
- * to the Menu button.
- */
+/** A native modal <dialog>: the browser handles inertness, focus trapping, Esc and focus return. */
 @Component({
   imports: [Shape],
   selector: 'app-site-menu',
@@ -37,7 +31,7 @@ export class SiteMenu {
       label: 'About',
       note: 'Who I am, in short',
       shape: 'star',
-      color: 'var(--color-lilac)',
+      shapeColor: 'var(--color-lilac)',
       background: tint('lilac', 30),
     },
     {
@@ -45,7 +39,7 @@ export class SiteMenu {
       label: 'Projects',
       note: 'Side projects and experiments',
       shape: 'pill',
-      color: 'var(--color-yellow)',
+      shapeColor: 'var(--color-yellow)',
       background: tint('yellow', 26),
     },
     {
@@ -53,7 +47,7 @@ export class SiteMenu {
       label: 'Stack',
       note: 'Angular, Node.js and the rest',
       shape: 'triangle',
-      color: 'var(--color-teal)',
+      shapeColor: 'var(--color-teal)',
       background: tint('teal', 28),
     },
     {
@@ -61,7 +55,7 @@ export class SiteMenu {
       label: 'Experience',
       note: 'Snapfix, Seaflux, Tridhya',
       shape: 'diamond',
-      color: 'var(--color-coral)',
+      shapeColor: 'var(--color-coral)',
       background: tint('coral', 26),
     },
     {
@@ -69,7 +63,7 @@ export class SiteMenu {
       label: 'Contact',
       note: 'Say hello in one sentence',
       shape: 'pill',
-      color: 'var(--color-night)',
+      shapeColor: 'var(--color-night)',
       background: 'var(--color-yellow)',
       solid: true,
     },

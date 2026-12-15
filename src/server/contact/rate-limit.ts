@@ -1,4 +1,4 @@
-export interface RateLimitResult {
+interface RateLimitResult {
   allowed: boolean;
   /** Seconds until the window resets (0 when allowed). */
   retryAfter: number;
