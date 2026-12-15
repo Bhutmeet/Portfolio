@@ -8,7 +8,7 @@ import {
   viewChild,
 } from '@angular/core';
 
-import { Motion } from '../../motion/motion';
+import { Motion } from '../../motion/motion.service';
 
 const TRAIL_LIFE_MS = 500;
 const TRAIL_COLOURS = [

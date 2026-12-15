@@ -1,6 +1,6 @@
 import { Component, ElementRef, viewChild } from '@angular/core';
 
-import { Shape, ShapeKind } from '../../../shared/components/shape/shape';
+import { Shape, ShapeKind } from '../../../shared/components/shape/shape.component';
 
 interface MenuTile {
   href: string;
@@ -20,7 +20,7 @@ const tint = (color: string, amount: number) =>
 @Component({
   imports: [Shape],
   selector: 'app-site-menu',
-  templateUrl: './site-menu.html',
+  templateUrl: './site-menu.component.html',
 })
 export class SiteMenu {
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');

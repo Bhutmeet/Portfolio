@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { SCHEME_STORAGE_KEY, Theme } from './theme';
+import { SCHEME_STORAGE_KEY, Theme } from './theme.service';
 
 describe('Theme', () => {
   let service: Theme;

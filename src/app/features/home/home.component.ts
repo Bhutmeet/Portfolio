@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 
-import { About } from '../about/about';
-import { Contact } from '../contact/contact';
-import { Experience } from '../experience/experience';
-import { Hero } from '../hero/hero';
-import { Projects } from '../projects/projects';
-import { Stack } from '../stack/stack';
+import { About } from '../about/about.component';
+import { Contact } from '../contact/contact.component';
+import { Experience } from '../experience/experience.component';
+import { Hero } from '../hero/hero.component';
+import { Projects } from '../projects/projects.component';
+import { Stack } from '../stack/stack.component';
 
 /**
  * The one page. Hero and About hydrate straight away (the About chips start in the hero).
@@ -18,6 +18,6 @@ import { Stack } from '../stack/stack';
 @Component({
   imports: [Hero, About, Stack, Projects, Experience, Contact],
   selector: 'app-home',
-  templateUrl: './home.html',
+  templateUrl: './home.component.html',
 })
 export class Home {}

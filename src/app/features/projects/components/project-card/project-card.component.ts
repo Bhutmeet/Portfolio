@@ -13,7 +13,7 @@ const SHAPES: Record<ProjectShape, string> = {
 @Component({
   imports: [NgOptimizedImage],
   selector: 'app-project-card',
-  templateUrl: './project-card.html',
+  templateUrl: './project-card.component.html',
   host: { class: 'contents' },
 })
 export class ProjectCard {

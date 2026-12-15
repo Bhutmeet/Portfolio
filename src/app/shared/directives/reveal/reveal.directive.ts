@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { afterNextRender, DestroyRef, Directive, ElementRef, inject } from '@angular/core';
 
-import { Motion } from '../../../core/motion/motion';
+import { Motion } from '../../../core/motion/motion.service';
 
 let observer: IntersectionObserver | null = null;
 

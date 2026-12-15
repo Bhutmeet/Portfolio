@@ -2,7 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { form, FormField, maxLength, submit, validate } from '@angular/forms/signals';
 
 import { SITE } from '../../../../core/site/site-info';
-import { ContactApi } from '../../contact-api';
+import { ContactApi } from '../../contact-api.service';
 import {
   buildMailto,
   isEmailValid,
@@ -19,8 +19,8 @@ type SendState = 'idle' | 'sending' | 'sent' | 'rate-limited' | 'failed';
 @Component({
   imports: [FormField],
   selector: 'app-contact-note',
-  styleUrl: './contact-note.css',
-  templateUrl: './contact-note.html',
+  styleUrl: './contact-note.component.css',
+  templateUrl: './contact-note.component.html',
   host: { class: 'block min-w-0 flex-[1.4_1_460px]' },
 })
 export class ContactNote {

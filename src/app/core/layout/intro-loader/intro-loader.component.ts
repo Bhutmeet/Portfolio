@@ -8,14 +8,14 @@ import {
   viewChild,
 } from '@angular/core';
 
-import { IntroState } from '../../intro/intro-state';
+import { IntroState } from '../../intro/intro-state.service';
 import { LOADER_LETTERS, LOADER_TIME, loaderFrame } from './loader-geometry';
 
 /** A click or Escape skips ahead to where the name settles into one line. */
 @Component({
   imports: [NgTemplateOutlet],
   selector: 'app-intro-loader',
-  templateUrl: './intro-loader.html',
+  templateUrl: './intro-loader.component.html',
 })
 export class IntroLoader {
   protected readonly intro = inject(IntroState);

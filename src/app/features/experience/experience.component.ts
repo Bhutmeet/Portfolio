@@ -11,9 +11,9 @@ import {
 } from '@angular/core';
 
 import { clamp01 } from '../../core/motion/easing';
-import { Motion } from '../../core/motion/motion';
-import { Viewport } from '../../core/viewport/viewport';
-import { Reveal } from '../../shared/directives/reveal/reveal';
+import { Motion } from '../../core/motion/motion.service';
+import { Viewport } from '../../core/viewport/viewport.service';
+import { Reveal } from '../../shared/directives/reveal/reveal.directive';
 import { EDUCATION, ROLES } from './roles-data';
 
 /** How far through the role list the reader has scrolled, measured at 62% of the viewport. */
@@ -23,7 +23,7 @@ const timelineProgress = (top: number, height: number, viewportHeight: number) =
 @Component({
   imports: [Reveal],
   selector: 'app-experience',
-  templateUrl: './experience.html',
+  templateUrl: './experience.component.html',
   host: { class: 'block' },
 })
 export class Experience {

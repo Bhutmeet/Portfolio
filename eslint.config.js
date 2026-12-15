@@ -39,7 +39,7 @@ module.exports = defineConfig([
   },
   {
     // The decorative-shape component renders inside an <svg>, so it is an attribute on that element
-    files: ['src/app/shared/components/shape/shape.ts'],
+    files: ['src/app/shared/components/shape/shape.component.ts'],
     rules: {
       '@angular-eslint/component-selector': [
         'error',

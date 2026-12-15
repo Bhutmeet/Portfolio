@@ -11,12 +11,12 @@ import {
 } from '@angular/core';
 
 import { clamp, clamp01, pinProgress } from '../../core/motion/easing';
-import { Motion } from '../../core/motion/motion';
+import { Motion } from '../../core/motion/motion.service';
 import { SITE } from '../../core/site/site-info';
-import { Viewport } from '../../core/viewport/viewport';
-import { Shape } from '../../shared/components/shape/shape';
-import { Reveal } from '../../shared/directives/reveal/reveal';
-import { ProjectCard } from './components/project-card/project-card';
+import { Viewport } from '../../core/viewport/viewport.service';
+import { Shape } from '../../shared/components/shape/shape.component';
+import { Reveal } from '../../shared/directives/reveal/reveal.directive';
+import { ProjectCard } from './components/project-card/project-card.component';
 import { VISIBLE_PROJECTS } from './projects-data';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -25,7 +25,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 @Component({
   imports: [ProjectCard, Reveal, Shape],
   selector: 'app-projects',
-  templateUrl: './projects.html',
+  templateUrl: './projects.component.html',
   host: { class: 'block' },
 })
 export class Projects {

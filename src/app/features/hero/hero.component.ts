@@ -8,17 +8,17 @@ import {
   viewChild,
 } from '@angular/core';
 
-import { Motion } from '../../core/motion/motion';
+import { Motion } from '../../core/motion/motion.service';
 import { SITE } from '../../core/site/site-info';
-import { Viewport } from '../../core/viewport/viewport';
-import { Shape } from '../../shared/components/shape/shape';
+import { Viewport } from '../../core/viewport/viewport.service';
+import { Shape } from '../../shared/components/shape/shape.component';
 
 /** With a mouse the shapes parallax with the cursor; on touch screens they drift with scroll. */
 @Component({
   imports: [Shape],
   selector: 'app-hero',
-  styleUrl: './hero.css',
-  templateUrl: './hero.html',
+  styleUrl: './hero.component.css',
+  templateUrl: './hero.component.html',
   host: { class: 'block' },
 })
 export class Hero {

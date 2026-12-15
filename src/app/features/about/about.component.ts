@@ -12,10 +12,10 @@ import {
 } from '@angular/core';
 
 import { pinProgress } from '../../core/motion/easing';
-import { Motion } from '../../core/motion/motion';
-import { Viewport } from '../../core/viewport/viewport';
-import { Shape, ShapeKind } from '../../shared/components/shape/shape';
-import { Reveal } from '../../shared/directives/reveal/reveal';
+import { Motion } from '../../core/motion/motion.service';
+import { Viewport } from '../../core/viewport/viewport.service';
+import { Shape, ShapeKind } from '../../shared/components/shape/shape.component';
+import { Reveal } from '../../shared/directives/reveal/reveal.directive';
 import { ABOUT_CHAPTERS, HERO_CHIPS } from './about-chapters';
 import { ChipGeometry, chipGeometry, chipTransform } from './chip-flight';
 
@@ -59,8 +59,8 @@ const SLOTS = [
 @Component({
   imports: [Shape, Reveal],
   selector: 'app-about',
-  styleUrl: './about.css',
-  templateUrl: './about.html',
+  styleUrl: './about.component.css',
+  templateUrl: './about.component.html',
   host: { class: 'block' },
 })
 export class About {
