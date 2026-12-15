@@ -17,6 +17,9 @@ const angularApp = new AngularNodeAppEngine();
 
 app.disable('x-powered-by');
 
+// Vercel's proxy puts the visitor's IP in X-Forwarded-For; locally nothing in front is trusted
+if (process.env['VERCEL']) app.set('trust proxy', 1);
+
 app.use(contactRouter());
 
 app.use(

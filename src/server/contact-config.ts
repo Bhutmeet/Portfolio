@@ -15,8 +15,14 @@ export function parseContactConfig(env: Record<string, string | undefined>): Con
     .map((origin) => origin.trim())
     .filter(Boolean);
 
+  // Vercel's own URLs for this deployment, so the form works on *.vercel.app with no setup
+  const vercelOrigins = ['VERCEL_PROJECT_PRODUCTION_URL', 'VERCEL_BRANCH_URL', 'VERCEL_URL']
+    .map((name) => env[name]?.trim())
+    .filter(Boolean)
+    .map((host) => `https://${host}`);
+
   return {
-    allowedOrigins: origins.length ? origins : DEFAULT_ORIGINS,
+    allowedOrigins: [...(origins.length ? origins : DEFAULT_ORIGINS), ...vercelOrigins],
     resend: apiKey && to ? { apiKey, to, from } : null,
   };
 }

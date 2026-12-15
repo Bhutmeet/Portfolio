@@ -100,4 +100,17 @@ describe('contact config', () => {
     expect(parsed.resend?.from).toBe('Meet <hello@meet.dev>');
     expect(parsed.allowedOrigins).toEqual(['https://a.example', 'https://b.example']);
   });
+
+  it("adds Vercel's deployment URLs to the allowed origins", () => {
+    const parsed = parseContactConfig({
+      VERCEL_PROJECT_PRODUCTION_URL: 'portfolio.vercel.app',
+      VERCEL_URL: 'portfolio-abc123.vercel.app',
+    });
+    expect(parsed.allowedOrigins).toEqual([
+      'http://localhost:4200',
+      'http://localhost:4000',
+      'https://portfolio.vercel.app',
+      'https://portfolio-abc123.vercel.app',
+    ]);
+  });
 });

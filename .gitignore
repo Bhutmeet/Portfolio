@@ -32,6 +32,9 @@ Thumbs.db
 /playwright-report/
 /playwright/.cache/
 
+# Vercel CLI project link and pulled env files
+.vercel
+
 # Local secrets (Resend API key). Only the empty example is committed.
 .env
 .env.*
