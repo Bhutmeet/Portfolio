@@ -1,40 +1,54 @@
 import type { RateLimiter } from './contact.model';
 
-/** One visitor's count in the current window. */
 interface Bucket {
   count: number;
   resetAt: number;
 }
 
 /**
- * Fixed-window limit per key (the visitor's IP), kept in memory. It resets when the server
- * restarts and is per instance on serverless hosting, which is enough to stop a script
- * from flooding the inbox.
+ * Fixed-window limit per visitor IP, kept in memory. It resets when the server restarts and
+ * is per instance on serverless hosting, which is enough to stop a script flooding the inbox.
+ *
+ * Every bucket lasts the same time and new buckets go to the end of the Map, so the Map
+ * stays oldest-first and cleanup can stop at the first bucket that is still running.
  */
 export function createRateLimiter({
   limit = 5,
   windowMs = 15 * 60_000,
   now = Date.now,
-}: { limit?: number; windowMs?: number; now?: () => number } = {}): RateLimiter {
-  const windows = new Map<string, Bucket>();
+}: { limit?: number; windowMs?: number; now?: () => number } = {}): RateLimiter & {
+  readonly size: number;
+} {
+  const buckets = new Map<string, Bucket>();
 
-  const sweep = (t: number) => {
-    for (const [key, w] of windows) if (w.resetAt <= t) windows.delete(key);
+  const dropExpired = (currentTime: number) => {
+    for (const [ip, bucket] of buckets) {
+      if (bucket.resetAt > currentTime) break;
+      buckets.delete(ip);
+    }
   };
 
   return {
-    hit(key) {
-      const t = now();
-      if (windows.size > 1000) sweep(t);
-      let w = windows.get(key);
-      if (!w || w.resetAt <= t) {
-        w = { count: 0, resetAt: t + windowMs };
-        windows.set(key, w);
+    get size() {
+      return buckets.size;
+    },
+
+    hit(ip) {
+      const currentTime = now();
+      dropExpired(currentTime);
+
+      let bucket = buckets.get(ip);
+      if (!bucket || bucket.resetAt <= currentTime) {
+        buckets.delete(ip);
+        bucket = { count: 0, resetAt: currentTime + windowMs };
+        buckets.set(ip, bucket);
       }
-      w.count++;
-      return w.count <= limit
-        ? { allowed: true, retryAfter: 0 }
-        : { allowed: false, retryAfter: Math.ceil((w.resetAt - t) / 1000) }; // seconds
+
+      bucket.count++;
+
+      if (bucket.count <= limit) return { allowed: true, retryAfter: 0 };
+      const secondsLeft = Math.ceil((bucket.resetAt - currentTime) / 1000);
+      return { allowed: false, retryAfter: secondsLeft };
     },
   };
 }
