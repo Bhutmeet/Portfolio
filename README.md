@@ -51,7 +51,7 @@ PLAYWRIGHT_TEST_BASE_URL=http://localhost:4310 npx playwright test
 src/
   app/
     core/        app-wide pieces: header, menu, footer, intro loader, theme, motion, scroll
-    features/    one folder per page section: hero, about, stack, projects, experience, contact
+    sections/    one folder per page section: hero, about, stack, projects, experience, contact
     shared/      the decorative Shape component and the Reveal directive
   server/        contact API: validation, rate limit, origin check, Resend mailer
   server.ts      Express server: the contact route, static files, then Angular
@@ -62,10 +62,10 @@ e2e/             Playwright tests
 
 ## Editing content
 
-- **Projects:** add real projects to `PROJECTS` in `src/app/features/projects/projects-data.ts`. Sample cards show until that list has entries.
-- **Experience:** `src/app/features/experience/roles-data.ts`
-- **Stack:** `src/app/features/stack/stack-data.ts`
-- **About:** `src/app/features/about/about-chapters.ts`
+- **Projects:** add real projects to `PROJECTS` in `src/app/sections/projects/projects-data.ts`. Sample cards show until that list has entries.
+- **Experience:** `src/app/sections/experience/roles-data.ts`
+- **Stack:** `src/app/sections/stack/stack-data.ts`
+- **About:** `src/app/sections/about/about-chapters.ts`
 - **Contact links and time zone:** `src/app/core/site/site-info.ts`
 
 ## Deploying
