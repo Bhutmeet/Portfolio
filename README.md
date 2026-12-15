@@ -53,7 +53,7 @@ src/
     core/        app-wide pieces: header, menu, footer, intro loader, theme, motion, scroll
     features/    one folder per page section: hero, about, stack, projects, experience, contact
     shared/      the decorative Shape component and the Reveal directive
-  server/contact/  contact API: validation, rate limit, origin check, Resend mailer
+  server/        contact API: validation, rate limit, origin check, Resend mailer
   server.ts      Express server: the contact route, static files, then Angular
   styles/        Tailwind theme tokens, base styles, utilities, scroll motion
 public/          favicon and icons, copied into the build as they are

@@ -8,7 +8,7 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 
-import { contactRouter } from './server/contact/contact-route';
+import { contactRouter } from './server/contact-route';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 

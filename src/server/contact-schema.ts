@@ -4,7 +4,7 @@ import {
   EMAIL_PATTERN,
   NOTE_LIMITS,
   TOPICS,
-} from '../../app/features/contact/components/contact-note/note-rules';
+} from '../app/features/contact/components/contact-note/note-rules';
 
 /** No control characters (they could break the email's subject line). */
 const SINGLE_LINE = /^[^\p{Cc}]*$/u;
