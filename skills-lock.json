@@ -6,12 +6,6 @@
       "source": "angular/skills",
       "sourceType": "github"
     },
-    "angular-new-app": {
-      "computedHash": "0be79572cc707eaf995feb4f3d767594765656edc5deda33b9afa5c7bb177d00",
-      "skillPath": "angular-new-app/SKILL.md",
-      "source": "angular/skills",
-      "sourceType": "github"
-    },
     "playwright-core": {
       "commit": "0560e624476a14b9e5de2a25ebc71a22cdc8a3fc",
       "computedHash": "4abf08aeedeeb728df8f386516608cd00e88ad2afe6cfe8c431bcf3f1158d364",
