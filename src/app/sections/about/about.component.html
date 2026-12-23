@@ -138,10 +138,12 @@
                     class="mt-3.5 ml-8.5 max-w-[54ch] text-lg leading-[1.6]"
                     [innerHTML]="c.lead"
                   ></p>
-                  <p
-                    class="mt-2.5 ml-8.5 max-w-[54ch] text-lg leading-[1.6] text-ink-2"
-                    [innerHTML]="c.more"
-                  ></p>
+                  @if (c.more) {
+                    <p
+                      class="mt-2.5 ml-8.5 max-w-[54ch] text-lg leading-[1.6] text-ink-2"
+                      [innerHTML]="c.more"
+                    ></p>
+                  }
                 </div>
               </div>
             </li>
