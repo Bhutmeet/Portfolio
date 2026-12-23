@@ -55,6 +55,3 @@ export const ROLES: readonly Role[] = [
     ],
   },
 ];
-
-export const EDUCATION =
-  'B.Tech in Computer Science and Engineering, Parul University, Vadodara, 2019–2023';

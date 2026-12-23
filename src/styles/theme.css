@@ -55,6 +55,10 @@
   --animate-orbit: orbit 2.4s linear infinite;
   --animate-draw: draw 1.6s 1.3s cubic-bezier(0.65, 0, 0.35, 1) both;
   --animate-marquee: marquee 48s linear infinite;
+  --animate-chip-slide: chip-slide 0.5s var(--ease-pop) both;
+  --animate-chip-pop: chip-pop 0.5s var(--ease-pop) both;
+  --animate-chip-count: chip-count 0.6s var(--ease-snap) both;
+  --animate-chip-fill: chip-fill 0.5s var(--ease-snap) both;
 
   @keyframes rise {
     from {
@@ -94,6 +98,28 @@
   @keyframes marquee {
     to {
       transform: translateX(-50%);
+    }
+  }
+
+  /* The hero chips' working parts. Each ends in the state its own classes set. */
+  @keyframes chip-slide {
+    from {
+      translate: 0;
+    }
+  }
+  @keyframes chip-pop {
+    from {
+      scale: 0;
+    }
+  }
+  @keyframes chip-count {
+    from {
+      translate: 0;
+    }
+  }
+  @keyframes chip-fill {
+    from {
+      transform: scaleX(0);
     }
   }
 }

@@ -9,6 +9,5 @@ export const SITE = {
 export const SECTION_LINKS = [
   { href: '#about', label: 'About' },
   { href: '#stack', label: 'Stack' },
-  { href: '#projects', label: 'Projects' },
   { href: '#experience', label: 'Experience' },
 ] as const;

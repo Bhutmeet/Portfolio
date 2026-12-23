@@ -62,7 +62,7 @@ e2e/             Playwright tests
 
 ## Editing content
 
-- **Projects:** add real projects to `PROJECTS` in `src/app/sections/projects/projects-data.ts`. Sample cards show until that list has entries.
+- **Projects (hidden for now):** the section is off the page until there are real projects. To bring it back, add them to `PROJECTS` in `src/app/sections/projects/projects-data.ts`, put `<app-projects />` back between Stack and Experience in `src/app/sections/home/home.component.html`, add `#projects` to `SECTION_LINKS` in `src/app/core/site/site-info.ts` and to the tiles in `src/app/core/layout/site-menu/site-menu.component.ts`, and turn its tests back on in `e2e/portfolio.spec.ts`.
 - **Experience:** `src/app/sections/experience/roles-data.ts`
 - **Stack:** `src/app/sections/stack/stack-data.ts`
 - **About:** `src/app/sections/about/about-chapters.ts`

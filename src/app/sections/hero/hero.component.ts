@@ -33,20 +33,24 @@ export class Hero {
    *   the buttons (stacked under 380px, where they cannot sit side by side).
    * - 761px up: Angular and Node.js beside the first line.
    * - 1280px up: React and the years chip beside the last line too; narrower screens keep
-   *   them below the buttons, where the 224px years chip has room.
+   *   them below the buttons, where the 206px years chip has room.
    */
   protected readonly anchors = [
-    { id: 0, position: 'top-3.5 left-0 sm:top-[-0.19em] sm:left-[calc(50%-4.45em)]' },
-    { id: 1, position: 'top-6 left-[calc(100%-92px)] sm:top-0 sm:left-[calc(50%+3.05em)]' },
+    {
+      id: 0,
+      position:
+        'top-1 left-0 sm:top-[-0.19em] sm:left-[calc(50%-4.95em)] 2xl:left-[calc(50%-4.45em)]',
+    },
+    { id: 1, position: 'top-3 left-[calc(100%-118px)] sm:top-0 sm:left-[calc(50%+3.05em)]' },
     {
       id: 2,
       position:
-        'top-[calc(100%-56px)] left-0 max-[380px]:top-[calc(100%-104px)] sm:left-[calc(50%-2.83em)] 2xl:top-[2.95em] 2xl:left-[calc(50%-4.2em)]',
+        'top-[calc(100%-56px)] left-0 max-[380px]:top-[calc(100%-126px)] sm:left-[calc(50%-2.83em)] 2xl:top-[2.95em] 2xl:left-[calc(50%-4.2em)]',
     },
     {
       id: 3,
       position:
-        'top-[calc(100%-56px)] left-[calc(100%-224px)] sm:left-[calc(50%+2.83em-224px)] 2xl:top-[2.48em] 2xl:left-[calc(50%+3.2em)]',
+        'top-[calc(100%-56px)] left-[calc(100%-206px)] max-[380px]:top-[calc(100%-70px)] sm:left-[calc(50%+2.83em-206px)] 2xl:top-[2.48em] 2xl:left-[calc(50%+3.2em)]',
     },
   ] as const;
 

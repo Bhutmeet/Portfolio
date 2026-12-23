@@ -35,14 +35,6 @@ export class SiteMenu {
       background: tint('lilac', 30),
     },
     {
-      href: '#projects',
-      label: 'Projects',
-      note: 'Side projects and experiments',
-      shape: 'pill',
-      shapeColor: 'var(--color-yellow)',
-      background: tint('yellow', 26),
-    },
-    {
       href: '#stack',
       label: 'Stack',
       note: 'Angular, Node.js and the rest',
