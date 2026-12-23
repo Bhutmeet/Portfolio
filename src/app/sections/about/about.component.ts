@@ -131,8 +131,7 @@ export class About {
                 slot.nativeElement.getBoundingClientRect(),
                 sy,
                 secTop,
-                sec.offsetHeight,
-                win.innerHeight,
+                this.pinned() ? sec.offsetHeight - win.innerHeight : 0,
               );
             })
           : [];

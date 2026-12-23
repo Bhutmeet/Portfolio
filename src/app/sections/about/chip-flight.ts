@@ -11,18 +11,18 @@ export interface ChipGeometry {
 }
 
 /**
- * `anchor` and `slot` are viewport rects; `sectionTop` is in document coordinates. When the
- * pinned section is already stuck, the slot sits `stuck` px lower than it will mid-flight.
+ * `anchor` and `slot` are viewport rects; `sectionTop` is in document coordinates. `pinLength` is
+ * how far the section stays pinned, 0 when it does not pin. When the pinned section is already
+ * stuck, the slot sits `stuck` px lower than it will mid-flight.
  */
 export function chipGeometry(
   anchor: Pick<DOMRect, 'left' | 'top'>,
   slot: Pick<DOMRect, 'left' | 'top'>,
   scrollY: number,
   sectionTop: number,
-  sectionHeight: number,
-  viewportHeight: number,
+  pinLength: number,
 ): ChipGeometry {
-  const stuck = clamp(scrollY - sectionTop, 0, Math.max(0, sectionHeight - viewportHeight));
+  const stuck = clamp(scrollY - sectionTop, 0, pinLength);
   return {
     dx: anchor.left - slot.left,
     dy: anchor.top - slot.top + stuck,
