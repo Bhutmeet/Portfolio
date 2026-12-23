@@ -173,6 +173,13 @@ test.describe('layout', () => {
     }
   });
 
+  test('offers the resume as a PDF', async ({ page, request }) => {
+    await openStill(page);
+    const href = await page.getByRole('link', { name: 'Download resume' }).getAttribute('href');
+    const response = await request.get(href!);
+    expect(response.headers()['content-type']).toContain('application/pdf');
+  });
+
   test('prerenders every section', async ({ request }) => {
     const html = await (await request.get('/')).text();
     for (const id of ['top', 'about', 'stack', 'projects', 'experience', 'contact']) {

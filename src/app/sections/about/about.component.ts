@@ -1,4 +1,4 @@
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, NgOptimizedImage } from '@angular/common';
 import {
   afterNextRender,
   Component,
@@ -57,7 +57,7 @@ const SLOTS = [
 
 /** On large screens the section pins and scrolling steps through the chapters; elsewhere all are open. */
 @Component({
-  imports: [Shape, Reveal],
+  imports: [NgOptimizedImage, Reveal, Shape],
   selector: 'app-about',
   styleUrl: './about.component.css',
   templateUrl: './about.component.html',

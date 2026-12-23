@@ -67,6 +67,8 @@ e2e/             Playwright tests
 - **Stack:** `src/app/sections/stack/stack-data.ts`
 - **About:** `src/app/sections/about/about-chapters.ts`
 - **Contact links and time zone:** `src/app/core/site/site-info.ts`
+- **Resume:** replace `public/Meet-Bhut-Resume.pdf`, keeping the file name. It is public, so leave the phone number out.
+- **Photo:** replace `public/meet-bhut.webp` (740×925, transparent background).
 
 ## Deploying
 

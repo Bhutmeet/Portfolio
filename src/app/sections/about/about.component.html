@@ -37,6 +37,16 @@
             [style.background]="photoColor()"
             aria-hidden="true"
           ></span>
+          <!-- A cut-out with a transparent background, so the chapter colour shows behind it -->
+          <span class="absolute inset-0.75 [clip-path:url(#photo-clip)]">
+            <img
+              class="size-full object-cover"
+              ngSrc="/meet-bhut.webp"
+              width="740"
+              height="925"
+              alt="Meet Bhut"
+            />
+          </span>
 
           <svg
             appShape
