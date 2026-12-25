@@ -142,11 +142,13 @@
       class="mt-11 flex flex-wrap justify-center gap-3 intro-paused motion-safe:animate-fade-up"
       style="animation-delay: 1s"
     >
-      <a class="btn btn-lg tap btn-ink" href="#experience">
+      <a class="btn btn-lg tap btn-ink [--icon-move:icon-down]" href="#experience">
         See my experience
         <span class="icon size-4.5 [--icon:url(/icons/arrow-down.svg)]" aria-hidden="true"></span>
       </a>
-      <a class="btn btn-lg tap btn-outline" [href]="mailto">Email me</a>
+      <a class="btn btn-lg tap btn-outline [--fill:var(--color-yellow)]" [href]="mailto"
+        >Email me</a
+      >
       <button
         class="btn size-13.5 tap justify-center border border-line bg-card px-0 motion-reduce:hidden"
         type="button"

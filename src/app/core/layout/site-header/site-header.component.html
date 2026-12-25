@@ -2,9 +2,11 @@
   class="flex items-center justify-between gap-2 rounded-full border border-transparent py-2 transition-[background-color,border-color,box-shadow,padding] duration-400 ease-snap group-[.is-scrolled]:border-line group-[.is-scrolled]:bg-canvas/85 group-[.is-scrolled]:pr-2 group-[.is-scrolled]:pl-4 group-[.is-scrolled]:shadow-[0_18px_40px_-24px_var(--color-shadow)] group-[.is-scrolled]:backdrop-blur-[14px] xs:gap-4 xs:group-[.is-scrolled]:pl-6"
 >
   <a
-    class="font-display text-[22px] font-extrabold tracking-[-0.02em] whitespace-nowrap font-stretch-112% no-underline"
+    class="group/logo font-display text-[22px] font-extrabold tracking-[-0.02em] whitespace-nowrap font-stretch-112% no-underline"
     href="#top"
-    >Meet Bhut<span class="text-lilac">.</span></a
+    >Meet Bhut<span class="inline-block text-lilac motion-safe:group-hover/logo:animate-hop"
+      >.</span
+    ></a
   >
 
   <nav class="max-md:hidden" aria-label="Sections">
@@ -14,7 +16,7 @@
       @for (link of links; track link.href) {
         <li>
           <a
-            class="block rounded-full px-4.5 py-2.5 text-[15px] font-semibold no-underline transition-colors duration-300 hover:bg-canvas-2"
+            class="hover-fill block rounded-full px-4.5 py-2.5 text-[15px] font-semibold no-underline [--fill-text:var(--color-ink)] [--fill:var(--color-line)]"
             [href]="link.href"
             >{{ link.label }}</a
           >
@@ -26,7 +28,7 @@
   <div class="flex items-center gap-2 text-[15px] xs:gap-2.5">
     <!-- The icon follows the stored choice through CSS, so it is right before hydration -->
     <button
-      class="btn w-11 tap justify-center border border-line bg-card px-0 text-ink [anchor-name:--theme-button] xs:w-12"
+      class="btn w-11 tap justify-center border border-line bg-card px-0 text-ink [--icon-move:icon-wiggle] [anchor-name:--theme-button] xs:w-12"
       type="button"
       popovertarget="theme-menu"
     >

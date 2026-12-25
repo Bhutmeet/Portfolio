@@ -4,7 +4,11 @@
   >
     <div class="xl:sticky xl:top-30">
       <h2 appReveal class="heading-section">Where I've worked</h2>
-      <a class="mt-7 btn tap btn-outline" [href]="resume" download>
+      <a
+        class="btn mt-7 tap btn-outline [--fill:var(--color-teal)] [--icon-move:icon-down]"
+        [href]="resume"
+        download
+      >
         Download resume
         <span class="icon size-4.5 [--icon:url(/icons/arrow-down.svg)]" aria-hidden="true"></span>
       </a>

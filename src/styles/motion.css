@@ -76,3 +76,29 @@ html.motion-paused {
     animation: none !important;
   }
 }
+
+/* Hover: an arrow leaves its slot and comes back in from the other side, like the hero titles */
+@keyframes icon-down {
+  50% {
+    mask-position: 0 20px;
+  }
+  50.01% {
+    mask-position: 0 -20px;
+  }
+}
+@keyframes icon-right {
+  50% {
+    mask-position: 20px 0;
+  }
+  50.01% {
+    mask-position: -20px 0;
+  }
+}
+@keyframes icon-wiggle {
+  30% {
+    rotate: -14deg;
+  }
+  65% {
+    rotate: 10deg;
+  }
+}

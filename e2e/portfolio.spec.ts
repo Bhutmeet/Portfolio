@@ -97,6 +97,23 @@ test.describe('hero titles', () => {
   });
 });
 
+test.describe('hover', () => {
+  test('fills a button without moving it, and stays readable', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'Touch screens have no hover');
+    await openStill(page);
+    for (const name of ['See my experience', 'Email me']) {
+      const button = page.locator('#top').getByRole('link', { name });
+      const before = await button.boundingBox();
+      await button.hover();
+      await expect
+        .poll(() => button.evaluate((el) => getComputedStyle(el, '::before').clipPath))
+        .toContain('116%');
+      await expect(button).toHaveCSS('color', 'rgb(27, 25, 21)');
+      expect(await button.boundingBox()).toEqual(before);
+    }
+  });
+});
+
 test.describe('theme', () => {
   test('follows the system, and a picked theme survives a reload', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light' });

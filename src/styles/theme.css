@@ -56,6 +56,7 @@
   --animate-draw: draw 1.6s 1.3s cubic-bezier(0.65, 0, 0.35, 1) both;
   --animate-marquee: marquee 48s linear infinite;
   --animate-title: title 10.5s infinite both;
+  --animate-hop: hop 0.5s var(--ease-snap);
 
   @keyframes rise {
     from {
@@ -82,6 +83,11 @@
   @keyframes orbit {
     to {
       transform: rotate(360deg);
+    }
+  }
+  @keyframes hop {
+    40% {
+      transform: translateY(-0.35em);
     }
   }
   @keyframes draw {

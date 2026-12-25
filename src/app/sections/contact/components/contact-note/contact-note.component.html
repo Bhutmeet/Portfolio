@@ -40,7 +40,7 @@
       <div class="flex flex-wrap gap-2 font-body text-[15px] leading-[1.2] font-semibold">
         @for (topic of topics; track topic.value) {
           <label
-            class="inline-flex min-h-11 chip-lift tap cursor-pointer items-center rounded-full border-[1.5px] border-night px-4 has-checked:bg-night has-checked:text-paper has-focus-visible:outline-[2.5px] has-focus-visible:outline-offset-[3px] has-focus-visible:outline-lilac"
+            class="inline-flex min-h-11 tap cursor-pointer items-center rounded-full border-[1.5px] border-night px-4 [--fill:var(--color-yellow)] not-has-checked:hover-fill has-checked:bg-night has-checked:text-paper has-focus-visible:outline-[2.5px] has-focus-visible:outline-offset-[3px] has-focus-visible:outline-lilac"
           >
             <input class="sr-only" type="radio" [value]="topic.value" [formField]="note.topic" />
             {{ topic.label }}
@@ -79,7 +79,7 @@
       }
     </p>
     <button
-      class="btn min-h-13.5 tap bg-night px-7.5 font-extrabold whitespace-nowrap text-yellow aria-busy:cursor-progress aria-busy:opacity-80 max-xs:px-6"
+      class="btn min-h-13.5 tap bg-night px-7.5 font-extrabold whitespace-nowrap text-yellow [--icon-move:icon-right] aria-busy:cursor-progress aria-busy:opacity-80 max-xs:px-6"
       type="submit"
       [attr.aria-busy]="sending() || null"
     >

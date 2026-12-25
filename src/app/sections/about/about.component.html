@@ -8,7 +8,9 @@
         class="photo-grid absolute inset-x-0 inset-y-[2%] rounded-4xl"
         aria-hidden="true"
       ></span>
-      <div class="relative aspect-4/5 max-h-full w-[min(100%,370px)] max-xs:w-[calc(100%-104px)]">
+      <div
+        class="group/photo relative aspect-4/5 max-h-full w-[min(100%,370px)] max-xs:w-[calc(100%-104px)]"
+      >
         <svg class="absolute" width="0" height="0" aria-hidden="true">
           <defs>
             <clipPath id="photo-clip" clipPathUnits="objectBoundingBox">
@@ -55,7 +57,7 @@
         <svg
           appShape
           kind="star"
-          class="absolute -top-6.5 -right-6.5 size-18"
+          class="absolute -top-6.5 -right-6.5 size-18 transition-[rotate] duration-700 ease-snap motion-safe:group-hover/photo:rotate-72"
           fill="var(--color-lilac)"
           stroke="var(--color-night)"
           strokeWidth="3"

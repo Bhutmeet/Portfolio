@@ -36,11 +36,17 @@ const DOT_SHAPES = [
     >
       @for (chip of chips(); track $index) {
         <li
-          class="inline-flex items-center gap-3 rounded-full border-[1.5px] px-6.5 py-3.5 font-display text-[clamp(17px,1.6vw,22px)] font-bold whitespace-nowrap font-stretch-108%"
+          class="group/chip inline-flex items-center gap-3 rounded-full border-[1.5px] px-6.5 py-3.5 font-display text-[clamp(17px,1.6vw,22px)] font-bold whitespace-nowrap font-stretch-108%"
           [class]="filled() ? 'border-line bg-card' : 'border-ink'"
           [attr.aria-hidden]="chip.copy ? 'true' : null"
         >
-          <span class="flex-none {{ chip.dot }}" aria-hidden="true"></span>{{ chip.name }}
+          <span
+            class="flex-none transition-[scale] duration-300 ease-pop motion-safe:group-hover/chip:scale-150 {{
+              chip.dot
+            }}"
+            aria-hidden="true"
+          ></span
+          >{{ chip.name }}
         </li>
       }
     </ul>

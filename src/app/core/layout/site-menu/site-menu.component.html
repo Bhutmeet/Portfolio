@@ -10,12 +10,15 @@
       >Meet Bhut<span class="text-lilac">.</span></span
     >
     <button
-      class="inline-flex size-12 cursor-pointer items-center justify-center rounded-full border border-line bg-card text-ink"
+      class="group/close inline-flex size-12 cursor-pointer items-center justify-center rounded-full border border-line bg-card text-ink"
       type="button"
       (click)="close()"
       autofocus
     >
-      <span class="icon size-5 [--icon:url(/icons/close.svg)]" aria-hidden="true"></span>
+      <span
+        class="icon size-5 transition-[rotate] duration-300 ease-snap [--icon:url(/icons/close.svg)] motion-safe:group-hover/close:rotate-90"
+        aria-hidden="true"
+      ></span>
       <span class="visually-hidden">Close menu</span>
     </button>
   </div>
@@ -25,17 +28,25 @@
       @for (tile of tiles; track tile.href) {
         <li class="flex flex-[1_1_140px]">
           <a
-            class="flex flex-1 tap flex-col justify-between gap-4 rounded-[26px] p-6 no-underline xs:gap-2 xs:px-6 xs:py-4"
+            class="group/tile flex flex-1 tap flex-col justify-between gap-4 rounded-[26px] p-6 no-underline xs:gap-2 xs:px-6 xs:py-4"
             [class.text-night]="tile.solid"
             [style.background]="tile.background"
             [href]="tile.href"
             (click)="close()"
           >
             @if (tile.shape === 'pill') {
-              <svg appShape kind="pill" [fill]="tile.shapeColor" width="44" height="22"></svg>
+              <svg
+                appShape
+                kind="pill"
+                class="origin-left transition-[scale,rotate] duration-300 ease-pop motion-safe:group-hover/tile:scale-125"
+                [fill]="tile.shapeColor"
+                width="44"
+                height="22"
+              ></svg>
             } @else {
               <svg
                 appShape
+                class="transition-[scale,rotate] duration-300 ease-pop motion-safe:group-hover/tile:scale-120 motion-safe:group-hover/tile:rotate-12"
                 [kind]="tile.shape"
                 [fill]="tile.shapeColor"
                 [stroke]="tile.shape === 'triangle' ? tile.shapeColor : 'none'"
