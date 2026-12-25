@@ -151,10 +151,17 @@ test.describe('layout', () => {
     const box = (el: Element) => el.getBoundingClientRect();
     const chipsApart = () =>
       page.evaluate(() => {
-        const [react, years] = [...document.querySelectorAll('#about li > span')]
-          .slice(2)
-          .map((c) => c.getBoundingClientRect());
-        return react.bottom <= years.top || years.bottom <= react.top || react.right <= years.left;
+        const chips = [...document.querySelectorAll('#about li > span')].map((c) =>
+          c.getBoundingClientRect(),
+        );
+        return chips.every((a, i) =>
+          chips
+            .slice(i + 1)
+            .every(
+              (b) =>
+                a.bottom <= b.top || b.bottom <= a.top || a.right <= b.left || b.right <= a.left,
+            ),
+        );
       });
     await expect.poll(chipsApart).toBe(true);
 
@@ -167,21 +174,30 @@ test.describe('layout', () => {
     // One line each: a wrapped label makes the button taller than its minimum height
     for (const [button, minHeight] of [
       [page.locator('#contact form button[type=submit]'), 54],
-      [page.getByRole('link', { name: 'Follow on LinkedIn' }), 48],
+      [page.getByRole('link', { name: 'Download resume' }), 48],
     ] as const) {
       expect(await button.evaluate((el) => el.offsetHeight)).toBeLessThanOrEqual(minHeight);
     }
   });
 
+  test('offers the resume as a PDF', async ({ page, request }) => {
+    await openStill(page);
+    const href = await page.getByRole('link', { name: 'Download resume' }).getAttribute('href');
+    const response = await request.get(href!);
+    expect(response.headers()['content-type']).toContain('application/pdf');
+  });
+
   test('prerenders every section', async ({ request }) => {
     const html = await (await request.get('/')).text();
-    for (const id of ['top', 'about', 'stack', 'projects', 'experience', 'contact']) {
+    for (const id of ['top', 'about', 'stack', 'experience', 'contact']) {
       expect(html).toContain(`id="${id}"`);
     }
+    expect(html).not.toContain('projects"');
   });
 });
 
-test.describe('projects', () => {
+// The section is hidden until there are real projects; the README says how to bring it back
+test.describe.skip('projects', () => {
   test('fills the progress bar at the last project', async ({ page, isMobile }) => {
     await page.goto('/');
     await page.keyboard.press('Escape');

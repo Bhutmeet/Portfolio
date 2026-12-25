@@ -1,4 +1,4 @@
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, NgOptimizedImage } from '@angular/common';
 import {
   afterNextRender,
   Component,
@@ -18,6 +18,7 @@ import { Shape, ShapeKind } from '../../shared/components/shape.component';
 import { Reveal } from '../../shared/directives/reveal.directive';
 import { ABOUT_CHAPTERS, HERO_CHIPS } from './about-chapters';
 import { ChipGeometry, chipGeometry, chipTransform } from './chip-flight';
+import { HighlightChip } from './components/highlight-chip/highlight-chip.component';
 
 /** One per chapter, swapped on the photo's top-right corner. */
 const STICKERS: readonly { kind: ShapeKind; fill: string; size: string; position: string }[] = [
@@ -47,17 +48,17 @@ const STICKERS: readonly { kind: ShapeKind; fill: string; size: string; position
   },
 ];
 
-/** Where each hero chip comes to rest around the photo. */
+/** Where each hero chip comes to rest around the photo, clear of the face. */
 const SLOTS = [
-  'top-[16%] -left-10',
-  'top-[46%] -right-13',
+  'top-0 -left-14 sm:top-[14%]',
+  'top-[53%] -right-16',
   'bottom-[20%] -left-7.5',
   '-bottom-4.5 -right-5',
 ];
 
 /** On large screens the section pins and scrolling steps through the chapters; elsewhere all are open. */
 @Component({
-  imports: [Shape, Reveal],
+  imports: [HighlightChip, NgOptimizedImage, Reveal, Shape],
   selector: 'app-about',
   styleUrl: './about.component.css',
   templateUrl: './about.component.html',
@@ -130,8 +131,7 @@ export class About {
                 slot.nativeElement.getBoundingClientRect(),
                 sy,
                 secTop,
-                sec.offsetHeight,
-                win.innerHeight,
+                this.pinned() ? sec.offsetHeight - win.innerHeight : 0,
               );
             })
           : [];

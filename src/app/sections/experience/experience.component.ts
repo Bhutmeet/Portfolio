@@ -12,9 +12,10 @@ import {
 
 import { clamp01 } from '../../core/motion/easing';
 import { Motion } from '../../core/motion/motion.service';
+import { SITE } from '../../core/site/site-info';
 import { Viewport } from '../../core/viewport/viewport.service';
 import { Reveal } from '../../shared/directives/reveal.directive';
-import { EDUCATION, ROLES } from './roles-data';
+import { ROLES } from './roles-data';
 
 /** How far through the role list the reader has scrolled, measured at 62% of the viewport. */
 const timelineProgress = (top: number, height: number, viewportHeight: number) =>
@@ -31,7 +32,7 @@ export class Experience {
   private readonly segments = viewChildren<ElementRef<HTMLElement>>('segment');
 
   protected readonly roles = ROLES;
-  protected readonly education = EDUCATION;
+  protected readonly resume = SITE.resume;
   /** Number of roles lit. Everything is lit until the browser measures (and with reduced motion). */
   protected readonly lit = signal(ROLES.length);
 

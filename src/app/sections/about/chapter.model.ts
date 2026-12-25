@@ -4,7 +4,7 @@ export interface Chapter {
   /** Trusted HTML, rendered with [innerHTML]. */
   lead: string;
   /** Trusted HTML, rendered with [innerHTML]. */
-  more: string;
+  more?: string;
   /** Photo backdrop */
   color: string;
   /** Mixed with ink so it passes contrast in both themes. */

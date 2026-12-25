@@ -7,18 +7,17 @@
       <p
         class="mt-5 max-w-[34ch] text-lg text-[color-mix(in_srgb,var(--color-canvas)_70%,var(--color-ink))]"
       >
-        3.5+ years across three teams, on Angular and React frontends and Node.js backends.
+        3.5 years building Angular and React frontends and Node.js backends, after an internship.
       </p>
-      <p
-        class="mt-7 text-[15px] text-[color-mix(in_srgb,var(--color-canvas)_70%,var(--color-ink))]"
-      >
-        <strong class="text-canvas">Education</strong><br />{{ education }}
-      </p>
+      <a class="mt-7 btn tap btn-outline" [href]="resume" download>
+        Download resume
+        <span class="icon size-4.5 [--icon:url(/icons/arrow-down.svg)]" aria-hidden="true"></span>
+      </a>
     </div>
 
     <div #list class="relative min-w-0 pl-13">
       <ol class="flex flex-col gap-16">
-        @for (role of roles; track role.company; let i = $index; let last = $last) {
+        @for (role of roles; track role.dates; let i = $index; let last = $last) {
           <li
             class="relative transition-[opacity,translate] duration-[600ms,700ms] ease-snap"
             [class.opacity-28]="i >= lit()"

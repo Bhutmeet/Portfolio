@@ -12,6 +12,7 @@ export const MARQUEE_TOP: readonly string[] = [
   'TypeScript',
   'JavaScript',
   'RxJS',
+  'Angular Signals',
   'React',
   'Redux',
   'Tailwind CSS',
@@ -31,7 +32,9 @@ export const MARQUEE_BOTTOM: readonly string[] = [
   'TypeORM',
   'Liquibase',
   'Zod',
-  'AWS',
+  'Stripe',
+  'Twilio',
+  'AWS S3',
   'Datadog RUM',
   'Lighthouse',
   'Jasmine and Karma',
@@ -53,6 +56,7 @@ export const STACK_GROUPS: readonly StackGroup[] = [
       'TypeScript',
       'JavaScript',
       'RxJS',
+      'Angular Signals',
       'Redux',
       'HTML5',
       'CSS3',
@@ -68,14 +72,28 @@ export const STACK_GROUPS: readonly StackGroup[] = [
   {
     heading: 'Backend',
     primary: [{ name: 'Node.js', color: '#E8694A' }],
-    more: ['Express', 'REST APIs', 'Zod', 'PostgreSQL', 'MongoDB', 'TypeORM', 'Liquibase', 'AWS'],
+    more: [
+      'Express',
+      'REST APIs',
+      'Zod',
+      'PostgreSQL',
+      'MongoDB',
+      'TypeORM',
+      'Liquibase',
+      'Stripe',
+      'Twilio',
+      'AWS S3',
+    ],
     moreLabel: 'More backend tools',
   },
 ];
 
 export const DAY_TO_DAY: readonly { title: string; body: string }[] = [
-  { title: 'Performance', body: 'Datadog RUM, Lighthouse, virtual scrolling' },
+  { title: 'Performance', body: 'Datadog RUM, Lighthouse, lazy loading' },
   { title: 'Responsive design', body: 'Layouts that work on phone, tablet and desktop' },
   { title: 'Testing', body: 'Unit tests with Jasmine and Karma' },
-  { title: 'Tools', body: 'Git, Jira, Chrome DevTools, ESLint, Figma, Cursor, Claude Code' },
+  {
+    title: 'Tools',
+    body: 'Git, Jira, Postman, Chrome DevTools, ESLint, Figma, Cursor, Claude Code',
+  },
 ];
