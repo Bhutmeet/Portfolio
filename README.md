@@ -38,7 +38,6 @@ The site is built with Angular 22 and prerendered at build time. An Express serv
 - [Environment variables](#environment-variables)
 - [Available scripts](#available-scripts)
 - [Project structure](#project-structure)
-- [Editing content](#editing-content)
 - [Deployment](#deployment)
 
 ## Getting started
@@ -104,17 +103,6 @@ portfolio/
 ├── public/             icons, photo, resume PDF and link preview image
 └── e2e/                Playwright browser tests
 ```
-
-## Editing content
-
-- **Projects (hidden for now):** the section is off the page until there are real projects. To bring it back, add them to `PROJECTS` in `src/app/sections/projects/projects-data.ts`, put `<app-projects />` back between Stack and Experience in `src/app/sections/home/home.component.html`, add `#projects` to `SECTION_LINKS` in `src/app/core/site/site-info.ts` and to the tiles in `src/app/core/layout/site-menu/site-menu.component.ts`, and turn its tests back on in `e2e/portfolio.spec.ts`.
-- **Experience:** `src/app/sections/experience/roles-data.ts`
-- **Stack:** `src/app/sections/stack/stack-data.ts`
-- **About:** the text is in `src/app/sections/about/about.component.html`, the floating chips in `src/app/sections/about/hero-chips.ts`
-- **Hero titles:** `src/app/sections/hero/hero.component.ts`
-- **Contact links and time zone:** `src/app/core/site/site-info.ts`
-- **Resume:** replace `public/Meet-Bhut-Resume.pdf`, keeping the file name. It is public, so leave the phone number out.
-- **Photo:** replace `public/meet-bhut.webp` (740×925, transparent background).
 
 ## Deployment
 

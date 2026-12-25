@@ -293,7 +293,9 @@ test.describe('layout', () => {
   });
 });
 
-// The section is hidden until there are real projects; the README says how to bring it back
+// The section is hidden until there are real projects. To bring it back: fill in projects-data.ts,
+// put <app-projects /> back in home.component.html, add #projects to SECTION_LINKS in site-info.ts
+// and to the tiles in site-menu.component.ts, then remove this skip.
 test.describe.skip('projects', () => {
   test('fills the progress bar at the last project', async ({ page, isMobile }) => {
     await page.goto('/');
