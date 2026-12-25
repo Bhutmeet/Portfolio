@@ -1,10 +1,53 @@
-# Meet Bhut: portfolio
+<h1 align="center">Meet Bhut | Developer Portfolio</h1>
 
-A one-page portfolio for a full-stack engineer. It's built with Angular 22, and the page is prerendered at build time. An Express server serves that page and has one API route, which emails notes from the contact form through [Resend](https://resend.com).
+<p align="center">
+  Personal portfolio of a full-stack software engineer, showcasing professional experience, technical expertise and an approach to building reliable, user-focused web applications.
+</p>
 
-## Run it locally
+<p align="center">
+  <a href="https://portfolio-ten-livid-gvvg045oia.vercel.app/"><strong>View live portfolio</strong></a>
+</p>
 
-Use Node 22.22+ or 24.15+ (what Angular 22 supports).
+<p align="center">
+  <img src="https://img.shields.io/badge/Angular-22-DD0031?style=flat-square&logo=angular" alt="Angular 22" />
+  <img src="https://img.shields.io/badge/TypeScript-6-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 6" />
+  <img src="https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
+  <img src="https://img.shields.io/badge/Express-5-333333?style=flat-square&logo=express" alt="Express 5" />
+  <img src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Deployed on Vercel" />
+</p>
+
+---
+
+## Overview
+
+This single-page portfolio is designed to showcase my professional journey, engineering experience and technical skills. Beyond its visual presentation, the project reflects how I approach application architecture, performance, accessibility, testing and maintainability.
+
+The site is built with Angular 22 and prerendered at build time. An Express server serves the application and provides a contact API, which delivers messages through [Resend](https://resend.com).
+
+### Project highlights
+
+- **Performance:** build-time prerendering, deferred sections and incremental hydration.
+- **User experience:** responsive layouts, interactive animations and light/dark themes.
+- **Accessibility:** reduced-motion support, keyboard navigation and automated accessibility checks.
+- **Backend:** an Express contact API with Zod validation, rate limiting, origin checks and email delivery through Resend.
+- **Quality:** unit tests with Vitest, desktop and mobile browser tests with Playwright, axe accessibility checks, ESLint and Prettier.
+
+## Contents
+
+- [Getting started](#getting-started)
+- [Environment variables](#environment-variables)
+- [Available scripts](#available-scripts)
+- [Project structure](#project-structure)
+- [Editing content](#editing-content)
+- [Deployment](#deployment)
+
+## Getting started
+
+### Prerequisites
+
+Use Node.js 22.22+ or 24.15+ (as supported by Angular 22).
+
+### Installation
 
 ```bash
 npm install
@@ -25,7 +68,7 @@ Set these in `.env` locally, and in the host's settings when deployed. Never com
 | `CONTACT_FROM`    | Optional sender. Leave it empty until you've verified a domain in Resend.                 |
 | `ALLOWED_ORIGINS` | Comma-separated origins allowed to post the form. Defaults to the local dev servers.      |
 
-## Scripts
+## Available scripts
 
 | Command                       | What it does                                                                  |
 | ----------------------------- | ----------------------------------------------------------------------------- |
@@ -45,7 +88,7 @@ PORT=4310 npm run serve:ssr:portfolio
 PLAYWRIGHT_TEST_BASE_URL=http://localhost:4310 npx playwright test
 ```
 
-## Where things are
+## Project structure
 
 ```
 src/
@@ -71,7 +114,7 @@ e2e/             Playwright tests
 - **Resume:** replace `public/Meet-Bhut-Resume.pdf`, keeping the file name. It is public, so leave the phone number out.
 - **Photo:** replace `public/meet-bhut.webp` (740×925, transparent background).
 
-## Deploying
+## Deployment
 
 Vercel deploys on every push, using `vercel.json`: static files from the CDN, and everything else
 (the contact API) through `api/server.mjs`, which runs the built Express server.
