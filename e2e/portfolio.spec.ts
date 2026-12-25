@@ -345,6 +345,7 @@ test.describe('layout', () => {
     await openStill(page);
     const meta = (property: string) =>
       page.locator(`meta[property="og:${property}"]`).getAttribute('content');
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', (await meta('url'))!);
     const image = new URL((await meta('image'))!);
     expect(image.origin).toBe(new URL((await meta('url'))!).origin);
     const response = await request.get(image.pathname);

@@ -121,4 +121,5 @@ When adding a custom domain, also add it to:
 
 - `ALLOWED_ORIGINS` in Vercel
 - `security.allowedHosts` in `angular.json`
-- `og:url` and `og:image` in `src/index.html`
+- the canonical link, `og:url` and `og:image` in `src/index.html`
+- the live link at the top of this README
