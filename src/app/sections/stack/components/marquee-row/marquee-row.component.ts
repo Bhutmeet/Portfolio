@@ -19,7 +19,10 @@ const DOT_SHAPES = [
   'size-3 rounded-[3px]',
 ];
 
-/** The list renders twice for a seamless loop; the copy is aria-hidden. Stops while off screen. */
+/**
+ * The track is two identical halves, so moving it by half loops without a seam. Each half holds the
+ * list twice, to stay wider than a large screen. The copies are aria-hidden. Stops while off screen.
+ */
 @Component({
   selector: 'app-marquee-row',
   host: { class: 'block' },
@@ -33,11 +36,17 @@ const DOT_SHAPES = [
     >
       @for (chip of chips(); track $index) {
         <li
-          class="inline-flex items-center gap-3 rounded-full border-[1.5px] px-6.5 py-3.5 font-display text-[clamp(17px,1.6vw,22px)] font-bold whitespace-nowrap font-stretch-108%"
+          class="group/chip inline-flex items-center gap-3 rounded-full border-[1.5px] px-6.5 py-3.5 font-display text-[clamp(17px,1.6vw,22px)] font-bold whitespace-nowrap font-stretch-108%"
           [class]="filled() ? 'border-line bg-card' : 'border-ink'"
           [attr.aria-hidden]="chip.copy ? 'true' : null"
         >
-          <span class="flex-none {{ chip.dot }}" aria-hidden="true"></span>{{ chip.name }}
+          <span
+            class="flex-none transition-[scale] duration-300 ease-pop motion-safe:group-hover/chip:scale-150 {{
+              chip.dot
+            }}"
+            aria-hidden="true"
+          ></span
+          >{{ chip.name }}
         </li>
       }
     </ul>
@@ -54,7 +63,7 @@ export class MarqueeRow {
 
   protected readonly chips = computed(() => {
     const list = this.items();
-    return [...list, ...list].map((name, i) => ({
+    return [...list, ...list, ...list, ...list].map((name, i) => ({
       name,
       copy: i >= list.length,
       dot: `${DOT_SHAPES[i % 4]} ${DOT_COLORS[(i + 1) % 4]}`,

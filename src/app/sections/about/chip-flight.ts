@@ -1,4 +1,4 @@
-import { clamp, clamp01, easeInOut } from '../../core/motion/easing';
+import { clamp01, easeInOut } from '../../core/motion/easing';
 
 const START_SCALE = 0.94;
 
@@ -11,21 +11,17 @@ export interface ChipGeometry {
 }
 
 /**
- * `anchor` and `slot` are viewport rects; `sectionTop` is in document coordinates. `pinLength` is
- * how far the section stays pinned, 0 when it does not pin. When the pinned section is already
- * stuck, the slot sits `stuck` px lower than it will mid-flight.
+ * `anchor` and `slot` are viewport rects, `sectionTop` is in document coordinates. Both ends
+ * scroll with the page, so the distance between them is the same at any scroll position.
  */
 export function chipGeometry(
   anchor: Pick<DOMRect, 'left' | 'top'>,
   slot: Pick<DOMRect, 'left' | 'top'>,
-  scrollY: number,
   sectionTop: number,
-  pinLength: number,
 ): ChipGeometry {
-  const stuck = clamp(scrollY - sectionTop, 0, pinLength);
   return {
     dx: anchor.left - slot.left,
-    dy: anchor.top - slot.top + stuck,
+    dy: anchor.top - slot.top,
     end: Math.max(200, sectionTop),
   };
 }

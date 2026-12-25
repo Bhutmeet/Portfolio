@@ -4,21 +4,21 @@
   >
     <div class="xl:sticky xl:top-30">
       <h2 appReveal class="heading-section">Where I've worked</h2>
-      <p
-        class="mt-5 max-w-[34ch] text-lg text-[color-mix(in_srgb,var(--color-canvas)_70%,var(--color-ink))]"
+      <a
+        class="btn mt-7 tap btn-outline [--fill:var(--color-teal)] [--icon-move:icon-down]"
+        [href]="resume"
+        download
       >
-        3.5 years building Angular and React frontends and Node.js backends, after an internship.
-      </p>
-      <a class="mt-7 btn tap btn-outline" [href]="resume" download>
         Download resume
         <span class="icon size-4.5 [--icon:url(/icons/arrow-down.svg)]" aria-hidden="true"></span>
       </a>
     </div>
 
-    <div #list class="relative min-w-0 pl-13">
+    <div class="relative min-w-0 pl-13">
       <ol class="flex flex-col gap-16">
-        @for (role of roles; track role.dates; let i = $index; let last = $last) {
+        @for (employer of employers; track employer.company; let i = $index; let last = $last) {
           <li
+            #item
             class="relative transition-[opacity,translate] duration-[600ms,700ms] ease-snap"
             [class.opacity-28]="i >= lit()"
             [class.translate-y-4.5]="i >= lit()"
@@ -34,35 +34,47 @@
             <span
               class="absolute top-0.5 -left-13 size-6.25 shadow-[0_0_0_6px_var(--color-ink)] transition-[scale] duration-500 ease-pop"
               [class.scale-55]="i >= lit()"
-              [style.border-radius]="role.markerRadius"
-              [style.background]="role.markerColor"
+              [style.border-radius]="employer.markerRadius"
+              [style.background]="employer.positions[0].color"
               aria-hidden="true"
             ></span>
-            <p
-              class="text-[15px] font-bold text-[color-mix(in_srgb,var(--color-canvas)_70%,var(--color-ink))] tabular-nums"
-            >
-              {{ role.dates }}
-            </p>
             <h3
-              class="mt-2 font-display text-[clamp(28px,3vw,40px)] leading-[1.05] font-extrabold tracking-[-0.02em] font-stretch-108%"
+              class="font-display text-[clamp(28px,3vw,40px)] leading-[1.05] font-extrabold tracking-[-0.02em] font-stretch-108%"
             >
-              {{ role.company }}
+              {{ employer.company }}
             </h3>
-            <p class="mt-1.5 text-lg font-semibold">{{ role.role }}</p>
-            <ul class="mt-4.5 flex flex-col gap-2.5">
-              @for (point of role.points; track $index) {
-                <li
-                  class="flex gap-3.5 text-[color-mix(in_srgb,var(--color-canvas)_86%,var(--color-ink))]"
-                >
+            @for (position of employer.positions; track position.dates; let latest = $first) {
+              <div class="relative" [class]="latest ? 'mt-3' : 'mt-10'">
+                @if (!latest) {
+                  <!-- An earlier title at the same company: a smaller stop on the same line -->
                   <span
-                    class="mt-2.5 size-1.75 flex-none rotate-45 rounded-xs"
-                    [style.background]="role.markerColor"
+                    class="absolute top-2 -left-11.75 size-3.75 rounded-full shadow-[0_0_0_5px_var(--color-ink)]"
+                    [style.background]="position.color"
                     aria-hidden="true"
                   ></span>
-                  <span>{{ point }}</span>
-                </li>
-              }
-            </ul>
+                }
+                <h4 class="text-lg leading-snug font-bold">{{ position.role }}</h4>
+                <p
+                  class="mt-0.5 text-[15px] font-bold text-[color-mix(in_srgb,var(--color-canvas)_70%,var(--color-ink))] tabular-nums"
+                >
+                  {{ position.dates }}
+                </p>
+                <ul class="mt-4 flex flex-col gap-2.5">
+                  @for (point of position.points; track $index) {
+                    <li
+                      class="flex gap-3.5 text-[color-mix(in_srgb,var(--color-canvas)_86%,var(--color-ink))]"
+                    >
+                      <span
+                        class="mt-2.5 size-1.75 flex-none rotate-45 rounded-xs"
+                        [style.background]="position.color"
+                        aria-hidden="true"
+                      ></span>
+                      <span>{{ point }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
           </li>
         }
       </ol>

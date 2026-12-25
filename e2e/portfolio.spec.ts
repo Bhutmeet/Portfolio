@@ -13,8 +13,8 @@ async function openStill(page: Page) {
   await expect(page.locator('app-contact-note')).not.toHaveAttribute('ngh', { timeout: 15_000 });
 }
 
-async function axeViolations(page: Page) {
-  const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+async function axeViolations(page: Page, within = 'html') {
+  const { violations } = await new AxeBuilder({ page }).include(within).withTags(WCAG).analyze();
   return violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
 }
 
@@ -54,8 +54,112 @@ test.describe('accessibility', () => {
     await openStill(page);
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
     await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(
-      'I build. I solve. I ship.',
+      "Hey, I'm Meet. Full-stack engineer.",
     );
+  });
+});
+
+test.describe('hero titles', () => {
+  /** The first word on screen: the title whose text sits inside the clipped row. */
+  const shown = (page: Page) =>
+    page.locator('.hero-title').evaluateAll((titles) => {
+      const row = titles[0].parentElement!.getBoundingClientRect();
+      return titles
+        .filter((t) => Math.abs(t.getBoundingClientRect().top - row.top) < 4)
+        .map((t) => t.textContent!.replace(/\s+/g, ''));
+    });
+
+  test('slide through three titles without moving the page, and can be paused', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.keyboard.press('Escape');
+    await expect.poll(() => shown(page)).toEqual(['Full-stack']);
+    const button = page.locator('#top').getByRole('link', { name: 'Email me' });
+    const before = await button.evaluate((el) => (el as HTMLElement).offsetTop);
+    await expect.poll(() => shown(page), { timeout: 6000 }).toEqual(['Frntend']);
+    await expect.poll(() => shown(page), { timeout: 6000 }).toEqual(['Sftware']);
+    expect(await button.evaluate((el) => (el as HTMLElement).offsetTop)).toBe(before);
+    expect(await axeViolations(page, '#top')).toEqual([]);
+
+    await page.getByRole('button', { name: 'Pause animations' }).click();
+    await expect.poll(() => shown(page)).toEqual(['Full-stack']);
+    await page.waitForTimeout(4500);
+    expect(await shown(page)).toEqual(['Full-stack']);
+    await expect(page.getByRole('button', { name: 'Play animations' })).toBeVisible();
+  });
+
+  test('stay on the first title with reduced motion', async ({ page }) => {
+    await openStill(page);
+    await page.waitForTimeout(4500);
+    expect(await shown(page)).toEqual(['Full-stack']);
+    await expect(page.getByRole('button', { name: 'Pause animations' })).toBeHidden();
+  });
+});
+
+test.describe('hover', () => {
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    test(`fills a button without moving it (reduced motion: ${reducedMotion})`, async ({
+      page,
+      isMobile,
+    }) => {
+      test.skip(isMobile, 'Touch screens have no hover');
+      await page.emulateMedia({ reducedMotion });
+      await page.goto('/');
+      await page.keyboard.press('Escape');
+      const buttons = page.locator('#top a.btn');
+      await expect(buttons).toHaveCount(2);
+      // The buttons fade up once the intro is gone
+      await expect(page.locator('html')).not.toHaveClass(/intro-hold/);
+      await buttons
+        .first()
+        .evaluate((el) => Promise.all(el.parentElement!.getAnimations().map((a) => a.finished)));
+
+      for (const button of await buttons.all()) {
+        const fill = (property: 'clipPath' | 'transitionDuration') =>
+          button.evaluate((el, name) => getComputedStyle(el, '::before')[name], property);
+        const before = await button.boundingBox();
+        await button.hover();
+        expect(await fill('transitionDuration')).toBe(reducedMotion === 'reduce' ? '0s' : '0.5s');
+        await expect.poll(() => fill('clipPath')).toContain('116%');
+        await expect(button).toHaveCSS('color', 'rgb(27, 25, 21)');
+        expect(await button.boundingBox()).toEqual(before);
+      }
+    });
+  }
+});
+
+test.describe('experience', () => {
+  test('groups both Seaflux titles under one company', async ({ page }) => {
+    await openStill(page);
+    const companies = page.locator('#experience').getByRole('heading', { level: 3 });
+    await expect(companies).toHaveText(['Snapfix', 'Seaflux Technologies', 'Tridhya Tech']);
+    const seaflux = page.locator('#experience ol > li').nth(1);
+    await expect(seaflux.getByRole('heading', { level: 4 })).toHaveText([
+      'Software Engineer',
+      'Junior Software Engineer',
+    ]);
+  });
+
+  test('lights each company as it scrolls into view', async ({ page }) => {
+    await page.goto('/');
+    await page.keyboard.press('Escape');
+    const items = page.locator('#experience ol > li');
+    const dimmed = () =>
+      items.evaluateAll((els) => els.map((el) => el.classList.contains('opacity-28')));
+    // The first is always readable, so a jump to the section never lands on dim text
+    await expect.poll(dimmed).toEqual([false, true, true]);
+    for (const [index, expected] of [
+      [1, [false, false, true]],
+      [2, [false, false, false]],
+    ] as const) {
+      // Puts the company's top at 60% of the screen, so the one after it is still below
+      await items.nth(index).evaluate((el) => {
+        const top = el.getBoundingClientRect().top + scrollY - innerHeight * 0.6;
+        scrollTo({ top, behavior: 'instant' });
+      });
+      await expect.poll(dimmed).toEqual(expected);
+    }
   });
 });
 
@@ -117,6 +221,48 @@ test.describe('layout', () => {
     expect(Math.abs(aboutTop - height)).toBeLessThanOrEqual(1);
   });
 
+  test('fits every common width', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'Sets its own sizes');
+    await openStill(page);
+    for (const [width, height] of [
+      [320, 640],
+      [360, 740],
+      [390, 844],
+      [844, 390],
+      [768, 1024],
+      [1024, 768],
+      [1366, 768],
+      [1440, 900],
+    ]) {
+      await page.setViewportSize({ width, height });
+      const outside = await page.evaluate(() => {
+        const root = document.documentElement;
+        const parts = [...document.querySelectorAll('.hero-title > *, #top a, #top h1 .hero-em *')];
+        const cut = parts.filter((el) => {
+          const { left, right } = el.getBoundingClientRect();
+          return left < 0 || right > root.clientWidth;
+        });
+        return cut.length + Math.max(0, root.scrollWidth - root.clientWidth);
+      });
+      expect(outside, `${width}x${height}`).toBe(0);
+    }
+  });
+
+  test('stops below the sticky header when a link jumps to a section', async ({ page }) => {
+    await openStill(page);
+    for (const id of ['about', 'stack', 'experience', 'contact']) {
+      await page.evaluate((hash) => (location.hash = hash), id);
+      const gap = () =>
+        page.evaluate((section) => {
+          const header = document.querySelector('app-site-header header')!.getBoundingClientRect();
+          const first = document.querySelector(`#${section} :is(h2, img)`)!.getBoundingClientRect();
+          return first.top - header.bottom;
+        }, id);
+      await expect.poll(gap, { message: id }).toBeGreaterThan(8);
+      expect(await gap(), id).toBeLessThan(260);
+    }
+  });
+
   test('starts the chips beside the headline, even after a reload part-way down', async ({
     page,
   }) => {
@@ -138,6 +284,10 @@ test.describe('layout', () => {
     await page.waitForTimeout(1000);
     await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
     await expect.poll(chipTops).toEqual([true, true, true, true]);
+    // They cross the hero buttons in flight, so clicks must pass through
+    for (const chip of await page.locator('#about li > span').all()) {
+      await expect(chip).toHaveCSS('pointer-events', 'none');
+    }
   });
 
   test('fits a 320px phone: no overlapping chips, clipped buttons or wrapped labels', async ({
@@ -185,6 +335,31 @@ test.describe('layout', () => {
     const href = await page.getByRole('link', { name: 'Download resume' }).getAttribute('href');
     const response = await request.get(href!);
     expect(response.headers()['content-type']).toContain('application/pdf');
+    await expect(page.getByRole('link', { name: 'Resume (PDF)' })).toHaveAttribute('href', href!);
+  });
+
+  test('points link previews at one address and an image that exists', async ({
+    page,
+    request,
+  }) => {
+    await openStill(page);
+    const meta = (property: string) =>
+      page.locator(`meta[property="og:${property}"]`).getAttribute('content');
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', (await meta('url'))!);
+    const image = new URL((await meta('image'))!);
+    expect(image.origin).toBe(new URL((await meta('url'))!).origin);
+    const response = await request.get(image.pathname);
+    expect(response.headers()['content-type']).toBe('image/png');
+  });
+
+  test('gives search engines a robots file and valid structured data', async ({ request }) => {
+    const robots = await request.get('/robots.txt', { maxRedirects: 0 });
+    expect(robots.status()).toBe(200);
+    expect(await robots.text()).toContain('Allow: /');
+
+    const html = await (await request.get('/')).text();
+    const json = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)?.[1];
+    expect(JSON.parse(json ?? '').mainEntity.name).toBe('Meet Bhut');
   });
 
   test('prerenders every section', async ({ request }) => {
@@ -196,7 +371,9 @@ test.describe('layout', () => {
   });
 });
 
-// The section is hidden until there are real projects; the README says how to bring it back
+// The section is hidden until there are real projects. To bring it back: fill in projects-data.ts,
+// put <app-projects /> back in home.component.html, add #projects to SECTION_LINKS in site-info.ts
+// and to the tiles in site-menu.component.ts, then remove this skip.
 test.describe.skip('projects', () => {
   test('fills the progress bar at the last project', async ({ page, isMobile }) => {
     await page.goto('/');
@@ -247,6 +424,22 @@ test.describe('menu', () => {
       .click();
     await expect(page.getByRole('dialog')).toBeHidden();
     await expect(page).toHaveURL(/#experience$/);
+  });
+
+  test('keeps every tile inside narrow and landscape screens', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'The menu button only shows on narrow screens');
+    await openStill(page);
+    await page.getByRole('button', { name: 'Menu' }).click();
+    for (const [width, height] of [
+      [320, 640],
+      [521, 360],
+      [640, 360],
+      [844, 390],
+    ]) {
+      await page.setViewportSize({ width, height });
+      const wide = await page.getByRole('dialog').evaluate((el) => el.scrollWidth - el.clientWidth);
+      expect(wide, `${width}x${height}`).toBe(0);
+    }
   });
 });
 

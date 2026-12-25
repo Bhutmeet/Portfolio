@@ -12,7 +12,7 @@
     }
   }
 
-  /* Below 960px, headings and About chapters rise in as they enter (Reveal directive sets data-in) */
+  /* Below 960px, headings and About text rise in as they enter (Reveal directive sets data-in) */
   html.rv-on .rvm {
     transition:
       opacity 0.7s var(--ease-snap),
@@ -62,5 +62,43 @@
   to {
     scale: 0.93;
     rotate: -2.4deg;
+  }
+}
+
+/* The hero's pause button stops everything that loops. The title goes back to the default one. */
+html.motion-paused {
+  & [class*='animate-float'],
+  & [class*='animate-orbit'],
+  & [class*='animate-marquee'] {
+    animation-play-state: paused !important;
+  }
+  & [class*='animate-title'] {
+    animation: none !important;
+  }
+}
+
+/* Hover: an arrow leaves its slot and comes back in from the other side, like the hero titles */
+@keyframes icon-down {
+  50% {
+    mask-position: 0 20px;
+  }
+  50.01% {
+    mask-position: 0 -20px;
+  }
+}
+@keyframes icon-right {
+  50% {
+    mask-position: 20px 0;
+  }
+  50.01% {
+    mask-position: -20px 0;
+  }
+}
+@keyframes icon-wiggle {
+  30% {
+    rotate: -14deg;
+  }
+  65% {
+    rotate: 10deg;
   }
 }

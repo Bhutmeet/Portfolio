@@ -1,9 +1,15 @@
-export interface Role {
-  company: string;
+/** One title held at a company. */
+export interface Position {
   role: string;
   dates: string;
-  markerColor: string;
+  color: string;
+  points: string[];
+}
+
+export interface Employer {
+  company: string;
   /** Marker corner radius: circle, square or pill. */
   markerRadius: string;
-  points: string[];
+  /** Newest first. */
+  positions: Position[];
 }

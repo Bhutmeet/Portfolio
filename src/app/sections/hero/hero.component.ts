@@ -5,6 +5,7 @@ import {
   DestroyRef,
   ElementRef,
   inject,
+  signal,
   viewChild,
 } from '@angular/core';
 
@@ -25,34 +26,43 @@ export class Hero {
   private readonly heroRef = viewChild.required<ElementRef<HTMLElement>>('hero');
   protected readonly mailto = `mailto:${SITE.email}`;
 
+  /** The first word of the headline, sliding through three titles; the first is the default. */
+  protected readonly titles = [
+    { start: 'Full-stack', end: '', delay: 0 },
+    { start: 'Fr', end: 'ntend', delay: -7 },
+    { start: 'S', end: 'ftware', delay: -3.5 },
+  ] as const;
+
   /**
    * Where the four chips start (their top-left corner), before they fly into the About photo
-   * frame. Measured against the headline-and-buttons box in headline ems, so they hold their
-   * place beside the headline at every width. The headline's edges sit at 50% ± 2.83em.
+   * frame. Placed against the edges of the headline-and-buttons box.
    * - Phone (<761px): Angular and Node.js above the headline, React and the years chip below
    *   the buttons (stacked under 380px, where they cannot sit side by side).
-   * - 761px up: Angular and Node.js beside the first line.
-   * - 1280px up: React and the years chip beside the last line too; narrower screens keep
-   *   them below the buttons, where the 206px years chip has room.
+   * - 761px up: Angular and Node.js on either side of the introduction.
+   * - 1101px up: React and the years chip on either side of the buttons; narrower screens keep
+   *   them below, where the 206px years chip has room.
    */
   protected readonly anchors = [
+    { id: 0, position: 'top-1 left-0 sm:-top-3 2xl:left-[3%]' },
     {
-      id: 0,
-      position:
-        'top-1 left-0 sm:top-[-0.19em] sm:left-[calc(50%-4.95em)] 2xl:left-[calc(50%-4.45em)]',
+      id: 1,
+      position: 'top-3 left-[calc(100%-98px)] sm:-top-7 lg:-top-1',
     },
-    { id: 1, position: 'top-3 left-[calc(100%-118px)] sm:top-0 sm:left-[calc(50%+3.05em)]' },
     {
       id: 2,
       position:
-        'top-[calc(100%-56px)] left-0 max-[380px]:top-[calc(100%-126px)] sm:left-[calc(50%-2.83em)] 2xl:top-[2.95em] 2xl:left-[calc(50%-4.2em)]',
+        'top-[calc(100%-56px)] left-0 max-[380px]:top-[calc(100%-126px)] sm:left-[8%] 2xl:left-[10%]',
     },
     {
       id: 3,
       position:
-        'top-[calc(100%-56px)] left-[calc(100%-206px)] max-[380px]:top-[calc(100%-70px)] sm:left-[calc(50%+2.83em-206px)] 2xl:top-[2.48em] 2xl:left-[calc(50%+3.2em)]',
+        'top-[calc(100%-56px)] left-[calc(100%-206px)] max-[380px]:top-[calc(100%-70px)] sm:left-[calc(92%-206px)] xl:left-[calc(100%-210px)]',
     },
   ] as const;
+
+  /** Moving content that never ends needs a way to stop it (WCAG 2.2.2). Covers the whole page. */
+  protected readonly paused = signal(false);
+  private readonly root = inject(DOCUMENT).documentElement;
 
   constructor() {
     const doc = inject(DOCUMENT);
@@ -96,5 +106,10 @@ export class Hero {
         win.cancelAnimationFrame(frame);
       });
     });
+  }
+
+  protected togglePause(): void {
+    this.paused.update((paused) => !paused);
+    this.root.classList.toggle('motion-paused', this.paused());
   }
 }

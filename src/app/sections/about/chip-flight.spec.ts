@@ -26,23 +26,11 @@ describe('chip flight', () => {
   });
 
   it('measures from the slot to the anchor', () => {
-    const g = chipGeometry({ left: 120, top: 200 }, { left: 900, top: 700 }, 0, 1000, 2250);
+    const g = chipGeometry({ left: 120, top: 200 }, { left: 900, top: 700 }, 1000);
     expect(g).toEqual({ dx: -780, dy: -500, end: 1000 });
   });
 
-  it('corrects for a pinned section that is already stuck', () => {
-    // Scrolled 300px past the section top: the slot is 300px lower than during the flight
-    const g = chipGeometry({ left: 0, top: -1100 }, { left: 0, top: 100 }, 1300, 1000, 2250);
-    expect(g.dy).toBe(-900);
-  });
-
-  it('needs no correction when the section does not pin', () => {
-    // Phones: the slot scrolls with the page, so its distance to the anchor never changes
-    const g = chipGeometry({ left: 0, top: -1100 }, { left: 0, top: -200 }, 1300, 1000, 0);
-    expect(g.dy).toBe(-900);
-  });
-
   it('never flies over less than 200px of scroll', () => {
-    expect(chipGeometry({ left: 0, top: 0 }, { left: 0, top: 0 }, 0, 50, 0).end).toBe(200);
+    expect(chipGeometry({ left: 0, top: 0 }, { left: 0, top: 0 }, 50).end).toBe(200);
   });
 });

@@ -55,10 +55,8 @@
   --animate-orbit: orbit 2.4s linear infinite;
   --animate-draw: draw 1.6s 1.3s cubic-bezier(0.65, 0, 0.35, 1) both;
   --animate-marquee: marquee 48s linear infinite;
-  --animate-chip-slide: chip-slide 0.5s var(--ease-pop) both;
-  --animate-chip-pop: chip-pop 0.5s var(--ease-pop) both;
-  --animate-chip-count: chip-count 0.6s var(--ease-snap) both;
-  --animate-chip-fill: chip-fill 0.5s var(--ease-snap) both;
+  --animate-title: title 10.5s infinite both;
+  --animate-hop: hop 0.5s var(--ease-snap);
 
   @keyframes rise {
     from {
@@ -87,6 +85,11 @@
       transform: rotate(360deg);
     }
   }
+  @keyframes hop {
+    40% {
+      transform: translateY(-0.35em);
+    }
+  }
   @keyframes draw {
     from {
       stroke-dashoffset: 420;
@@ -101,25 +104,25 @@
     }
   }
 
-  /* The hero chips' working parts. Each ends in the state its own classes set. */
-  @keyframes chip-slide {
-    from {
-      translate: 0;
+  /* One of three stacked titles: hold, slide out at the top, wait below, slide in. The others run
+     the same loop a third and two thirds ahead, so one leaves as the next arrives. */
+  @keyframes title {
+    0%,
+    27.33% {
+      translate: 0 0;
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
     }
-  }
-  @keyframes chip-pop {
-    from {
-      scale: 0;
+    33.33% {
+      translate: 0 -110%;
+      animation-timing-function: step-end;
     }
-  }
-  @keyframes chip-count {
-    from {
-      translate: 0;
+    33.34%,
+    94% {
+      translate: 0 110%;
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
     }
-  }
-  @keyframes chip-fill {
-    from {
-      transform: scaleX(0);
+    100% {
+      translate: 0 0;
     }
   }
 }

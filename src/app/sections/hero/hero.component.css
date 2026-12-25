@@ -1,16 +1,23 @@
-/* The headline size. Chip anchors and the arrow use it as their em, so they keep their place
-   beside the headline at every screen size (the headline is 5.66em wide). */
+/* The headline size. The widest line is 7.4em on phones (inside 20px side padding) and 8.7em
+   from 761px, where the pill joins it. The svh limit keeps it reasonable on a phone held sideways. */
 :host {
-  --hero-fs: clamp(48px, 9.2vw, 132px);
+  --hero-fs: min((100vw - 40px) / 7.5, 84px, 19svh);
+
+  @media (width >= 761px) {
+    --hero-fs: min(8.8vw, 126px, 19svh);
+  }
 }
 
 .hero-em {
   font-size: var(--hero-fs);
 }
 
+.hero-title {
+  grid-area: 1 / 1;
+}
+
 /* A parallax shape and its two animation wrappers (drop, then float) fill the same box */
 .hero-shape {
-  display: inline-block;
   flex: none;
   transition: transform 0.7s var(--ease-snap);
 

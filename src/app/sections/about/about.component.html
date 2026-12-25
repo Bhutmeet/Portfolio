@@ -1,154 +1,139 @@
-<section
-  #section
-  id="about"
-  class="relative"
-  [style.height.px]="pinned() ? panelHeight() * 3.5 : null"
->
+<section #section id="about" class="-scroll-mt-20 pt-30">
   <div
-    class="box-border"
-    [class]="pinned() ? 'sticky top-0 pt-27 pb-10' : 'pt-30'"
-    [style.height.px]="pinned() ? panelHeight() : null"
+    class="page-wrap flex flex-col gap-16 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-[clamp(40px,6vw,96px)]"
   >
-    <div
-      class="page-wrap flex h-full flex-col gap-14 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-stretch lg:gap-[clamp(40px,6vw,96px)]"
-    >
-      <!-- Photo frame with the hero chips around it -->
-      <div #frameCell class="relative flex min-h-0 items-center justify-center">
+    <!-- Photo frame with the hero chips around it -->
+    <div #frameCell class="relative flex min-h-0 items-center justify-center">
+      <span
+        class="photo-grid absolute inset-x-0 inset-y-[2%] rounded-4xl"
+        aria-hidden="true"
+      ></span>
+      <div
+        class="group/photo relative aspect-4/5 max-h-full w-[min(100%,370px)] max-xs:w-[calc(100%-104px)]"
+      >
+        <svg class="absolute" width="0" height="0" aria-hidden="true">
+          <defs>
+            <clipPath id="photo-clip" clipPathUnits="objectBoundingBox">
+              <rect x="0" y="0" width="1" height=".36" rx=".225" ry=".18" />
+              <rect x="0" y=".32" width="1" height=".36" rx=".225" ry=".18" />
+              <rect x="0" y=".64" width="1" height=".36" rx=".225" ry=".18" />
+            </clipPath>
+          </defs>
+        </svg>
         <span
-          class="photo-grid absolute inset-x-0 inset-y-[2%] rounded-4xl"
+          class="absolute inset-0 bg-ink [clip-path:url(#photo-clip)]"
           aria-hidden="true"
         ></span>
-        <div class="relative aspect-4/5 max-h-full w-[min(100%,370px)] max-xs:w-[calc(100%-104px)]">
-          <svg class="absolute" width="0" height="0" aria-hidden="true">
-            <defs>
-              <clipPath id="photo-clip" clipPathUnits="objectBoundingBox">
-                <rect x="0" y="0" width="1" height=".36" rx=".225" ry=".18" />
-                <rect x="0" y=".32" width="1" height=".36" rx=".225" ry=".18" />
-                <rect x="0" y=".64" width="1" height=".36" rx=".225" ry=".18" />
-              </clipPath>
-            </defs>
-          </svg>
-          <span
-            class="absolute inset-0 bg-ink [clip-path:url(#photo-clip)]"
-            aria-hidden="true"
-          ></span>
-          <span
-            class="absolute inset-0.75 transition-colors duration-500 [clip-path:url(#photo-clip)]"
-            [style.background]="photoColor()"
-            aria-hidden="true"
-          ></span>
-          <!-- A cut-out with a transparent background, so the chapter colour shows behind it -->
-          <span class="absolute inset-0.75 [clip-path:url(#photo-clip)]">
-            <img
-              class="size-full object-cover"
-              ngSrc="/meet-bhut.webp"
-              width="740"
-              height="925"
-              alt="Meet Bhut"
-            />
-          </span>
+        <span
+          class="absolute inset-0.75 bg-[color-mix(in_srgb,var(--color-lilac)_45%,var(--color-paper))] [clip-path:url(#photo-clip)]"
+          aria-hidden="true"
+        ></span>
+        <!-- A cut-out with a transparent background, so the frame colour shows behind it -->
+        <span class="absolute inset-0.75 [clip-path:url(#photo-clip)]">
+          <img
+            class="size-full object-cover"
+            ngSrc="/meet-bhut.webp"
+            width="740"
+            height="925"
+            alt="Meet Bhut"
+          />
+        </span>
 
-          <svg
-            appShape
-            kind="sparkle"
-            class="absolute top-[6%] -left-15.5 size-8.5 max-sm:hidden"
-            stroke="var(--color-ink)"
-            strokeWidth="2"
-          ></svg>
-          <svg
-            appShape
-            kind="dashes"
-            class="absolute top-[39%] -right-21 size-7.5"
-            stroke="var(--color-ink)"
-            strokeWidth="2.5"
-          ></svg>
+        <svg
+          appShape
+          kind="sparkle"
+          class="absolute top-[6%] -left-15.5 size-8.5 max-sm:hidden"
+          stroke="var(--color-ink)"
+          strokeWidth="2"
+        ></svg>
+        <svg
+          appShape
+          kind="dashes"
+          class="absolute top-[39%] -right-21 size-7.5"
+          stroke="var(--color-ink)"
+          strokeWidth="2.5"
+        ></svg>
 
-          @for (sticker of stickers; track sticker.kind; let i = $index) {
-            <svg
-              appShape
-              class="absolute transition-[opacity,scale,rotate] duration-[400ms,500ms,500ms] ease-pop {{
-                sticker.size
-              }} {{ sticker.position }}"
-              [class.opacity-0]="shown() !== i"
-              [class.scale-40]="shown() !== i"
-              [class.-rotate-40]="shown() !== i"
-              [kind]="sticker.kind"
-              [fill]="sticker.fill"
-              stroke="var(--color-night)"
-              strokeWidth="3"
-            ></svg>
-          }
+        <svg
+          appShape
+          kind="star"
+          class="absolute -top-6.5 -right-6.5 size-18 transition-[rotate] duration-700 ease-snap motion-safe:group-hover/photo:rotate-72"
+          fill="var(--color-lilac)"
+          stroke="var(--color-night)"
+          strokeWidth="3"
+        ></svg>
 
-          <ul aria-label="Highlights">
-            @for (chip of chips; track chip.label) {
-              <li #slot class="absolute {{ chip.slot }}">
-                <span
-                  #chip
-                  class="relative z-15 block origin-center will-change-transform"
-                  [style.transform]="'rotate(' + chip.r1 + 'deg)'"
-                >
-                  <span
-                    class="block intro-paused motion-safe:animate-drop"
-                    [style.animation-delay.s]="1.1 + $index * 0.15"
-                  >
-                    <app-highlight-chip [chip]="chip" [delay]="2 + $index * 0.15" />
-                  </span>
-                </span>
-              </li>
-            }
-          </ul>
-        </div>
-      </div>
-
-      <!-- Chapters -->
-      <div class="flex min-w-0 flex-col justify-center">
-        <div class="mb-5 flex items-baseline justify-between gap-4">
-          <h2 appReveal class="heading-section [--heading-size:clamp(36px,4.6vw,64px)]">
-            About me
-          </h2>
-          <span
-            class="font-display text-base font-extrabold text-ink-2 tabular-nums"
-            aria-hidden="true"
-            >{{ counter() }}</span
-          >
-        </div>
-        <ol>
-          @for (c of chapters; track c.num; let i = $index) {
-            <li
-              appReveal
-              class="group/chap border-t-[1.5px] border-line py-4.5 last:border-b-[1.5px]"
-              [class.on]="chapter() === -1 || chapter() === i"
-            >
-              <h3 class="flex items-baseline gap-4">
-                <span
-                  class="font-display text-[15px] font-extrabold tabular-nums"
-                  [style.color]="c.numColor"
-                  >{{ c.num }}</span
-                >
-                <span
-                  class="font-display text-[clamp(22px,2.2vw,30px)] font-extrabold tracking-[-0.02em] font-stretch-106% opacity-50 transition-opacity duration-400 group-[.on]/chap:opacity-100"
-                  >{{ c.title }}</span
-                >
-              </h3>
-              <div
-                class="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-[550ms,400ms] ease-snap group-[.on]/chap:grid-rows-[1fr] group-[.on]/chap:opacity-100"
+        <ul aria-label="Highlights">
+          @for (chip of chips; track chip.label) {
+            <li #slot class="absolute {{ chip.slot }}">
+              <span
+                #chip
+                class="pointer-events-none relative z-15 block origin-center will-change-transform"
+                [style.transform]="'rotate(' + chip.r1 + 'deg)'"
               >
-                <div class="min-h-0 overflow-hidden">
-                  <p
-                    class="mt-3.5 ml-8.5 max-w-[54ch] text-lg leading-[1.6]"
-                    [innerHTML]="c.lead"
-                  ></p>
-                  @if (c.more) {
-                    <p
-                      class="mt-2.5 ml-8.5 max-w-[54ch] text-lg leading-[1.6] text-ink-2"
-                      [innerHTML]="c.more"
-                    ></p>
-                  }
-                </div>
-              </div>
+                <span
+                  class="block intro-paused motion-safe:animate-drop"
+                  [style.animation-delay.s]="1.1 + $index * 0.15"
+                >
+                  <!-- The faint ring keeps the dark chip visible on the dark theme -->
+                  <span
+                    class="block rounded-full px-4.5 py-2 text-[17px] leading-[1.15] font-extrabold whitespace-nowrap shadow-[0_12px_24px_-14px_rgba(27,25,21,.6)] ring-1 ring-paper/15"
+                    [style.background]="chip.bg"
+                    [style.color]="chip.fg"
+                    >{{ chip.label }}</span
+                  >
+                </span>
+              </span>
             </li>
           }
-        </ol>
+        </ul>
+      </div>
+    </div>
+
+    <div class="min-w-0">
+      <p
+        appReveal
+        class="font-display text-[clamp(17px,1.6vw,22px)] font-extrabold uppercase font-stretch-112%"
+      >
+        About me
+      </p>
+      <h2
+        appReveal
+        class="heading-section mt-3 leading-[0.96] [--heading-size:clamp(46px,6.6vw,96px)]"
+      >
+        <span class="flex items-center gap-[0.22em]"
+          >Front
+          <svg
+            appShape
+            kind="pill"
+            class="h-[0.46em] w-[0.96em] flex-none"
+            fill="var(--color-teal)"
+          ></svg>
+        </span>
+        to back.
+      </h2>
+      <p
+        appReveal
+        class="mt-7 max-w-[46ch] text-[clamp(19px,1.65vw,23px)] leading-normal font-medium"
+      >
+        I’m a full-stack software engineer with 3.5 years of experience building software people
+        use. Angular is where I go deepest, but I also build with React and Node.js, from the
+        database to the screen.
+      </p>
+      <div appReveal class="mt-7 max-w-[62ch] border-t-[1.5px] border-line pt-6 text-ink-2">
+        <p>
+          I grew up in Khageshri, a small village in Kutiyana taluka, Porbandar district, Gujarat.
+          At 12, I moved away to continue my education. In 2023, I graduated with a B.Tech in
+          Computer Science and Engineering from Parul University, Vadodara.
+        </p>
+        <h3 class="mt-5 font-display text-lg font-extrabold text-ink font-stretch-106%">
+          Beyond the code
+        </h3>
+        <p class="mt-1.5">
+          Outside work, I enjoy reading about geopolitics, space science and ancient civilizations,
+          especially India’s. I’m also a big fan of sci-fi like <cite>Foundation</cite>,
+          <cite>Dune</cite> and <cite>3 Body Problem</cite>, and of Marvel movies.
+        </p>
       </div>
     </div>
   </div>

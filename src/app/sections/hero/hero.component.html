@@ -4,30 +4,49 @@
   #hero
 >
   <!-- Headline and buttons. The chip anchors and the arrow are placed against this box -->
-  <div class="relative max-2xl:pb-20 max-sm:pt-16 max-[380px]:pb-36">
+  <div class="relative max-xl:pb-20 max-sm:pt-16 max-[380px]:pb-36">
     <!-- Where the four chips start before they fly into the About photo frame -->
     @for (anchor of anchors; track anchor.id) {
       <span
-        class="hero-em absolute size-px {{ anchor.position }}"
+        class="absolute size-px {{ anchor.position }}"
         [attr.data-chip-anchor]="anchor.id"
         aria-hidden="true"
       ></span>
     }
 
-    <h1
-      class="m-0 font-display text-(length:--hero-fs) leading-[0.96] font-[850] tracking-[-0.03em] uppercase font-stretch-116%"
-    >
-      <span class="visually-hidden">I build. I solve. I ship.</span>
+    <h1 class="m-0 font-display leading-[0.96] font-[850] uppercase font-stretch-116%">
+      <span class="visually-hidden">Hey, I'm Meet. Full-stack engineer.</span>
       <span class="block" aria-hidden="true">
-        <span class="flex items-center justify-center gap-[0.22em]">
-          <span class="block overflow-hidden pb-[0.06em]"
-            ><span
-              class="inline-block intro-paused motion-safe:animate-rise"
-              style="animation-delay: 0.05s"
-              >I build.</span
+        <span
+          class="mb-[0.7em] flex items-center justify-center gap-[0.55em] text-[clamp(19px,2.5vw,36px)] tracking-[-0.01em]"
+        >
+          <!-- The pill sits beside "Engineer." from 761px up, where that line has room for it -->
+          <span class="hero-shape h-[0.8em] w-[1.65em] sm:hidden" data-px="-22">
+            <span class="intro-paused motion-safe:animate-drop" style="animation-delay: 0.85s">
+              <span class="motion-safe:animate-float" style="animation-delay: -4s">
+                <svg appShape kind="pill" fill="var(--color-yellow)"></svg>
+              </span>
+            </span>
+          </span>
+          <span class="hero-shape size-[1.05em]" data-px="26">
+            <span class="intro-paused motion-safe:animate-drop" style="animation-delay: 0.7s">
+              <span class="motion-safe:animate-float" style="animation-delay: -2s">
+                <svg
+                  appShape
+                  kind="triangle"
+                  fill="var(--color-teal)"
+                  stroke="var(--color-teal)"
+                  strokeWidth="12"
+                ></svg>
+              </span>
+            </span>
+          </span>
+          <span class="block overflow-hidden py-[0.06em]"
+            ><span class="inline-block intro-paused motion-safe:animate-rise"
+              >Hey, I'm Meet.</span
             ></span
           >
-          <span class="hero-shape size-[0.7em]" data-px="-34">
+          <span class="hero-shape size-[1.25em]" data-px="-34">
             <span class="intro-paused motion-safe:animate-drop" style="animation-delay: 0.55s">
               <span class="motion-safe:animate-float">
                 <svg
@@ -42,77 +61,66 @@
           </span>
         </span>
 
-        <span class="flex items-center justify-center gap-[0.22em]">
-          <span class="hero-shape size-[0.58em]" data-px="26">
-            <span class="intro-paused motion-safe:animate-drop" style="animation-delay: 0.7s">
-              <span class="motion-safe:animate-float" style="animation-delay: -2s">
-                <svg
-                  appShape
-                  kind="triangle"
-                  fill="var(--color-teal)"
-                  stroke="var(--color-teal)"
-                  strokeWidth="12"
-                ></svg>
+        <span class="hero-em block tracking-[-0.03em]">
+          <!-- All titles share one grid cell, so the row is always as big as the widest one -->
+          <span class="grid justify-center overflow-hidden pb-[0.06em]">
+            @for (title of titles; track title.start; let i = $index) {
+              <span
+                class="hero-title flex items-center justify-center whitespace-nowrap intro-paused motion-safe:animate-title"
+                [class]="i > 0 ? 'translate-y-[110%]' : ''"
+                [style.animation-delay.s]="title.delay"
+              >
+                <span
+                  class="inline-flex items-center intro-paused motion-safe:animate-rise"
+                  style="animation-delay: 0.1s"
+                >
+                  {{ title.start }}
+                  @if (title.end) {
+                    <!-- The letter O, with a dot orbiting it -->
+                    <span class="relative mx-[0.03em] inline-block size-[0.74em] flex-none">
+                      <svg class="absolute inset-0 block size-full" viewBox="0 0 100 100">
+                        <circle
+                          cx="50"
+                          cy="50"
+                          r="38"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="20"
+                        />
+                      </svg>
+                      <span class="absolute inset-0 block motion-safe:animate-orbit">
+                        <svg class="block size-full" viewBox="0 0 100 100">
+                          <circle cx="50" cy="22" r="12" fill="var(--color-lilac)" />
+                        </svg>
+                      </span>
+                    </span>
+                    {{ title.end }}
+                  }
+                </span>
               </span>
-            </span>
+            }
           </span>
-          <span class="inline-flex items-center">
-            <span class="block overflow-hidden pb-[0.06em]"
-              ><span
-                class="inline-block intro-paused motion-safe:animate-rise"
-                style="animation-delay: 0.15s"
-                >I s</span
-              ></span
-            >
-            <span
-              class="relative mx-[0.03em] inline-block size-[0.74em] flex-none intro-paused motion-safe:animate-drop"
-              style="animation-delay: 0.4s"
-            >
-              <svg class="absolute inset-0 block size-full" viewBox="0 0 100 100">
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="38"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="20"
-                />
-              </svg>
-              <span class="absolute inset-0 block motion-safe:animate-orbit">
-                <svg class="block size-full" viewBox="0 0 100 100">
-                  <circle cx="50" cy="22" r="12" fill="var(--color-lilac)" />
-                </svg>
+
+          <span class="flex items-center justify-center gap-[0.22em]">
+            <span class="hero-shape h-[0.5em] w-[1.05em] max-sm:hidden" data-px="-22">
+              <span class="intro-paused motion-safe:animate-drop" style="animation-delay: 0.85s">
+                <span class="motion-safe:animate-float" style="animation-delay: -4s">
+                  <svg appShape kind="pill" fill="var(--color-yellow)"></svg>
+                </span>
               </span>
             </span>
             <span class="block overflow-hidden pb-[0.06em]"
               ><span
                 class="inline-block intro-paused motion-safe:animate-rise"
                 style="animation-delay: 0.2s"
-                >lve.</span
+                >Engineer.</span
               ></span
             >
-          </span>
-        </span>
-
-        <span class="flex items-center justify-center gap-[0.22em]">
-          <span class="hero-shape h-[0.5em] w-[1.05em]" data-px="-22">
-            <span class="intro-paused motion-safe:animate-drop" style="animation-delay: 0.85s">
-              <span class="motion-safe:animate-float" style="animation-delay: -4s">
-                <svg appShape kind="pill" fill="var(--color-yellow)"></svg>
-              </span>
-            </span>
-          </span>
-          <span class="block overflow-hidden pb-[0.06em]"
-            ><span
-              class="inline-block intro-paused motion-safe:animate-rise"
-              style="animation-delay: 0.25s"
-              >I ship.</span
-            ></span
-          >
-          <span class="hero-shape size-[0.55em]" data-px="40">
-            <span class="intro-paused motion-safe:animate-drop" style="animation-delay: 1s">
-              <span class="motion-safe:animate-float" style="animation-delay: -5.5s">
-                <svg appShape kind="diamond" fill="var(--color-coral)"></svg>
+            <span class="hero-shape size-[0.55em]" data-px="40">
+              <span class="intro-paused motion-safe:animate-drop" style="animation-delay: 1s">
+                <span class="motion-safe:animate-float" style="animation-delay: -5.5s">
+                  <svg appShape kind="diamond" fill="var(--color-coral)"></svg>
+                </span>
               </span>
             </span>
           </span>
@@ -123,22 +131,36 @@
     <svg
       appShape
       kind="arrow"
-      class="hero-em absolute top-[3em] left-[calc(50%+3.43em)] max-2xl:hidden"
+      class="absolute bottom-[-84px] left-[calc(50%+250px)] max-2xl:hidden"
       stroke="var(--color-coral)"
       strokeWidth="4"
-      width="150"
-      height="150"
+      width="130"
+      height="130"
     ></svg>
 
     <div
-      class="mt-12 flex flex-wrap justify-center gap-3 intro-paused motion-safe:animate-fade-up"
+      class="mt-11 flex flex-wrap justify-center gap-3 intro-paused motion-safe:animate-fade-up"
       style="animation-delay: 1s"
     >
-      <a class="btn btn-lg tap btn-ink" href="#experience">
+      <a class="btn btn-lg tap btn-ink [--icon-move:icon-down]" href="#experience">
         See my experience
         <span class="icon size-4.5 [--icon:url(/icons/arrow-down.svg)]" aria-hidden="true"></span>
       </a>
-      <a class="btn btn-lg tap btn-outline" [href]="mailto">Email me</a>
+      <a class="btn btn-lg tap btn-outline [--fill:var(--color-yellow)]" [href]="mailto"
+        >Email me</a
+      >
+      <button
+        class="btn size-13.5 tap justify-center border border-line bg-card px-0 motion-reduce:hidden"
+        type="button"
+        (click)="togglePause()"
+      >
+        <span
+          class="icon size-5"
+          [class]="paused() ? '[--icon:url(/icons/play.svg)]' : '[--icon:url(/icons/pause.svg)]'"
+          aria-hidden="true"
+        ></span>
+        <span class="visually-hidden">{{ paused() ? 'Play animations' : 'Pause animations' }}</span>
+      </button>
     </div>
   </div>
 </section>

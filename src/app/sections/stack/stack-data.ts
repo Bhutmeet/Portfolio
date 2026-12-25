@@ -1,62 +1,37 @@
 interface StackGroup {
   heading: string;
-  /** Large entries with a colour dot. */
-  primary: { name: string; color: string }[];
+  /** The main technology, largest, with a colour dot. */
+  primary: { name: string; color: string };
+  /** What it is most often paired with. */
+  also: string;
   /** Smaller pills. */
   more: string[];
   moreLabel: string;
 }
 
-export const MARQUEE_TOP: readonly string[] = [
+/** Core technologies only; the lists below have the rest. */
+export const MARQUEE: readonly string[] = [
   'Angular',
-  'TypeScript',
-  'JavaScript',
-  'RxJS',
-  'Angular Signals',
-  'React',
-  'Redux',
-  'Tailwind CSS',
-  'SCSS',
-  'Bootstrap',
-  'Angular Material',
-  'SSR',
-  'Service Workers',
-  'i18n',
-];
-
-export const MARQUEE_BOTTOM: readonly string[] = [
   'Node.js',
+  'TypeScript',
+  'React',
+  'RxJS',
   'Express',
   'PostgreSQL',
   'MongoDB',
-  'TypeORM',
-  'Liquibase',
-  'Zod',
-  'Stripe',
-  'Twilio',
-  'AWS S3',
-  'Datadog RUM',
-  'Lighthouse',
-  'Jasmine and Karma',
-  'Git',
-  'Chrome DevTools',
-  'Figma',
-  'Cursor',
-  'Claude Code',
 ];
 
 export const STACK_GROUPS: readonly StackGroup[] = [
   {
     heading: 'Frontend',
-    primary: [
-      { name: 'Angular', color: '#9B87F5' },
-      { name: 'React', color: '#2BB3A3' },
-    ],
+    primary: { name: 'Angular', color: '#9B87F5' },
+    also: 'and React',
     more: [
       'TypeScript',
       'JavaScript',
       'RxJS',
       'Angular Signals',
+      'NgRx',
       'Redux',
       'HTML5',
       'CSS3',
@@ -71,19 +46,9 @@ export const STACK_GROUPS: readonly StackGroup[] = [
   },
   {
     heading: 'Backend',
-    primary: [{ name: 'Node.js', color: '#E8694A' }],
-    more: [
-      'Express',
-      'REST APIs',
-      'Zod',
-      'PostgreSQL',
-      'MongoDB',
-      'TypeORM',
-      'Liquibase',
-      'Stripe',
-      'Twilio',
-      'AWS S3',
-    ],
+    primary: { name: 'Node.js', color: '#2BB3A3' },
+    also: 'with PostgreSQL and MongoDB',
+    more: ['Express', 'REST APIs', 'Zod', 'TypeORM', 'Liquibase', 'Stripe', 'Twilio', 'AWS S3'],
     moreLabel: 'More backend tools',
   },
 ];
