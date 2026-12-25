@@ -90,17 +90,19 @@ PLAYWRIGHT_TEST_BASE_URL=http://localhost:4310 npx playwright test
 
 ## Project structure
 
-```
-src/
-  app/
-    core/        app-wide pieces: header, menu, footer, intro loader, theme, motion, scroll
-    sections/    one folder per page section: hero, about, stack, projects, experience, contact
-    shared/      the decorative Shape component and the Reveal directive
-  server/        contact API: validation, rate limit, origin check, Resend mailer
-  server.ts      Express server: the contact route, static files, then Angular
-  styles/        Tailwind theme tokens, base styles, utilities, scroll motion
-public/          favicon and icons, copied into the build as they are
-e2e/             Playwright tests
+```text
+portfolio/
+├── src/
+│   ├── app/
+│   │   ├── core/       header, menu, footer, intro loader, theme, motion
+│   │   ├── sections/   one folder per page section, such as hero and about
+│   │   └── shared/     the Shape component and the Reveal directive
+│   ├── server/         contact API: validation, rate limit, origin check, email
+│   ├── styles/         Tailwind theme, base styles, utilities, motion
+│   └── server.ts       Express server: contact route, static files, Angular
+├── api/                Vercel entry point, which runs the built server
+├── public/             icons, photo, resume PDF and link preview image
+└── e2e/                Playwright browser tests
 ```
 
 ## Editing content
