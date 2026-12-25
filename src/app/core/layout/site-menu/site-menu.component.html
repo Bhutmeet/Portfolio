@@ -21,11 +21,11 @@
   </div>
 
   <nav class="contents" aria-label="Menu sections">
-    <ul class="m-0 flex flex-1 list-none flex-col gap-3.5 p-0">
+    <ul class="m-0 flex flex-1 list-none flex-col gap-3.5 p-0 xs:grid xs:grid-cols-2">
       @for (tile of tiles; track tile.href) {
         <li class="flex flex-[1_1_140px]">
           <a
-            class="flex flex-1 tap flex-col justify-between gap-4 rounded-[26px] p-6 no-underline"
+            class="flex flex-1 tap flex-col justify-between gap-4 rounded-[26px] p-6 no-underline xs:gap-2 xs:px-6 xs:py-4"
             [class.text-night]="tile.solid"
             [style.background]="tile.background"
             [href]="tile.href"
@@ -46,7 +46,7 @@
             }
             <span>
               <span
-                class="block font-display text-[34px] leading-none font-[850] uppercase font-stretch-112%"
+                class="block font-display text-[clamp(28px,9.2vw,34px)] leading-none font-[850] uppercase font-stretch-112% xs:text-[clamp(23px,4.5vw,34px)]"
                 >{{ tile.label }}</span
               >
               <span

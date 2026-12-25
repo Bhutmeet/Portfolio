@@ -6,7 +6,7 @@ import { Motion } from '../../core/motion/motion.service';
 let observer: IntersectionObserver | null = null;
 
 /**
- * Below 960px, headings and About chapters rise in as they scroll into view.
+ * Below 960px, headings and About text rise in as they scroll into view.
  * Adds the `rvm` class (styled in styles/motion.css) and sets `data-in` once the element
  * enters. Elements already on screen when the page hydrates are marked in-view at once,
  * so nothing that was visible in the prerendered page disappears.

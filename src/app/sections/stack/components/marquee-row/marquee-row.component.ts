@@ -19,7 +19,10 @@ const DOT_SHAPES = [
   'size-3 rounded-[3px]',
 ];
 
-/** The list renders twice for a seamless loop; the copy is aria-hidden. Stops while off screen. */
+/**
+ * The track is two identical halves, so moving it by half loops without a seam. Each half holds the
+ * list twice, to stay wider than a large screen. The copies are aria-hidden. Stops while off screen.
+ */
 @Component({
   selector: 'app-marquee-row',
   host: { class: 'block' },
@@ -54,7 +57,7 @@ export class MarqueeRow {
 
   protected readonly chips = computed(() => {
     const list = this.items();
-    return [...list, ...list].map((name, i) => ({
+    return [...list, ...list, ...list, ...list].map((name, i) => ({
       name,
       copy: i >= list.length,
       dot: `${DOT_SHAPES[i % 4]} ${DOT_COLORS[(i + 1) % 4]}`,

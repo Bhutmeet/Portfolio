@@ -21,6 +21,9 @@
   html {
     background: var(--color-canvas);
     scrollbar-color: var(--color-lilac) transparent;
+    /* Keeps link targets and focused elements clear of the sticky header (12px from the top).
+       Sections with their own top padding take some of this back with a negative scroll margin. */
+    scroll-padding-top: calc(var(--header-h) + 28px);
 
     @media (prefers-reduced-motion: no-preference) {
       scroll-behavior: smooth;

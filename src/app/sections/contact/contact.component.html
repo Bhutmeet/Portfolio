@@ -1,4 +1,4 @@
-<section id="contact" class="page-wrap pt-24">
+<section id="contact" class="page-wrap -scroll-mt-20 pt-24">
   <div
     class="reveal-block relative overflow-hidden rounded-[40px] bg-yellow p-[clamp(20px,6vw,80px)] text-night"
   >
@@ -38,19 +38,29 @@
           appReveal
           class="mt-5 font-display text-[clamp(34px,3.9vw,56px)] leading-[0.98] font-[850] tracking-[-0.03em] uppercase font-stretch-104%"
         >
-          Hiring for Angular or MEAN?
+          Hiring a software engineer?
         </h2>
         <p class="mt-6 max-w-[36ch] text-lg text-umber">
           Tell me about the role or the project. Your note comes straight to my inbox, and nothing
           is stored on this site.
         </p>
-        <ul class="mt-8 flex flex-col gap-2.5 text-[17px]">
+        <ul class="mt-6 flex flex-col text-[17px]">
           <li>
-            <a class="font-extrabold underline" [href]="'mailto:' + site.email">{{ site.email }}</a>
+            <a class="inline-block py-2 font-extrabold underline" [href]="'mailto:' + site.email">{{
+              site.email
+            }}</a>
           </li>
-          <li><a class="font-extrabold underline" [href]="site.linkedin">LinkedIn</a></li>
-          <li><a class="font-extrabold underline" [href]="site.resume">Resume (PDF)</a></li>
-          <li class="text-umber"><app-local-clock /></li>
+          <li>
+            <a class="inline-block py-2 font-extrabold underline" [href]="site.linkedin"
+              >LinkedIn</a
+            >
+          </li>
+          <li>
+            <a class="inline-block py-2 font-extrabold underline" [href]="site.resume"
+              >Resume (PDF)</a
+            >
+          </li>
+          <li class="py-2 text-umber"><app-local-clock /></li>
         </ul>
       </div>
 
