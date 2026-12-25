@@ -98,18 +98,67 @@ test.describe('hero titles', () => {
 });
 
 test.describe('hover', () => {
-  test('fills a button without moving it, and stays readable', async ({ page, isMobile }) => {
-    test.skip(isMobile, 'Touch screens have no hover');
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    test(`fills a button without moving it (reduced motion: ${reducedMotion})`, async ({
+      page,
+      isMobile,
+    }) => {
+      test.skip(isMobile, 'Touch screens have no hover');
+      await page.emulateMedia({ reducedMotion });
+      await page.goto('/');
+      await page.keyboard.press('Escape');
+      const buttons = page.locator('#top a.btn');
+      await expect(buttons).toHaveCount(2);
+      // The buttons fade up once the intro is gone
+      await expect(page.locator('html')).not.toHaveClass(/intro-hold/);
+      await buttons
+        .first()
+        .evaluate((el) => Promise.all(el.parentElement!.getAnimations().map((a) => a.finished)));
+
+      for (const button of await buttons.all()) {
+        const fill = (property: 'clipPath' | 'transitionDuration') =>
+          button.evaluate((el, name) => getComputedStyle(el, '::before')[name], property);
+        const before = await button.boundingBox();
+        await button.hover();
+        expect(await fill('transitionDuration')).toBe(reducedMotion === 'reduce' ? '0s' : '0.5s');
+        await expect.poll(() => fill('clipPath')).toContain('116%');
+        await expect(button).toHaveCSS('color', 'rgb(27, 25, 21)');
+        expect(await button.boundingBox()).toEqual(before);
+      }
+    });
+  }
+});
+
+test.describe('experience', () => {
+  test('groups both Seaflux titles under one company', async ({ page }) => {
     await openStill(page);
-    for (const name of ['See my experience', 'Email me']) {
-      const button = page.locator('#top').getByRole('link', { name });
-      const before = await button.boundingBox();
-      await button.hover();
-      await expect
-        .poll(() => button.evaluate((el) => getComputedStyle(el, '::before').clipPath))
-        .toContain('116%');
-      await expect(button).toHaveCSS('color', 'rgb(27, 25, 21)');
-      expect(await button.boundingBox()).toEqual(before);
+    const companies = page.locator('#experience').getByRole('heading', { level: 3 });
+    await expect(companies).toHaveText(['Snapfix', 'Seaflux Technologies', 'Tridhya Tech']);
+    const seaflux = page.locator('#experience ol > li').nth(1);
+    await expect(seaflux.getByRole('heading', { level: 4 })).toHaveText([
+      'Software Engineer',
+      'Junior Software Engineer',
+    ]);
+  });
+
+  test('lights each company as it scrolls into view', async ({ page }) => {
+    await page.goto('/');
+    await page.keyboard.press('Escape');
+    const items = page.locator('#experience ol > li');
+    const dimmed = () =>
+      items.evaluateAll((els) => els.map((el) => el.classList.contains('opacity-28')));
+    // The first is always readable, so a jump to the section never lands on dim text
+    await expect.poll(dimmed).toEqual([false, true, true]);
+    for (const [index, expected] of [
+      [1, [false, false, true]],
+      [2, [false, false, false]],
+    ] as const) {
+      // Puts the company's top at 60% of the screen, so the one after it is still below
+      await items.nth(index).evaluate((el) => {
+        const top = el.getBoundingClientRect().top + scrollY - innerHeight * 0.6;
+        scrollTo({ top, behavior: 'instant' });
+      });
+      await expect.poll(dimmed).toEqual(expected);
     }
   });
 });
@@ -235,6 +284,10 @@ test.describe('layout', () => {
     await page.waitForTimeout(1000);
     await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
     await expect.poll(chipTops).toEqual([true, true, true, true]);
+    // They cross the hero buttons in flight, so clicks must pass through
+    for (const chip of await page.locator('#about li > span').all()) {
+      await expect(chip).toHaveCSS('pointer-events', 'none');
+    }
   });
 
   test('fits a 320px phone: no overlapping chips, clipped buttons or wrapped labels', async ({
@@ -282,6 +335,30 @@ test.describe('layout', () => {
     const href = await page.getByRole('link', { name: 'Download resume' }).getAttribute('href');
     const response = await request.get(href!);
     expect(response.headers()['content-type']).toContain('application/pdf');
+    await expect(page.getByRole('link', { name: 'Resume (PDF)' })).toHaveAttribute('href', href!);
+  });
+
+  test('points link previews at one address and an image that exists', async ({
+    page,
+    request,
+  }) => {
+    await openStill(page);
+    const meta = (property: string) =>
+      page.locator(`meta[property="og:${property}"]`).getAttribute('content');
+    const image = new URL((await meta('image'))!);
+    expect(image.origin).toBe(new URL((await meta('url'))!).origin);
+    const response = await request.get(image.pathname);
+    expect(response.headers()['content-type']).toBe('image/png');
+  });
+
+  test('gives search engines a robots file and valid structured data', async ({ request }) => {
+    const robots = await request.get('/robots.txt', { maxRedirects: 0 });
+    expect(robots.status()).toBe(200);
+    expect(await robots.text()).toContain('Allow: /');
+
+    const html = await (await request.get('/')).text();
+    const json = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)?.[1];
+    expect(JSON.parse(json ?? '').mainEntity.name).toBe('Meet Bhut');
   });
 
   test('prerenders every section', async ({ request }) => {
