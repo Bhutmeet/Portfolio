@@ -558,6 +558,29 @@ test.describe('intro loader', () => {
     await expect(page.locator('html')).not.toHaveClass(/intro-hold/);
   });
 
+  test('loads without layout shift', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.intro-loader')).toHaveCount(0, { timeout: 8000 });
+    const shift = await page.evaluate(
+      () =>
+        new Promise<number>((resolve) => {
+          new PerformanceObserver((list) =>
+            resolve(
+              list
+                .getEntries()
+                .reduce(
+                  (sum, entry) => sum + (entry as PerformanceEntry & { value: number }).value,
+                  0,
+                ),
+            ),
+          ).observe({ type: 'layout-shift', buffered: true });
+          setTimeout(() => resolve(0), 500);
+        }),
+    );
+    // Google's limit for a good score
+    expect(shift).toBeLessThan(0.1);
+  });
+
   test('plays, can be skipped with Escape, then hands over to the hero', async ({ page }) => {
     await page.goto('/');
     const loader = page.getByRole('status', { name: /Loading Meet Bhut/ });
