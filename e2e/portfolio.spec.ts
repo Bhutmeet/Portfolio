@@ -542,12 +542,28 @@ test.describe('intro loader', () => {
     await expect(page.locator('html')).not.toHaveClass(/intro-hold/);
   });
 
+  test('finishes by itself on a first visit', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.intro-loader')).toBeVisible();
+    // Nothing of the later titles may show through as the loader fades
+    const peeking = await page.locator('.hero-title').evaluateAll((titles) => {
+      const row = titles[0].parentElement!.getBoundingClientRect();
+      return titles.slice(1).filter((t) => {
+        const { top, bottom } = t.firstElementChild!.getBoundingClientRect();
+        return bottom > row.top + 4 && top < row.bottom - 4;
+      }).length;
+    });
+    expect(peeking).toBe(0);
+    await expect(page.locator('.intro-loader')).toHaveCount(0, { timeout: 4000 });
+    await expect(page.locator('html')).not.toHaveClass(/intro-hold/);
+  });
+
   test('plays, can be skipped with Escape, then hands over to the hero', async ({ page }) => {
     await page.goto('/');
     const loader = page.getByRole('status', { name: /Loading Meet Bhut/ });
     await expect(loader).toBeVisible();
     await page.keyboard.press('Escape');
-    // Skipping jumps to 3.45s of a 4.98s loader
+    // Skipping jumps to the last second of the loader
     await expect(page.locator('.intro-loader')).toHaveCount(0, { timeout: 3000 });
     await expect(page.locator('html')).not.toHaveClass(/intro-hold/);
   });
