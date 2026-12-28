@@ -70,8 +70,10 @@
                 [class]="i > 0 ? 'translate-y-[110%]' : ''"
                 [style.animation-delay.s]="title.delay"
               >
+                <!-- Only the first title makes an entrance; it would push a waiting one into view -->
                 <span
-                  class="inline-flex items-center intro-paused motion-safe:animate-rise"
+                  class="inline-flex items-center"
+                  [class]="i === 0 ? 'intro-paused motion-safe:animate-rise' : ''"
                   style="animation-delay: 0.1s"
                 >
                   {{ title.start }}

@@ -46,10 +46,8 @@ export class IntroLoader {
         const f = loaderFrame(t, el.clientWidth, el.clientHeight);
         boxes.forEach((svg) => {
           const box = f.letters[Number(svg.dataset['l'])];
-          svg.style.left = `${box.x.toFixed(1)}px`;
-          svg.style.top = `${box.y.toFixed(1)}px`;
-          svg.style.width = `${box.w.toFixed(1)}px`;
-          svg.style.height = `${box.h.toFixed(1)}px`;
+          // Transform only: sizing the boxes instead would count as layout shift on every frame
+          svg.style.transform = `translate(${box.x.toFixed(1)}px, ${box.y.toFixed(1)}px) scale(${(box.w / 100).toFixed(4)}, ${(box.h / 100).toFixed(4)})`;
         });
         if (panel) panel.style.clipPath = `inset(0 0 ${(f.wipe * 100).toFixed(2)}% 0)`;
         if (bar) bar.style.transform = `scaleX(${f.bar.toFixed(4)})`;

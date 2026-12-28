@@ -4,25 +4,20 @@ export const LOADER_LETTERS = ['M', 'E', 'E', 'T', 'B', 'H', 'U', 'T'] as const;
 
 /** In ms from the start. A skip or a repeat visit starts at `settle`. */
 export const LOADER_TIME = {
-  settle: 3450,
-  release: 4500,
-  end: 4980,
+  settle: 1100,
+  release: 1750,
+  end: 2050,
 } as const;
 
 type Letter = (typeof LOADER_LETTERS)[number];
 const ASPECT: Record<Letter, number> = { M: 0.8, E: 0.52, T: 0.52, B: 0.57, H: 0.6, U: 0.58 };
 
-/** [time, top row's share of the height]: the two rows trade height on these keys. */
+/** [time, top row's share of the height]: the two rows trade height once, then level out. */
 const SPLIT_KEYS: readonly (readonly [number, number])[] = [
-  [0, 0.76],
-  [540, 0.76],
-  [940, 0.27],
-  [1330, 0.27],
-  [1690, 0.68],
-  [2060, 0.68],
-  [2440, 0.35],
-  [2840, 0.35],
-  [3140, 0.5],
+  [0, 0.72],
+  [350, 0.72],
+  [780, 0.32],
+  [1100, 0.5],
 ];
 
 interface Box {
@@ -51,10 +46,10 @@ function topRowShareAt(t: number): number {
 }
 
 /**
- * The loader at time `t` (ms) in a `width` × `height` box, timed against the design:
- * 0–450 letters rise; 0–3200 the rows trade height while a width bulge travels each row;
- * 0–3000 the bar fills; 3450–4300 letters fly into one line; 3800–4420 the panel wipes up;
- * 4500–4950 the loader fades out.
+ * The loader at time `t` (ms) in a `width` × `height` box:
+ * 0–590 letters rise; 350–1100 the rows trade height while a width bulge travels each row;
+ * 0–1050 the bar fills; 1100–1760 letters fly into one line; 1330–1730 the panel wipes up;
+ * 1750–2030 the loader fades out.
  */
 export function loaderFrame(t: number, width: number, height: number): LoaderFrame {
   const pad = Math.max(14, Math.min(24, width * 0.02));
@@ -68,13 +63,9 @@ export function loaderFrame(t: number, width: number, height: number): LoaderFra
     { bottom: height - pad, h: (1 - split) * avail },
   ];
 
-  // The bulge travels steadily, then slows to a stop by 3.3s
-  const bulgeT = Math.min(t, 3300);
-  const travel =
-    bulgeT <= 2600
-      ? bulgeT / 2500
-      : 2600 / 2500 + (bulgeT - 2600) / 2500 - (bulgeT - 2600) ** 2 / (2 * 700 * 2500);
-  const bulgeSize = easeInOut(clamp01((t - 120) / 760));
+  // The bulge covers just under half a row, slowing to a stop as the letters line up
+  const travel = 0.45 * (1 - (1 - clamp01(t / LOADER_TIME.settle)) ** 2);
+  const bulgeSize = easeInOut(clamp01((t - 80) / 450));
 
   const grid: Box[] = [];
   for (const r of [0, 1]) {
@@ -91,7 +82,7 @@ export function loaderFrame(t: number, width: number, height: number): LoaderFra
     weights.forEach((wt, j) => {
       const g = r * 4 + j;
       const w = (usable * wt) / sum;
-      const h = rows[r].h * easeOutBack(clamp01((t - g * 45) / 420));
+      const h = rows[r].h * easeOutBack(clamp01((t - g * 30) / 380));
       grid[g] = { x, y: rows[r].bottom - h, w, h };
       x += w + gap;
     });
@@ -103,7 +94,7 @@ export function loaderFrame(t: number, width: number, height: number): LoaderFra
   let lineX = pad;
   const letters = LOADER_LETTERS.map((c, g) => {
     const lw = ASPECT[c] * lineH;
-    const e = easeInOut(clamp01((t - LOADER_TIME.settle - g * 35) / 760));
+    const e = easeInOut(clamp01((t - LOADER_TIME.settle - g * 20) / 520));
     const a = grid[g];
     const box = {
       x: a.x + (lineX - a.x) * e,
@@ -117,8 +108,8 @@ export function loaderFrame(t: number, width: number, height: number): LoaderFra
 
   return {
     letters,
-    wipe: easeInOut(clamp01((t - 3800) / 620)),
-    bar: easeInOut(clamp01(t / 3000)),
-    opacity: 1 - easeInOut(clamp01((t - LOADER_TIME.release) / 450)),
+    wipe: easeInOut(clamp01((t - 1330) / 400)),
+    bar: easeInOut(clamp01(t / 1050)),
+    opacity: 1 - easeInOut(clamp01((t - LOADER_TIME.release) / 280)),
   };
 }
