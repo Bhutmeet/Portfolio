@@ -45,7 +45,7 @@
             "server": "src/main.server.ts",
             "outputMode": "server",
             "security": {
-              "allowedHosts": ["localhost", "*.vercel.app"]
+              "allowedHosts": ["localhost", "*.vercel.app", "meetbhut.is-a.dev"]
             },
             "ssr": {
               "entry": "src/server.ts"
