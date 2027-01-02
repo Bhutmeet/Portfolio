@@ -5,7 +5,8 @@
 </p>
 
 <p align="center">
-  <a href="https://portfolio-ten-livid-gvvg045oia.vercel.app/"><strong>View live portfolio</strong></a>
+  <a href="https://meetbhut.is-a.dev/"><strong>View live portfolio</strong></a> ·
+  <a href="https://portfolio-ten-livid-gvvg045oia.vercel.app/">Original Vercel address</a>
 </p>
 
 <p align="center">
